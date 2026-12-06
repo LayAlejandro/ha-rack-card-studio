@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <title>RJ45 connector — above</title>
+  <path id="connector-outline" d="M11 25.9H21V22.8H25.5V20H38.5V22.8H43V25.9H53V44H11Z" fill="var(--connector-bg, #FFFFFF)" stroke="var(--connector-outline, #666666)" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>

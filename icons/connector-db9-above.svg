@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <title>DB9 connector — above</title>
+  <path id="connector-outline" d="M13.5 21.5 H50.5 Q53 21.5 52.6 24.1 L50.3 40 Q50.0 42.5 47.4 42.5 H16.6 Q14.0 42.5 13.7 40 L11.4 24.1 Q11.0 21.5 13.5 21.5 Z" fill="var(--connector-bg, #FFFFFF)" stroke="var(--connector-outline, #666666)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <g id="db9-sockets" fill="var(--connector-outline, #666666)">
+    <circle cx="19.5" cy="28.0" r="1.55"/><circle cx="25.75" cy="28.0" r="1.55"/><circle cx="32" cy="28.0" r="1.55"/><circle cx="38.25" cy="28.0" r="1.55"/><circle cx="44.5" cy="28.0" r="1.55"/>
+    <circle cx="22.5" cy="35.5" r="1.55"/><circle cx="28.8" cy="35.5" r="1.55"/><circle cx="35.2" cy="35.5" r="1.55"/><circle cx="41.5" cy="35.5" r="1.55"/>
+  </g>
+</svg>

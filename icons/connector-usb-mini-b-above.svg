@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <title>USB Mini-B connector — above</title>
+  <path id="connector-outline" d="M16.8 21.5 H47.2 Q49.5 21.5 49.5 23.8 V26.5 L45.7 31.1 V40.0 Q45.7 42.5 43.2 42.5 H20.8 Q18.3 42.5 18.3 40.0 V31.1 L14.5 26.5 V23.8 Q14.5 21.5 16.8 21.5 Z" fill="var(--connector-bg, #FFFFFF)" stroke="var(--connector-outline, #666666)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <g id="mini-b-contacts" fill="var(--connector-outline, #666666)">
+    <rect x="22" y="27.5" width="2.6" height="3.3" rx="0.5"/><rect x="26.4" y="27.5" width="2.6" height="3.3" rx="0.5"/><rect x="30.7" y="27.5" width="2.6" height="3.3" rx="0.5"/><rect x="35" y="27.5" width="2.6" height="3.3" rx="0.5"/><rect x="39.4" y="27.5" width="2.6" height="3.3" rx="0.5"/>
+  </g>
+</svg>

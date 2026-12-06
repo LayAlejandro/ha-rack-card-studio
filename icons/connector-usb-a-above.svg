@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <title>USB-A connector — above</title>
+  <rect id="connector-outline" x="11" y="20" width="42" height="24" rx="1.2" fill="var(--connector-bg, #FFFFFF)" stroke="var(--connector-outline, #666666)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path id="usb-a-tongue" d="M17 27 H47 V30.5 H17 Z" fill="var(--connector-outline, #666666)"/>
+  <rect x="21" y="34.4" width="5" height="2" rx="0.4" fill="var(--connector-outline, #666666)"/><rect x="38" y="34.4" width="5" height="2" rx="0.4" fill="var(--connector-outline, #666666)"/>
+</svg>

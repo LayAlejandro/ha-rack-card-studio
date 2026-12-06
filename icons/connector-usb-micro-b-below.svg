@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <title>USB Micro-B connector — below</title>
+  <g transform="translate(0 64) scale(1 -1)">
+    <path id="connector-outline" d="M13.7 24 H50.3 Q52.5 24 52.5 26.2 V32.8 L46.5 40 H17.5 L11.5 32.8 V26.2 Q11.5 24 13.7 24 Z" fill="var(--connector-bg, #FFFFFF)" stroke="var(--connector-outline, #666666)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <g id="micro-b-contacts" fill="var(--connector-outline, #666666)">
+        <rect x="19.0" y="27.4" width="3.3" height="3.5" rx="0.5"/><rect x="24.7" y="27.4" width="3.3" height="3.5" rx="0.5"/><rect x="30.35" y="27.4" width="3.3" height="3.5" rx="0.5"/><rect x="36.0" y="27.4" width="3.3" height="3.5" rx="0.5"/><rect x="41.7" y="27.4" width="3.3" height="3.5" rx="0.5"/>
+      </g>
+  </g>
+</svg>

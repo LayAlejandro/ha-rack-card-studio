@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <title>SFP connector — below</title>
+  <g transform="translate(0 64) scale(1 -1)">
+    <path id="connector-outline" d="M12.5 21H51.5L53 22.2V42.8L51.5 44H38V42.4H26V44H12.5L11 42.8V22.2Z" fill="var(--connector-bg, #FFFFFF)" stroke="var(--connector-outline, #666666)" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
+</svg>

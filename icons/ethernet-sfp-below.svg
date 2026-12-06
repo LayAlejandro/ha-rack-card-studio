@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <title>Ethernet SFP port below</title>
+  <style>
+    /* Defaults follow the configuration reference. */
+    svg {
+      --ethernet-port-bg-default: #CCCCCC;
+      --ethernet-pill-bg-default: var(--ethernet-jack-bg, #FFFFFF);
+      --ethernet-pill-text-default: var(--ethernet-jack-bg, #FFFFFF);
+    }
+    svg:has(#ethernet-pill-top:not(:empty), #ethernet-pill-bottom:not(:empty), #ethernet-pill-number:not(:empty)) {
+      --ethernet-pill-bg-default: #666666;
+      --ethernet-pill-text-default: #FFFFFF;
+    }
+    #ethernet-pill-overlay { display: none; }
+    svg:has(#ethernet-pill-top:not(:empty), #ethernet-pill-bottom:not(:empty), #ethernet-pill-number:not(:empty)) #ethernet-pill-overlay {
+      display: inline;
+    }
+  </style>
+
+  <g transform="translate(0 64) scale(1 -1)">
+  <rect id="ethernet-outer-housing" x="3.8" y="3.8" width="56.4" height="56.4" rx="1" fill="var(--ethernet-port-bg, var(--ethernet-port-bg-default))" stroke="var(--ethernet-outer-outline, currentColor)" stroke-width="2.2"/>
+
+  <path id="ethernet-jack" d="M12.5 24.5H51.5L53 26V51.5L51.5 53H38V51H26V53H12.5L11 51.5V26Z" fill="var(--ethernet-jack-bg, #FFFFFF)" stroke="var(--ethernet-jack-outline, #666666)" stroke-width="2.1" stroke-linejoin="round"/>
+
+  <rect id="ethernet-alternate-light" x="9.1" y="9.3" width="11.8" height="9.6" rx="0.8" fill="var(--ethernet-alternate-status, #999999)"/>
+  <rect id="ethernet-link-light" x="43.1" y="9.3" width="11.8" height="9.6" rx="0.8" fill="var(--ethernet-link-status, #999999)"/>
+
+  </g>
+
+  <path id="ethernet-trunk-symbol" d="M32 53.9 V47.65 M32 49.55 L29.1 47.65 M32 49.55 L34.9 47.65" stroke="var(--ethernet-trunk-status, var(--ethernet-port-bg, var(--ethernet-port-bg-default)))" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="ethernet-pill-overlay">
+    <rect id="ethernet-pill-bg" x="17.75" y="17.15" width="28.5" height="16.2" rx="6.3" fill="var(--ethernet-pill-bg, var(--ethernet-pill-bg-default))"/>
+    <g font-family="Arial, Arimo, sans-serif" font-weight="800" text-anchor="middle" fill="var(--ethernet-pill-text, var(--ethernet-pill-text-default))">
+      <text id="ethernet-pill-top" x="21.52" y="24.45" font-size="5.8"/>
+      <text id="ethernet-pill-bottom" x="21.52" y="30.63" font-size="5.8"/>
+      <text id="ethernet-pill-number" x="34.728" y="30.63" font-size="14.2"/>
+    </g>
+  </g>
+</svg>

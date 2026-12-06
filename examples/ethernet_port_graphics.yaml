@@ -1,0 +1,20 @@
+# Approved Ethernet runtime status and PoE class palette.
+template:
+- sensor:
+  - name: Ethernet Port Graphics Configuration
+    unique_id: ethernet_port_graphics_configuration
+    state: '1'
+    attributes:
+      palette: '{{ {''defaults'': {''outer-outline'': ''currentColor'', ''jack-outline'': ''#666666'', ''port-bg'': ''#CCCCCC'',
+        ''jack-bg'': ''#FFFFFF'', ''alternate-status'': ''#999999'', ''link-status'': ''#999999'', ''pill-bg'': ''#666666'',
+        ''pill-text'': ''#FFFFFF''}, ''admin'': {''unknown'': ''#999999'', ''disabled'': ''#666666'', ''enabled'': ''#00FF66'',
+        ''warning'': ''#FFCC00'', ''fault'': ''#FF0000''}, ''flow'': {''unknown'': ''#CCCCCC'', ''disabled'': ''#FFFFFF'',
+        ''enabled'': ''#99CCFF''}, ''speed'': {''10'': ''#FFFFFF'', ''100'': ''#FF9900'', ''1000'': ''#00FF66'', ''2500'':
+        ''#0033FF'', ''5000'': ''#9900FF'', ''10000'': ''#00CCCC'', ''25000'': ''#FFFF00'', ''40000'': ''#FF3399'', ''100000'':
+        ''#00FFFF'', ''400000'': ''#3333CC''}, ''poe'': {''unknown'': ''#999999'', ''disabled'': ''#666666'', ''idle'':
+        ''#CCCC99'', ''af'': ''#FFCC00'', ''at'': ''#FF9900'', ''bt3'': ''#FF6600'', ''bt4'': ''#FF3300'', ''fault'':
+        ''#FF0000''}, ''watts'': {''af'': 15.4, ''at'': 30, ''bt3'': 60, ''bt4'': 90}, ''tagged'': ''#003366'', ''health'':
+        {''unknown'': ''#999999'', ''disabled'': ''#666666'', ''idle'': ''#CCCC99'', ''healthy'': ''#00FF66'', ''warning'':
+        ''#FFCC00'', ''fault'': ''#FF0000''}, ''poe_classes'': {''0'': ''#FFFF99'', ''1'': ''#CCFFCC'', ''2'': ''#FFFF00'',
+        ''3'': ''#CCFF33'', ''4'': ''#FFCC00'', ''5'': ''#FF9900'', ''6'': ''#FF6600'', ''7'': ''#FF0000'', ''8'': ''#CC0033''}}
+        }}'
