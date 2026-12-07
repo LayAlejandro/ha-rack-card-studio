@@ -1,0 +1,122 @@
+"""Transactional registry operations, shared by every component category."""
+from copy import deepcopy
+import hashlib
+import json
+import re
+
+from .catalog import query
+from .identifiers import allocate_id, parse_id, retype_id, category_rules
+from .references import resolve_aliases, rewrite, validate_references
+from .schemas import ComponentSchemas
+from .validation import require, validate_json_value
+
+_MUTATIONS = {'create', 'import', 'update', 'replace', 'delete'}
+_TOKEN = re.compile(r'[A-Za-z0-9_-]{1,128}', re.ASCII)
+_ALIAS = re.compile(r'[a-z][a-z0-9_]{0,63}', re.ASCII)
+
+class RegistryOperations:
+    def __init__(self, store, schemas=None):
+        self.store = store
+        self.schema = store.schema
+        self.schemas = schemas if schemas is not None else ComponentSchemas(self.schema)
+
+    def query(self, **filters):
+        return query(self.store.read(), self.schema, **filters)
+
+    def export(self, **filters):
+        import yaml
+        filters.setdefault('include_generic', False)
+        snapshot = self.query(**filters)
+        return {'revision': snapshot['revision'], 'yaml': yaml.safe_dump(snapshot, allow_unicode=True, sort_keys=False)}
+
+    def execute(self, operation, *, request_id, items, expected_revision=None):
+        require(operation in _MUTATIONS, 'Unknown mutation')
+        require(type(request_id) is str and _TOKEN.fullmatch(request_id) is not None, 'Invalid request_id')
+        require(type(items) is list and 1 <= len(items) <= 1000, 'items must contain 1 to 1000 records')
+        require(expected_revision is None or (type(expected_revision) is int and expected_revision >= 0),
+                'expected_revision must be a nonnegative integer')
+        validate_json_value(items)
+        items = deepcopy(items)
+        encoded = json.dumps({'operation':operation, 'items':items, 'expected_revision':expected_revision},
+                             ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False).encode('utf-8')
+        require(len(encoded) <= 1024*1024, 'Request exceeds 1 MiB')
+        digest = hashlib.sha256(encoded).hexdigest()
+        def mutate(state):
+            ledger = state.setdefault('requests', {})
+            if request_id in ledger:
+                receipt = ledger[request_id]
+                require(receipt['digest'] == digest, 'request_id already used for different input')
+                return {**receipt['result'], 'replayed': True}
+            require(expected_revision is None or expected_revision == state['revision'], 'Registry revision conflict')
+            if operation in ('create', 'import'):
+                results = self._create(state, items)
+            else:
+                results = [self._edit(state, operation, item) for item in items]
+            validate_references(state, self.schemas)
+            # Retyping can change references in otherwise untouched records.
+            # Validate their complete payloads as well as the reference targets.
+            for category, records in state['components'].items():
+                id_field = self.schema['categories'][category]['id_field']
+                for identifier, record in records.items():
+                    identity = parse_id(self.schema, identifier)
+                    payload = {k: v for k, v in record.items() if k != id_field}
+                    normalized = self.schemas.normalize(state, category, identity.type_code,
+                                                        identifier, payload, exclude_id=identifier)
+                    require(normalized == record, f'{identifier}: record is not canonical')
+            result = {'revision': state['revision'] + 1, 'results': results}
+            ledger[request_id] = {'digest': digest, 'result': deepcopy(result)}
+            return {**result, 'replayed': False}
+        _, result = self.store.transaction(mutate)
+        return result
+
+    def _create(self, state, items):
+        allocated, aliases = [], {}
+        for item in items:
+            require(type(item) is dict and set(item) <= {'category','type','record','alias'}
+                    and {'category','type','record'} <= set(item), 'Create item requires category, type and record; alias is optional')
+            cat, tc = item['category'], item['type']
+            self.schemas.rule(cat, tc)
+            ident = allocate_id(self.schema, state['counters'], cat, tc)
+            alias = item.get('alias')
+            if 'alias' in item:
+                require(type(alias) is str and _ALIAS.fullmatch(alias) is not None, 'Invalid import alias')
+                require(alias not in aliases, f'Duplicate import alias: {alias}')
+                aliases[alias] = ident
+            allocated.append((cat, tc, ident, deepcopy(item['record']), alias))
+        results = []
+        for cat, tc, ident, record, alias in allocated:
+            require(type(record) is dict, 'record must be a mapping')
+            resolve_aliases(record, self.schemas.rule(cat, tc), aliases)
+            state['components'][cat][ident] = self.schemas.normalize(state, cat, tc, ident, record)
+            results.append({'id': ident, **({'alias':alias} if alias is not None else {})})
+        return results
+
+    def _edit(self, state, operation, item):
+        require(type(item) is dict and 'id' in item, 'Edit item requires id')
+        old_id = item['id']
+        ident = parse_id(self.schema, old_id)
+        require(ident.number != 0, 'Built-in generic definitions are immutable')
+        cat = ident.category
+        records = state['components'][cat]
+        require(old_id in records, f'Unknown component ID: {old_id}')
+        if operation == 'delete':
+            require(set(item) == {'id'}, 'Delete accepts only id')
+            del records[old_id]
+            return {'id': old_id, 'deleted': True}
+        require(set(item) <= {'id','type','record'} and 'record' in item, 'Edit accepts id, record and optional type')
+        require(type(item['record']) is dict, 'record must be a mapping')
+        tc = item.get('type', ident.type_code)
+        new_id = retype_id(self.schema, old_id, tc)
+        common = category_rules(self.schema, cat)
+        old_record = deepcopy(records[old_id])
+        old_record.pop(common['id_field'])
+        tf = self.schemas.type_field(cat)
+        if tf and tc != ident.type_code:
+            old_record.pop(tf, None)
+        record = {**old_record, **item['record']} if operation == 'update' else deepcopy(item['record'])
+        replacement = self.schemas.normalize(state, cat, tc, new_id, record, exclude_id=old_id)
+        del records[old_id]
+        records[new_id] = replacement
+        if old_id != new_id:
+            rewrite(state, self.schemas, old_id, new_id)
+        return {'id': new_id, **({'previous_id':old_id} if old_id != new_id else {})}

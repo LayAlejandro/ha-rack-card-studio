@@ -1,0 +1,53 @@
+# RackCardStudio registry actions for HA Tools -> Actions.
+# Each document is a separate action; copy only the action you want to run.
+# The first two actions work with the common catalog alone.
+# Creation and editing use the installed component schema for the requested type.
+# Use actual IDs returned by create/import in subsequent actions.
+action: rackcardstudio.query
+data:
+  category: ethernet_ports
+  type: rj45
+---
+action: rackcardstudio.export
+data:
+  include_generic: true
+---
+action: rackcardstudio.create
+data:
+  request_id: example-create-01
+  items:
+    - category: ethernet_ports
+      type: rj45
+      record:
+        port_name: Example RJ45 Port
+---
+action: rackcardstudio.import
+data:
+  request_id: example-import-01
+  yaml: |-
+    - category: ethernet_ports
+      type: sfp
+      record:
+        port_name: Example SFP Port
+---
+action: rackcardstudio.update
+data:
+  request_id: example-update-01
+  items:
+    - id: epc_rj45_1
+      record:
+        port_name: Example Router Port
+---
+action: rackcardstudio.replace
+data:
+  request_id: example-replace-01
+  items:
+    - id: epc_rj45_1
+      record:
+        port_name: Example Router Port
+---
+action: rackcardstudio.delete
+data:
+  request_id: example-delete-01
+  items:
+    - id: epc_rj45_1

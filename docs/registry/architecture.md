@@ -22,9 +22,17 @@ Clusters own their own layout, numbering, descriptions, connector colors and ext
 | `registry/identifiers.py` | Canonical ID construction, parsing, allocation and reconstruction on a type change |
 | `registry/validation.py` | Common text and schema-driven field validation |
 | `registry/storage.py` | Registry envelope, persistent counters, isolated snapshots and transactions |
+| `registry/schemas.py` | Discover installed component schemas and apply generic and specialized validation |
+| `registry/operations.py` | Atomic mutations, persistent request receipts and YAML export |
+| `registry/references.py` | Schema-declared references, type-change rewrites and dependency checks |
+| `registry/catalog.py` | Filtered component snapshots and built-in definitions |
+| `registry/yaml_input.py` | Strict safe YAML input parsing |
 | `registry/__init__.py` | Registry package boundary |
+| `__init__.py` | Home Assistant adapter and administrator-only actions |
+| `services.yaml` | Home Assistant Tools action descriptions |
+| `manifest.json` | Integration metadata |
 
-Component-specific schemas extend the shared rules. Component operations use the same validation and storage mechanisms, whether initiated by YAML or a graphical interface. The common schema lists the known categories and their approved type codes; a category with an empty type list accepts no IDs until its type codes are defined. Component-specific property schemas are separate from the common schema.
+Component-specific schemas extend the shared rules. Component operations use the same validation and storage mechanisms, whether initiated by YAML or a graphical interface. The common schema lists the known categories and their approved type codes; a category with an empty type list accepts no IDs until its type codes are defined. Component-specific property schemas are separate from the common schema. The engine discovers `schemas/<category>.json` files for declared categories. Each file has a `types` mapping from the approved type code to its complete field rule (`properties`, `required`, `additional_properties` and optional `references`). An optional root `type_field` identifies a type property if the common schema does not already declare it. Generic validation uses the shared Stage 1 field vocabulary; specialized validators can be supplied to `ComponentSchemas` by category. The registry assigns the ID field itself. Unrecognized fields and unavailable component schemas are rejected.
 
 ## Registry operation contract
 
@@ -35,4 +43,4 @@ Component-specific schemas extend the shared rules. Component operations use the
 - Query returns definitions filtered by category, type or ID.
 - Export produces selected definitions or the entire registry in YAML.
 
-These operation semantics are the shared contract for the application layer. The storage transaction interface is an internal Python primitive; it is not a Home Assistant action. Type changes, relationship checks, authorization and request deduplication belong to the operation layer, not the storage engine. See [Identifiers](identifiers.md), [Validation](validation.md) and [Storage](storage.md) for the foundation API.
+These operation semantics are the shared contract for the application layer. The storage transaction interface is an internal Python primitive; it is not a Home Assistant action. Type changes, relationship checks, authorization and request deduplication belong to the operation layer, not the storage engine. See [Identifiers](identifiers.md), [Validation](validation.md), [Storage](storage.md), [Operations](operations.md), [References](references.md) and [Catalog](catalog.md) for the complete shared registry interface.

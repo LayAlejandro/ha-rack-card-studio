@@ -29,17 +29,28 @@ def empty_state(schema):
     categories = schema["categories"]
     return {"format_version": schema["format_version"], "revision": 0,
             "counters": {c: 0 for c in categories},
-            "components": {c: {} for c in categories}}
+            "components": {c: {} for c in categories}, "requests": {}}
 
 
 def validate_state(state, schema):
     """Validate the common envelope and identity invariants, not type payloads."""
     validate_json_value(state)
-    require(type(state) is dict and set(state) == {"format_version", "revision", "counters", "components"},
+    require(type(state) is dict and set(state) in ({"format_version", "revision", "counters", "components"},
+                                                   {"format_version", "revision", "counters", "components", "requests"}),
             "Invalid registry envelope")
     require(type(state["format_version"]) is int and state["format_version"] == schema["format_version"],
             "Unsupported registry format")
     require(type(state["revision"]) is int and state["revision"] >= 0, "Invalid revision")
+    requests = state.get("requests", {})
+    require(type(requests) is dict, "Invalid request ledger")
+    for key, entry in requests.items():
+        require(type(key) is str and type(entry) is dict and set(entry) == {"digest", "result"},
+                "Invalid request ledger entry")
+        require(type(entry["digest"]) is str and len(entry["digest"]) == 64 and
+                all(c in "0123456789abcdef" for c in entry["digest"]), "Invalid request digest")
+        require(type(entry["result"]) is dict and type(entry["result"].get("revision")) is int
+                and 0 < entry["result"]["revision"] <= state["revision"] + 1,
+                "Invalid request result")
     categories = schema["categories"]
     for field in ("counters", "components"):
         require(type(state[field]) is dict and set(state[field]) == set(categories),
@@ -109,7 +120,10 @@ class RegistryStore:
         except (OSError, UnicodeError) as exc:
             raise StorageError(f"Cannot read registry: {exc}") from exc
         try:
-            return validate_state(decode_json(text), self.schema)
+            state = validate_state(decode_json(text), self.schema)
+            require(all(entry["result"]["revision"] <= state["revision"] for entry in state.get("requests", {}).values()),
+                    "Request receipt refers to a future revision")
+            return state
         except (ValueError, TypeError, KeyError, RecursionError) as exc:
             raise StorageError(f"Invalid registry; original preserved: {exc}") from exc
 
@@ -160,6 +174,8 @@ class RegistryStore:
             working = copy.deepcopy(old)
             result = copy.deepcopy(mutate(working))
             validate_state(working, self.schema)
+            require(all(working.get("requests", {}).get(k) == v for k, v in old.get("requests", {}).items()),
+                    "Committed request receipts cannot be modified or removed")
             require(working["revision"] == old["revision"], "Mutator cannot change revision")
             for category in self.schema["categories"]:
                 require(working["counters"][category] >= old["counters"][category],

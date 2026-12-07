@@ -15,11 +15,12 @@ The empty registry has this envelope:
   },
   "components": {
     "ethernet_ports": {}, "clusters": {}, "panels": {}, "units": {}, "racks": {}
-  }
+  },
+  "requests": {}
 }
 ```
 
-`format_version` identifies the storage format. `revision` increments once per committed change. `counters` holds the category high-water marks. `components` contains ID-keyed custom definitions. The common envelope checks canonical IDs, ID/record/category agreement, unique numeric identities and names, counters, revision and declared type fields. The application layer supplies component-specific validation before persistence. Built-in definitions are provided from the component catalog rather than stored as mutable custom records.
+`format_version` identifies the storage format. `revision` increments once per committed change. `counters` holds the category high-water marks. `components` contains ID-keyed custom definitions. `requests` holds committed request receipts keyed by request ID. Each receipt contains a SHA-256 digest and the original successful result, including its revision. The receipt is published atomically with the mutation. Existing receipts cannot be changed or removed by a transaction. The common envelope checks canonical IDs, ID/record/category agreement, unique numeric identities and names, counters, revision and declared type fields. The application layer supplies component-specific validation before persistence. Built-in definitions are provided from the component catalog rather than stored as mutable custom records.
 
 ## Python interface
 
@@ -31,7 +32,7 @@ The empty registry has this envelope:
 | `empty_state(schema)` | Construct independent empty registry envelope |
 | `validate_state(state, schema)` | Validate common storage invariants |
 
-A mutator must not perform external side effects or call a store for the same registry recursively. It receives the complete working state and may allocate IDs and alter records in that state. It cannot set the revision. The store rejects decreased counters and reuse of retired numbers. An optional `expected_revision` must equal the current revision; otherwise the operation is rejected. A no-op does not change the revision. A failed mutation leaves the previous committed data untouched.
+A mutator must not perform external side effects or call a store for the same registry recursively. It receives the complete working state and may allocate IDs and alter records in that state. It cannot set the revision. The store rejects decreased counters and reuse of retired numbers. An optional `expected_revision` must equal the current revision; otherwise the operation is rejected. A no-op does not change the revision. A new operation that commits a request receipt is a change even if the component data is identical; replaying an identical request is a no-op. A failed mutation leaves the previous committed data untouched.
 
 Internal Python example (illustrates the transaction primitive, not a Home Assistant action or a complete Ethernet definition):
 
