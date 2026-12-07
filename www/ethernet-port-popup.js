@@ -1,4 +1,4 @@
-// Ethernet port popup v1.5: explicit registry bindings, optional fields and nested tabs.
+// Ethernet port popup v1.6: explicit registry bindings, optional fields and nested tabs.
 const i18n=()=>globalThis.EthernetPortTranslations;
 const tr=(s,l='en')=>i18n()?.translate(s,l)??s;
 const graphics=()=>globalThis.EthernetPortGraphics;
@@ -20,9 +20,9 @@ function resolvePopup(config,options){
 }
 function jetstreamPopupRead(hass,options,rows){
   if(!jetstreamBackend(options)||document.visibilityState!=='visible')return;
-  const prefix=options.backend_prefix??'jetstream',base=`sensor.${prefix}_port_${options.port}_`;
+  const prefix=options.backend_prefix??'jetstream',physicalPort=options.backend_port??options.port,base=`sensor.${prefix}_port_${physicalPort}_`;
   const fields=[...new Set(rows.flatMap(row=>[row,...(row.pairs??[])]).flatMap(row=>typeof row.entity==='string'&&row.entity.startsWith(base)?[row.entity.slice(base.length)]:[]))];
-  if(fields.length)jetstreamLease(true).then(active=>active?jetstreamService(hass,'request',{scope:'port',port:options.port,fields}):null).catch(err=>console.warn('JetStream popup request failed',err?.message??''));
+  if(fields.length)jetstreamLease(true).then(active=>active?jetstreamService(hass,'request',{scope:'port',port:physicalPort,fields}):null).catch(err=>console.warn('JetStream popup request failed',err?.message??''));
 }
 
 function popup(host,title,content,language='en'){

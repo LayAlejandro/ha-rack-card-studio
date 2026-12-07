@@ -1,7 +1,7 @@
 {
   "domain": "rackcardstudio",
   "name": "RackCardStudio",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "documentation": "https://github.com/LayAlejandro/ha-rack-card-studio",
   "codeowners": [],
   "iot_class": "local_push",

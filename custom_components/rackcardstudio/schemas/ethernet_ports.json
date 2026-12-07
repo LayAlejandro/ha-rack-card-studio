@@ -1,0 +1,2856 @@
+{
+  "type_field": "port_type",
+  "shared": {
+    "properties": {
+      "port_name": {
+        "type": "string",
+        "format": "name"
+      },
+      "jack_mode": {
+        "type": "string",
+        "enum": [
+          "default",
+          "flow"
+        ],
+        "default": "default"
+      },
+      "entities": {
+        "type": "object",
+        "properties": {
+          "acceptable_frames": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "admin_status": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "alias": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "cable_a_distance": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "cable_a_status": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "cable_b_distance": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "cable_b_status": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "cable_c_distance": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "cable_c_status": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "cable_d_distance": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "cable_d_status": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "cable_distance": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "cable_status": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "configured_speed": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "dldp_protocol": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "duplex": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "eee": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "faults": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "flow_control": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "health": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "igmp_snooping": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "ingress_filtering": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "lacp_priority": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "lacp_status": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "lag_membership": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "lag_type": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "last_connection_change": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "loopback_state": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "mac_address": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "mld_snooping": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "mtu": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_bias_current": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_bias_current_alarm": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_bias_current_high_alarm": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_bias_current_high_warning": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_bias_current_low_alarm": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_bias_current_low_warning": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_loss_signal": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_module_status": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_rx_power": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_rx_power_alarm": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_rx_power_high_alarm": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_rx_power_high_warning": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_rx_power_low_alarm": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_rx_power_low_warning": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_temperature": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_temperature_alarm": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_temperature_high_alarm": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_temperature_high_warning": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_temperature_low_alarm": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_temperature_low_warning": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_tx_fault": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_tx_power": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_tx_power_alarm": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_tx_power_high_alarm": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_tx_power_high_warning": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_tx_power_low_alarm": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_tx_power_low_warning": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_voltage": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_voltage_alarm": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_voltage_high_alarm": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_voltage_high_warning": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_voltage_low_alarm": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "optical_voltage_low_warning": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "poe_blink_percentage": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "poe_capacity": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "poe_class": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "poe_current": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "poe_enabled": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "poe_faults": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "poe_limit": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "poe_power": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "poe_priority": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "poe_standard": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "poe_status": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "poe_voltage": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "port_isolation": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "primary_vlan": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "private_vlan_role": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "pvid": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "rx_bytes": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "rx_discards": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "rx_errors": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "rx_speed": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "rx_total_packets": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "rx_utilization_calculated": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "secondary_vlans": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "speed": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "status": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "stp_role": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "stp_state": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "tagged_vlans": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "tx_bytes": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "tx_discards": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "tx_errors": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "tx_speed": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "tx_total_packets": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "tx_utilization_calculated": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "untagged_vlans": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          },
+          "vlan_priority": {
+            "type": "string",
+            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+            "max_length": 512
+          }
+        },
+        "additional_properties": false,
+        "default": {}
+      },
+      "default_colors": {
+        "type": "object",
+        "properties": {
+          "outer-outline": {
+            "type": "string",
+            "pattern": "#?[0-9a-fA-F]{6}"
+          },
+          "jack-outline": {
+            "type": "string",
+            "pattern": "#?[0-9a-fA-F]{6}"
+          },
+          "port-bg": {
+            "type": "string",
+            "pattern": "#?[0-9a-fA-F]{6}"
+          },
+          "jack-bg": {
+            "type": "string",
+            "pattern": "#?[0-9a-fA-F]{6}"
+          },
+          "alternate-status": {
+            "type": "string",
+            "pattern": "#?[0-9a-fA-F]{6}"
+          },
+          "link-status": {
+            "type": "string",
+            "pattern": "#?[0-9a-fA-F]{6}"
+          },
+          "trunk-status": {
+            "type": "string",
+            "pattern": "#?[0-9a-fA-F]{6}"
+          },
+          "pill-bg": {
+            "type": "string",
+            "pattern": "#?[0-9a-fA-F]{6}"
+          },
+          "pill-text": {
+            "type": "string",
+            "pattern": "#?[0-9a-fA-F]{6}"
+          }
+        },
+        "additional_properties": false,
+        "default": {}
+      },
+      "blink_enabled": {
+        "type": "boolean",
+        "default": true
+      },
+      "blink_timing": {
+        "type": "object",
+        "properties": {
+          "outer-outline": {
+            "type": "object",
+            "properties": {
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cycles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_cycles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 2500,
+                "maximum": 10000
+              },
+              "alternate_color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              }
+            },
+            "additional_properties": false
+          },
+          "jack-outline": {
+            "type": "object",
+            "properties": {
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cycles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_cycles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 2500,
+                "maximum": 10000
+              },
+              "alternate_color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              }
+            },
+            "additional_properties": false
+          },
+          "port-bg": {
+            "type": "object",
+            "properties": {
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cycles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_cycles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 2500,
+                "maximum": 10000
+              },
+              "alternate_color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              }
+            },
+            "additional_properties": false
+          },
+          "jack-bg": {
+            "type": "object",
+            "properties": {
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cycles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_cycles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 2500,
+                "maximum": 10000
+              },
+              "alternate_color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              }
+            },
+            "additional_properties": false
+          },
+          "alternate-status": {
+            "type": "object",
+            "properties": {
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cycles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_cycles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 2500,
+                "maximum": 10000
+              },
+              "alternate_color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              }
+            },
+            "additional_properties": false
+          },
+          "link-status": {
+            "type": "object",
+            "properties": {
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cycles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_cycles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 2500,
+                "maximum": 10000
+              },
+              "alternate_color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              }
+            },
+            "additional_properties": false
+          },
+          "trunk-status": {
+            "type": "object",
+            "properties": {
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cycles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_cycles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 2500,
+                "maximum": 10000
+              },
+              "alternate_color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              }
+            },
+            "additional_properties": false
+          },
+          "pill-bg": {
+            "type": "object",
+            "properties": {
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cycles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_cycles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 2500,
+                "maximum": 10000
+              },
+              "alternate_color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              }
+            },
+            "additional_properties": false
+          },
+          "pill-text": {
+            "type": "object",
+            "properties": {
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cycles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_cycles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 2500,
+                "maximum": 10000
+              },
+              "alternate_color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              }
+            },
+            "additional_properties": false
+          }
+        },
+        "additional_properties": false,
+        "default": {}
+      },
+      "zone_overrides": {
+        "type": "object",
+        "properties": {
+          "outer-outline": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "color_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "percentage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "percentage_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "background": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "background_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "alternate_color_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cycles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_cycles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 2500,
+                "maximum": 10000
+              },
+              "alternate_color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              }
+            },
+            "additional_properties": false
+          },
+          "jack-outline": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "color_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "percentage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "percentage_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "background": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "background_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "alternate_color_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cycles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_cycles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 2500,
+                "maximum": 10000
+              },
+              "alternate_color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              }
+            },
+            "additional_properties": false
+          },
+          "port-bg": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "color_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "percentage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "percentage_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "background": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "background_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "alternate_color_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cycles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_cycles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 2500,
+                "maximum": 10000
+              },
+              "alternate_color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              }
+            },
+            "additional_properties": false
+          },
+          "jack-bg": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "color_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "percentage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "percentage_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "background": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "background_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "alternate_color_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cycles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_cycles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 2500,
+                "maximum": 10000
+              },
+              "alternate_color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              }
+            },
+            "additional_properties": false
+          },
+          "alternate-status": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "color_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "percentage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "percentage_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "background": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "background_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "alternate_color_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cycles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_cycles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 2500,
+                "maximum": 10000
+              },
+              "alternate_color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              }
+            },
+            "additional_properties": false
+          },
+          "link-status": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "color_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "percentage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "percentage_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "background": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "background_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "alternate_color_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cycles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_cycles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 2500,
+                "maximum": 10000
+              },
+              "alternate_color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              }
+            },
+            "additional_properties": false
+          },
+          "trunk-status": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "color_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "percentage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "percentage_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "background": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "background_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "alternate_color_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cycles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_cycles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 2500,
+                "maximum": 10000
+              },
+              "alternate_color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              }
+            },
+            "additional_properties": false
+          },
+          "pill-bg": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "color_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "percentage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "percentage_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "background": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "background_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "alternate_color_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cycles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_cycles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 2500,
+                "maximum": 10000
+              },
+              "alternate_color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              }
+            },
+            "additional_properties": false
+          },
+          "pill-text": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "color_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "percentage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "percentage_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "background": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "background_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "alternate_color_entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              },
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_steps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cycles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "alternate_cycles": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 2500,
+                "maximum": 10000
+              },
+              "alternate_color": {
+                "type": "string",
+                "pattern": "#?[0-9a-fA-F]{6}"
+              }
+            },
+            "additional_properties": false
+          }
+        },
+        "additional_properties": false,
+        "default": {}
+      },
+      "status_maps": {
+        "type": "object",
+        "properties": {
+          "acceptable_frames": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "admin_status": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "alias": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "cable_a_distance": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "cable_a_status": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "cable_b_distance": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "cable_b_status": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "cable_c_distance": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "cable_c_status": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "cable_d_distance": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "cable_d_status": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "cable_distance": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "cable_status": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "configured_speed": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "dldp_protocol": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "duplex": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "eee": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "faults": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "flow_control": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "health": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "igmp_snooping": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "ingress_filtering": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "lacp_priority": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "lacp_status": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "lag_membership": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "lag_type": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "last_connection_change": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "loopback_state": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "mac_address": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "mld_snooping": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "mtu": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_bias_current": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_bias_current_alarm": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_bias_current_high_alarm": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_bias_current_high_warning": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_bias_current_low_alarm": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_bias_current_low_warning": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_loss_signal": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_module_status": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_rx_power": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_rx_power_alarm": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_rx_power_high_alarm": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_rx_power_high_warning": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_rx_power_low_alarm": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_rx_power_low_warning": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_temperature": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_temperature_alarm": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_temperature_high_alarm": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_temperature_high_warning": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_temperature_low_alarm": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_temperature_low_warning": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_tx_fault": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_tx_power": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_tx_power_alarm": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_tx_power_high_alarm": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_tx_power_high_warning": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_tx_power_low_alarm": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_tx_power_low_warning": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_voltage": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_voltage_alarm": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_voltage_high_alarm": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_voltage_high_warning": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_voltage_low_alarm": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "optical_voltage_low_warning": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "poe_blink_percentage": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "poe_capacity": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "poe_class": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "poe_current": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "poe_enabled": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "poe_faults": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "poe_limit": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "poe_power": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "poe_priority": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "poe_standard": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "poe_status": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "poe_voltage": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "port_isolation": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "primary_vlan": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "private_vlan_role": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "pvid": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "rx_bytes": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "rx_discards": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "rx_errors": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "rx_speed": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "rx_total_packets": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "rx_utilization_calculated": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "secondary_vlans": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "speed": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "status": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "stp_role": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "stp_state": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "tagged_vlans": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "tx_bytes": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "tx_discards": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "tx_errors": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "tx_speed": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "tx_total_packets": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "tx_utilization_calculated": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "untagged_vlans": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          },
+          "vlan_priority": {
+            "type": "object",
+            "additional_properties": {
+              "type": "string",
+              "max_length": 512
+            }
+          }
+        },
+        "additional_properties": false,
+        "default": {}
+      },
+      "fault_rules": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "entity": {
+              "type": "string",
+              "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+              "max_length": 512
+            },
+            "values": {
+              "type": "array",
+              "min_length": 1,
+              "items": {
+                "type": "string",
+                "max_length": 512
+              }
+            },
+            "name": {
+              "type": "string",
+              "format": "description"
+            },
+            "zone": {
+              "type": "string",
+              "enum": [
+                "outer-outline",
+                "jack-outline",
+                "port-bg",
+                "jack-bg",
+                "alternate-status",
+                "link-status",
+                "trunk-status",
+                "pill-bg",
+                "pill-text"
+              ]
+            }
+          },
+          "additional_properties": false,
+          "required": [
+            "entity",
+            "values"
+          ]
+        },
+        "default": []
+      },
+      "pill_labels": {
+        "type": "object",
+        "properties": {
+          "top": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "format": "description",
+                "max_length": 1
+              },
+              "entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              }
+            },
+            "additional_properties": false
+          },
+          "bottom": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "format": "description",
+                "max_length": 1
+              },
+              "entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              }
+            },
+            "additional_properties": false
+          },
+          "number": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "format": "description",
+                "max_length": 2
+              },
+              "entity": {
+                "type": "string",
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
+              }
+            },
+            "additional_properties": false
+          }
+        },
+        "additional_properties": false,
+        "default": {}
+      }
+    },
+    "required": [
+      "port_name",
+      "port_type"
+    ]
+  },
+  "types": {
+    "rj45": {
+      "properties": {
+        "port_type": {
+          "type": "string",
+          "enum": [
+            "rj45"
+          ]
+        },
+        "alternate_mode": {
+          "type": "string",
+          "enum": [
+            "default",
+            "flow",
+            "poe",
+            "optical"
+          ],
+          "default": "poe"
+        }
+      }
+    },
+    "sfp": {
+      "properties": {
+        "port_type": {
+          "type": "string",
+          "enum": [
+            "sfp"
+          ]
+        },
+        "alternate_mode": {
+          "type": "string",
+          "enum": [
+            "default",
+            "flow",
+            "poe",
+            "optical"
+          ],
+          "default": "optical"
+        }
+      }
+    }
+  },
+  "popup_groups": {
+    "General": [
+      {
+        "key": "alias",
+        "name": "Description/Alias"
+      },
+      {
+        "key": "admin_status",
+        "name": "Administrative Status"
+      },
+      {
+        "key": "health",
+        "name": "Overall Health"
+      },
+      {
+        "key": "status",
+        "name": "Connection Status"
+      },
+      {
+        "key": "speed",
+        "name": "Negotiated Speed",
+        "format": "speed"
+      },
+      {
+        "key": "configured_speed",
+        "name": "Configured Speed",
+        "format": "speed"
+      },
+      {
+        "key": "duplex",
+        "name": "Configured Duplex"
+      },
+      {
+        "key": "cable_status",
+        "name": "Cable Status"
+      },
+      {
+        "key": "faults",
+        "name": "Faults"
+      }
+    ],
+    "VLANs": [
+      {
+        "key": "pvid",
+        "name": "Default VLAN"
+      },
+      {
+        "key": "tagged_vlans",
+        "name": "Tagged VLANs"
+      },
+      {
+        "key": "untagged_vlans",
+        "name": "Untagged VLANs"
+      },
+      {
+        "key": "acceptable_frames",
+        "name": "Acceptable Frames"
+      },
+      {
+        "key": "ingress_filtering",
+        "name": "Ingress Filtering"
+      },
+      {
+        "key": "vlan_priority",
+        "name": "VLAN Priority"
+      },
+      {
+        "key": "private_vlan_role",
+        "name": "Private VLAN Role"
+      },
+      {
+        "key": "primary_vlan",
+        "name": "Primary VLAN"
+      },
+      {
+        "key": "secondary_vlans",
+        "name": "Secondary VLANs"
+      }
+    ],
+    "PoE": [
+      {
+        "key": "poe_enabled",
+        "name": "PoE Enabled"
+      },
+      {
+        "key": "poe_class",
+        "name": "PoE Class"
+      },
+      {
+        "key": "poe_status",
+        "name": "PoE Power Status"
+      },
+      {
+        "key": "poe_limit",
+        "name": "PoE Limit",
+        "format": "number"
+      },
+      {
+        "key": "poe_priority",
+        "name": "PoE Priority"
+      },
+      {
+        "key": "poe_power",
+        "name": "PoE Power",
+        "format": "number"
+      },
+      {
+        "key": "poe_current",
+        "name": "PoE Current",
+        "format": "number"
+      },
+      {
+        "key": "poe_voltage",
+        "name": "PoE Voltage",
+        "format": "number"
+      },
+      {
+        "key": "poe_faults",
+        "name": "PoE Faults"
+      },
+      {
+        "key": "poe_blink_percentage",
+        "name": "PoE Blink Percentage",
+        "format": "number"
+      },
+      {
+        "key": "poe_capacity",
+        "name": "PoE Capacity",
+        "format": "number"
+      },
+      {
+        "key": "poe_standard",
+        "name": "PoE Standard"
+      }
+    ],
+    "Traffic": [
+      {
+        "key": "rx_speed",
+        "name": "RX Speed",
+        "format": "speed"
+      },
+      {
+        "key": "tx_speed",
+        "name": "TX Speed",
+        "format": "speed"
+      },
+      {
+        "key": "rx_utilization_calculated",
+        "name": "RX Utilization",
+        "format": "number"
+      },
+      {
+        "key": "tx_utilization_calculated",
+        "name": "TX Utilization",
+        "format": "number"
+      }
+    ],
+    "Statistics": [
+      {
+        "key": "rx_bytes",
+        "name": "RX Total Data",
+        "format": "data"
+      },
+      {
+        "key": "tx_bytes",
+        "name": "TX Total Data",
+        "format": "data"
+      },
+      {
+        "key": "rx_total_packets",
+        "name": "RX Total Packets",
+        "format": "number",
+        "scale": "packets"
+      },
+      {
+        "key": "tx_total_packets",
+        "name": "TX Total Packets",
+        "format": "number",
+        "scale": "packets"
+      },
+      {
+        "key": "rx_errors",
+        "name": "RX Errors",
+        "format": "number"
+      },
+      {
+        "key": "tx_errors",
+        "name": "TX Errors",
+        "format": "number"
+      },
+      {
+        "key": "rx_discards",
+        "name": "RX Discards",
+        "format": "number"
+      },
+      {
+        "key": "tx_discards",
+        "name": "TX Discards",
+        "format": "number"
+      }
+    ],
+    "Advanced": [
+      {
+        "key": "mac_address",
+        "name": "MAC Address"
+      },
+      {
+        "key": "mtu",
+        "name": "MTU",
+        "format": "number"
+      },
+      {
+        "key": "flow_control",
+        "name": "Flow Control"
+      },
+      {
+        "key": "last_connection_change",
+        "name": "Last Connection Change",
+        "format": "number"
+      },
+      {
+        "key": "port_isolation",
+        "name": "Port Isolation"
+      },
+      {
+        "key": "eee",
+        "name": "Energy Efficiency (EEE)"
+      },
+      {
+        "key": "igmp_snooping",
+        "name": "IGMP Snooping"
+      },
+      {
+        "key": "mld_snooping",
+        "name": "MLD Snooping"
+      },
+      {
+        "key": "loopback_state",
+        "name": "Loopback Detection"
+      },
+      {
+        "key": "dldp_protocol",
+        "name": "DLDP Status"
+      },
+      {
+        "key": "stp_state",
+        "name": "STP State"
+      },
+      {
+        "key": "stp_role",
+        "name": "STP Role"
+      },
+      {
+        "key": "lag_membership",
+        "name": "LAG"
+      },
+      {
+        "key": "lag_type",
+        "name": "LAG Type"
+      },
+      {
+        "key": "lacp_priority",
+        "name": "LACP Priority",
+        "format": "number"
+      },
+      {
+        "key": "cable_status",
+        "name": "Cable Status"
+      },
+      {
+        "key": "cable_distance",
+        "name": "Cable Distance"
+      },
+      {
+        "key": "lacp_status",
+        "name": "LACP Status"
+      },
+      {
+        "key": "cable_a_distance",
+        "name": "Cable A Distance",
+        "format": "number"
+      },
+      {
+        "key": "cable_a_status",
+        "name": "Cable A Status"
+      },
+      {
+        "key": "cable_b_distance",
+        "name": "Cable B Distance",
+        "format": "number"
+      },
+      {
+        "key": "cable_b_status",
+        "name": "Cable B Status"
+      },
+      {
+        "key": "cable_c_distance",
+        "name": "Cable C Distance",
+        "format": "number"
+      },
+      {
+        "key": "cable_c_status",
+        "name": "Cable C Status"
+      },
+      {
+        "key": "cable_d_distance",
+        "name": "Cable D Distance",
+        "format": "number"
+      },
+      {
+        "key": "cable_d_status",
+        "name": "Cable D Status"
+      }
+    ]
+  },
+  "optical_groups": [
+    {
+      "name": "Readings",
+      "sensors": [
+        {
+          "key": "optical_module_status",
+          "name": "Module Status"
+        },
+        {
+          "key": "optical_loss_signal",
+          "name": "Loss of Signal"
+        },
+        {
+          "key": "optical_tx_fault",
+          "name": "Transmitter Fault"
+        },
+        {
+          "key": "optical_temperature",
+          "name": "Temperature",
+          "format": "number"
+        },
+        {
+          "key": "optical_voltage",
+          "name": "Voltage",
+          "format": "number"
+        },
+        {
+          "key": "optical_bias_current",
+          "name": "Bias Current",
+          "format": "number"
+        },
+        {
+          "key": "optical_rx_power",
+          "name": "RX Optical Power",
+          "format": "number"
+        },
+        {
+          "key": "optical_tx_power",
+          "name": "TX Optical Power",
+          "format": "number"
+        }
+      ]
+    },
+    {
+      "name": "Thresholds",
+      "sensors": [
+        {
+          "key": "optical_temperature_low_alarm",
+          "name": "Temperature — Low Alarm",
+          "format": "number"
+        },
+        {
+          "key": "optical_temperature_low_warning",
+          "name": "Temperature — Low Warning",
+          "format": "number"
+        },
+        {
+          "key": "optical_temperature_high_warning",
+          "name": "Temperature — High Warning",
+          "format": "number"
+        },
+        {
+          "key": "optical_temperature_high_alarm",
+          "name": "Temperature — High Alarm",
+          "format": "number"
+        },
+        {
+          "key": "optical_voltage_low_alarm",
+          "name": "Voltage — Low Alarm",
+          "format": "number"
+        },
+        {
+          "key": "optical_voltage_low_warning",
+          "name": "Voltage — Low Warning",
+          "format": "number"
+        },
+        {
+          "key": "optical_voltage_high_warning",
+          "name": "Voltage — High Warning",
+          "format": "number"
+        },
+        {
+          "key": "optical_voltage_high_alarm",
+          "name": "Voltage — High Alarm",
+          "format": "number"
+        },
+        {
+          "key": "optical_bias_current_low_alarm",
+          "name": "Bias Current — Low Alarm",
+          "format": "number"
+        },
+        {
+          "key": "optical_bias_current_low_warning",
+          "name": "Bias Current — Low Warning",
+          "format": "number"
+        },
+        {
+          "key": "optical_bias_current_high_warning",
+          "name": "Bias Current — High Warning",
+          "format": "number"
+        },
+        {
+          "key": "optical_bias_current_high_alarm",
+          "name": "Bias Current — High Alarm",
+          "format": "number"
+        },
+        {
+          "key": "optical_rx_power_low_alarm",
+          "name": "RX Optical Power — Low Alarm",
+          "format": "number"
+        },
+        {
+          "key": "optical_rx_power_low_warning",
+          "name": "RX Optical Power — Low Warning",
+          "format": "number"
+        },
+        {
+          "key": "optical_rx_power_high_warning",
+          "name": "RX Optical Power — High Warning",
+          "format": "number"
+        },
+        {
+          "key": "optical_rx_power_high_alarm",
+          "name": "RX Optical Power — High Alarm",
+          "format": "number"
+        },
+        {
+          "key": "optical_tx_power_low_alarm",
+          "name": "TX Optical Power — Low Alarm",
+          "format": "number"
+        },
+        {
+          "key": "optical_tx_power_low_warning",
+          "name": "TX Optical Power — Low Warning",
+          "format": "number"
+        },
+        {
+          "key": "optical_tx_power_high_warning",
+          "name": "TX Optical Power — High Warning",
+          "format": "number"
+        },
+        {
+          "key": "optical_tx_power_high_alarm",
+          "name": "TX Optical Power — High Alarm",
+          "format": "number"
+        }
+      ]
+    },
+    {
+      "name": "Alarms",
+      "sensors": [
+        {
+          "key": "optical_temperature_alarm",
+          "name": "Temperature"
+        },
+        {
+          "key": "optical_voltage_alarm",
+          "name": "Voltage"
+        },
+        {
+          "key": "optical_bias_current_alarm",
+          "name": "Bias Current"
+        },
+        {
+          "key": "optical_rx_power_alarm",
+          "name": "RX Optical Power"
+        },
+        {
+          "key": "optical_tx_power_alarm",
+          "name": "TX Optical Power"
+        }
+      ]
+    }
+  ]
+}

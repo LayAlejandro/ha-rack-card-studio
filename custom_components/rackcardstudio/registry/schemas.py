@@ -21,7 +21,14 @@ class ComponentSchemas:
         require(category in self.definitions, f'No installed component schema for {category}')
         definition = self.definitions[category]
         require(type_code in definition['types'], f'No installed schema for {category}/{type_code}')
-        return definition['types'][type_code]
+        rule = definition['types'][type_code]
+        shared = definition.get('shared')
+        if shared is None:
+            return rule
+        # Common fields are declared once per category; type fields replace whole
+        # property rules. Existing fully specified type schemas work unchanged.
+        return {**shared, **rule, 'properties': {**shared.get('properties', {}),
+                                                **rule.get('properties', {})}}
 
     def type_field(self, category):
         return self.common['categories'][category].get('type_field', self.definitions.get(category, {}).get('type_field'))

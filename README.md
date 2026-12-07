@@ -2,16 +2,14 @@
 
 Network & infrastructure management cards for Home Assistant.
 
-Modular, hardware-independent visualization, monitoring and management of physical equipment. Current development uses YAML and a persistent registry. The graphical creation interface is deferred until the component designs are complete.
+Modular, hardware-independent visualization, monitoring and management of physical equipment. A central registry stores component definitions; YAML actions create and manage Ethernet Port Definitions.
 
-## Initial development snapshot
+## Components
 
 - Active RJ45 and SFP port graphics and configurable status colors.
 - Network Cluster Card for active switch ports, patch panels and console connectors.
 - Passive port color and information configuration, bilingual labels, and registry dependencies.
-- Generic YAML examples with no real entity bindings.
-
-The parent Network Switch Card and Switch Indicators Card are intentionally excluded while their designs remain in development. The shared backend retains its current capabilities for compatibility.
+- Registry-managed Ethernet Port Definitions and YAML action examples.
 
 ## Icons
 
@@ -19,7 +17,7 @@ All 17 original SVG sources belong in `icons/`. `www/rackcardstudio-icons.js` pr
 
 ## JavaScript and color configuration
 
-See [JavaScript components and color configuration](docs/javascript.md) for the active port zones, runtime palettes, VLAN configuration, passive connector colors and color configuration examples. Both active and passive color configuration components are included in this development snapshot.
+See [JavaScript components and color configuration](docs/javascript.md) for the active port zones, runtime palettes, VLAN configuration, passive connector colors and color configuration examples. 
 
 ## Visual examples
 
@@ -52,4 +50,14 @@ The animation demonstrates independently blinking status indicators for RJ45 and
 
 ## Getting started
 
-See [installation](docs/installation.md) and [configuration](docs/configuration.md). This is an initial private development snapshot, not a finished installable Marketplace release. Reference HA version: 2026.12. No live test of this repository snapshot has been performed.
+See [installation](docs/installation.md) and [configuration](docs/configuration.md).
+
+### Registry and Ethernet Ports
+
+- [Registry architecture](docs/registry/architecture.md)
+- [Registry operations and HA actions](docs/registry/operations.md)
+- [Identifiers](docs/registry/identifiers.md) and [validation rules](docs/registry/validation.md)
+- [Ethernet Port Definitions](docs/ethernet-port.md)
+- [Sensor associations](docs/ethernet-port-associations.md)
+- [Active port graphics and overrides](docs/ethernet-port-graphics.md)
+- [YAML examples](examples/ethernet-ports.yaml) and [JetStream associations](examples/jetstream-ports.yaml)

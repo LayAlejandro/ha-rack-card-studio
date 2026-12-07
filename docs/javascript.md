@@ -1,0 +1,112 @@
+# JavaScript components and color configuration
+
+RackCardStudio JavaScript components and active/passive graphics configuration.
+
+| File | Version | Responsibility |
+|---|---|---|
+| `ethernet-port.js` | 2.1 | Active RJ45/SFP SVG renderer, runtime state model, CSS zones, speed/activity and PoE animation, shared registry WebSocket client. Registry definition adapter and independent zone overrides. |
+| `ethernet-port-popup.js` | 1.6 | Port information dialogs, groups/tabs and shared popup rendering. |
+| `ethernet-port-translations.js` | 1.4 | Shared English and Spanish translation lookup. |
+| `ethernet-network-cluster.js` | 1.3 | Registry-backed layout for switch, patch panel and console clusters; passive SVG rendering via the icon bundle. |
+| `ethernet-passive-port-config.js` | 0.2 | Admin configuration of existing passive connector outline, background and extended information; shared graphic preview and registry save. |
+| `ethernet-vlan-setup.js` | 2.1 | Registry-backed VLAN definitions, color assignment, validation/preview and saving. No hardware writes. |
+| `rackcardstudio-icons.js` | 0.2.0 | All 17 original SVGs, project-local rackcardstudio: lookup; full SVG markup preserves CSS variables. |
+
+## Active port graphics and color zones
+
+Active graphics are rendered by `ethernet-port.js` using the four embedded original SVGs. A registry-backed card supplies actual sensor bindings, VLAN definitions, orientation and medium. The default palette is embedded in the module; the older helper-based mode can instead use the optional `examples/ethernet_port_graphics.yaml` sensor palette. Do not treat that optional YAML as a required registry-mode dependency.
+
+| CSS variable | Meaning | Unused / inactive behavior |
+|---|---|---|
+| `--ethernet-outer-outline` | Overall health in registry mode | Neutral gray when unknown |
+| `--ethernet-jack-outline` | Administrative state | Unknown gray; disabled dark gray |
+| `--ethernet-port-bg` | VLAN/PVID | Default #CCCCCC if no assigned color |
+| `--ethernet-jack-bg` | Flow control when configured | White if disabled, light gray if unknown |
+| `--ethernet-alternate-status` | RJ45 PoE class/delivery; SFP optical state | Gray/idle/disabled depending on readings |
+| `--ethernet-link-status` | Link speed/activity | Gray/idle/disabled depending on readings |
+| `--ethernet-trunk-status` | Tagged VLAN symbol | Matches port-bg when not tagged |
+| `--ethernet-pill-bg` | LAG/LACP badge | Matches jack-bg with no membership |
+| `--ethernet-pill-text` | LAG/LACP text | Matches jack-bg with no membership |
+
+“Unused” is a graphical description, not a single operational state. An unbound, disabled or enabled-but-disconnected port can have different colors. The outer outline and status lights follow the actual runtime model; the trunk symbol and empty LAG badge blend into their matching background. The visual examples isolate individual zones for comparison. The pill background and pill text are isolated separately; the text example keeps a dark badge in both columns. Demo colors are illustrative, not additional runtime palette definitions.
+
+### Current embedded runtime palette
+
+#### Health
+
+| Value | Color |
+|---|---|
+| unknown | `#999999` |
+| disabled | `#666666` |
+| idle | `#CCCC99` |
+| healthy | `#00FF66` |
+| warning | `#FFCC00` |
+| fault | `#FF0000` |
+
+#### Administrative status
+
+| Value | Color |
+|---|---|
+| unknown | `#999999` |
+| disabled | `#666666` |
+| enabled | `#00FF66` |
+| warning | `#FFCC00` |
+| fault | `#FF0000` |
+
+#### Flow control
+
+| Value | Color |
+|---|---|
+| unknown | `#CCCCCC` |
+| disabled | `#FFFFFF` |
+| enabled | `#99CCFF` |
+
+#### Link speed (Mbps)
+
+| Value | Color |
+|---|---|
+| 10 | `#FFFFFF` |
+| 100 | `#FF9900` |
+| 1000 | `#00FF66` |
+| 2500 | `#0033FF` |
+| 5000 | `#9900FF` |
+| 10000 | `#00CCCC` |
+| 25000 | `#FFFF00` |
+| 40000 | `#FF3399` |
+| 100000 | `#00FFFF` |
+| 400000 | `#3333CC` |
+
+#### PoE class (registry mode)
+
+| Value | Color |
+|---|---|
+| 0 | `#FFFF99` |
+| 1 | `#CCFFCC` |
+| 2 | `#FFFF00` |
+| 3 | `#CCFF33` |
+| 4 | `#FFCC00` |
+| 5 | `#FF9900` |
+| 6 | `#FF6600` |
+| 7 | `#FF0000` |
+| 8 | `#CC0033` |
+
+#### PoE standard/status (legacy mode)
+
+| Value | Color |
+|---|---|
+| unknown | `#999999` |
+| disabled | `#666666` |
+| idle | `#CCCC99` |
+| af | `#FFCC00` |
+| at | `#FF9900` |
+| bt3 | `#FF6600` |
+| bt4 | `#FF3300` |
+| fault | `#FF0000` |
+
+Tagged VLAN marker: `#003366`. In registry mode, connected copper PoE delivery uses the reported PoE class, rather than the legacy standard palette. SFP optical status uses health colors and reported alarms/loss/faults. The runtime suppresses link/alternate animations when appropriate for disabled/disconnected ports; animation timing uses available utilization or PoE percentage data. VLAN colors come from the device registry. See the schema for the available assigned-color palette.
+
+## Passive connectors
+
+The full SVG markup in `rackcardstudio-icons.js` is looked up by the project-local `rackcardstudio:` namespace. The cluster renderer sets `--connector-outline` (default `#666666`) and `--connector-bg` (default `#FFFFFF`) independently. The configuration popup changes these properties and the optional plain-text information for each existing passive port, stored in its device registry record. USB-C uses the same symmetrical SVG for either orientation. The namespace is internal to RackCardStudio, not registered as a native HA icon provider.
+
+See [Ethernet Port Definitions](ethernet-port.md) and [zone overrides](ethernet-port-graphics.md) for the registry-based configuration API.

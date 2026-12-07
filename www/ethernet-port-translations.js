@@ -1,5 +1,17 @@
-// Ethernet Port translations v1.3. Only predefined labels and recognized status fields are translated.
+// Ethernet Port translations v1.4. Only predefined labels and recognized status fields are translated.
 const ES = {
+  "PoE Blink Percentage": "Porcentaje de Parpadeo PoE",
+  "PoE Capacity": "Capacidad PoE",
+  "PoE Standard": "Estándar PoE",
+  "Cable A Status": "Estado del Cable A",
+  "Cable A Distance": "Distancia del Cable A",
+  "Cable B Status": "Estado del Cable B",
+  "Cable B Distance": "Distancia del Cable B",
+  "Cable C Status": "Estado del Cable C",
+  "Cable C Distance": "Distancia del Cable C",
+  "Cable D Status": "Estado del Cable D",
+  "Cable D Distance": "Distancia del Cable D",
+
   "No Switch Indicators Configured": "Sin Indicadores del Switch Configurados",
   "Indicators are available only for switches.": "Los Indicadores Solo Están Disponibles para Switches.",
   "Indicator control unavailable.": "Control del Indicador No Disponible.",

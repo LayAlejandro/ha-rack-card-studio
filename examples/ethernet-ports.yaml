@@ -1,0 +1,36 @@
+# Copy one action at a time into HA Tools > Actions.
+action: rackcardstudio.create
+data:
+  request_id: ethernet-example-create-01
+  items:
+  - category: ethernet_ports
+    type: rj45
+    record:
+      port_name: Example RJ45 Port
+      zone_overrides:
+        jack-outline:
+          color: '#0066CC'
+          percentage: 35
+          background: '#666666'
+        alternate-status:
+          color: '#FFCC00'
+          percentage: 70
+          background: '#999999'
+  - category: ethernet_ports
+    type: sfp
+    record:
+      port_name: Example SFP Port
+---
+action: rackcardstudio.query
+data:
+  category: ethernet_ports
+  type: rj45
+---
+action: rackcardstudio.query
+data:
+  category: ethernet_ports
+  type: sfp
+---
+action: rackcardstudio.export
+data:
+  category: ethernet_ports
