@@ -1,0 +1,131 @@
+"""Physical cluster constraints and destructive layout changes."""
+from copy import deepcopy
+from .validation import require
+
+CONNECTORS = ('rj45', 'sfp', 'db9', 'usb-a', 'usb-c', 'usb-mini-b', 'usb-micro-b')
+LIMITS = {'swi': 16, 'pp': 32, 'con': 2}
+
+
+def coord(row, column):
+    return f'R{row:02}C{column:02}'
+
+
+def grid(record):
+    rows, cols = record['rows'], record['columns']
+    require(type(rows) is int and 1 <= rows <= 2 and type(cols) is int and 1 <= cols <= 32,
+            'Invalid cluster dimensions')
+    return [coord(r, c) for r in range(1, rows + 1) for c in range(1, cols + 1)]
+
+
+def positions(record):
+    keys = grid(record)
+    empty = record.get('empty_positions', [])
+    stagger = record['staggering']
+    return [k for k in keys if k not in empty and (stagger == 'none' or
+            (int(k[1:3]) + int(k[4:])) % 2 == (0 if stagger == 'staggered_use' else 1))]
+
+
+def numbers(record):
+    keys = positions(record)
+    if record['rows'] == 2 and record['numbering'] == 'vertical':
+        keys.sort(key=lambda k: (k[4:], k[:3]))
+    return {k: record['start_port'] + i * (record['step'] if record['rows'] == 1 else 1)
+            for i, k in enumerate(keys)}
+
+
+def normalize(record, type_code, common):
+    medium = record['port_type']
+    limit = 8 if type_code == 'swi' and medium == 'sfp' else LIMITS[type_code]
+    require(record['columns'] <= limit, f'Maximum columns: {limit}')
+    require(record['rows'] == 1 or record['step'] == 1, 'Two rows require step 1')
+    keys = grid(record)
+    empty = record.get('empty_positions', [])
+    require(len(empty) == len(set(empty)) and set(empty) <= set(keys), 'Invalid empty positions')
+    occupied = positions(record)
+    require(bool(occupied), 'At least one occupied position is required')
+    require(max(numbers(record).values()) <= 999, 'Port numbering exceeds 999')
+    require(set(record['ports']) <= set(occupied), 'Port data outside occupied positions')
+    record['border_color'] = record['border_color'].upper()
+    ports = {}
+    for key in occupied:
+        supplied = record['ports'].get(key, {})
+        port = {'description': '', **supplied}
+        if type_code == 'swi':
+            identifier = port.setdefault('port_id', f'epc_{medium}_0')
+            require(identifier.startswith(f'epc_{medium}_'), f'{key}: incompatible Ethernet port type')
+        else:
+            port = {'outline':'#666666', 'bg':'#FFFFFF', 'information':'', **port}
+            for field in ('outline','bg'):
+                port[field] = port[field].upper()
+            if type_code == 'con':
+                # Missing orientation inherits row settings; do not materialize a per-port override.
+                port.setdefault('connector', medium)
+        ports[key] = port
+    record['ports'] = ports
+
+
+def prepare_edit(old, record, supplied, old_type, new_type, operation, confirmed, rule):
+    """Normalize inherited data only; explicit incompatible new data is rejected."""
+    defaults = {k: deepcopy(v['default']) for k,v in rule['properties'].items() if 'default' in v}
+    candidate = {**defaults, **record}
+    changed = old_type != new_type or candidate['port_type'] != old['port_type']
+    if old_type != new_type and operation == 'update':
+        if 'port_type' not in supplied and candidate['port_type'] not in rule['properties']['port_type']['enum']:
+            record['port_type'] = candidate['port_type'] = defaults['port_type']
+        if 'staggering' not in supplied and candidate['staggering'] not in rule['properties']['staggering']['enum']:
+            record['staggering'] = candidate['staggering'] = defaults['staggering']
+        if 'empty_positions' not in rule['properties'] and 'empty_positions' not in supplied:
+            record.pop('empty_positions', None); candidate.pop('empty_positions', None)
+    if candidate['rows'] == 2 and candidate['step'] == 2 and 'step' not in supplied:
+        record['step'] = candidate['step'] = 1
+    if 'empty_positions' not in supplied and 'empty_positions' in candidate:
+        record['empty_positions'] = candidate['empty_positions'] = [k for k in candidate['empty_positions'] if k in grid(candidate)]
+    occupied = set(positions(candidate))
+    removed = set(old['ports']) - occupied
+    destructive = changed or candidate['rows'] < old['rows'] or candidate['columns'] < old['columns'] or bool(removed)
+    require(not destructive or confirmed, 'Cluster layout/type change requires confirm_destructive: true; removed/incompatible port data will be deleted')
+    if operation == 'update' and 'ports' not in supplied:
+        # Existing physical position data survives only while that position and its fields remain compatible.
+        ports = {}
+        accepted = rule['properties']['ports']['additional_properties']['properties']
+        for key, port in old['ports'].items():
+            if key not in occupied:
+                continue
+            kept = {k:deepcopy(v) for k,v in port.items() if k in accepted}
+            if new_type == 'swi' and changed:
+                kept.pop('port_id', None)
+            if new_type == 'con' and old_type != 'con':
+                kept.pop('connector', None); kept.pop('orientation', None)
+            ports[key] = kept
+        record['ports'] = ports
+    return record
+
+
+def view(state, common, identifier, can_read):
+    """Return only data needed to render one cluster, honoring HA entity reads."""
+    from .catalog import lookup
+    cluster = deepcopy(lookup(state, common, identifier))
+    definitions = []
+    if cluster['cluster_type'] == 'swi':
+        for port_id in dict.fromkeys(port['port_id'] for port in cluster['ports'].values()):
+            definition = deepcopy(lookup(state, common, port_id))
+            if 'entities' in definition:
+                definition['entities'] = {key: value for key, value in definition['entities'].items()
+                                          if can_read(value.split(':', 1)[0])}
+                definition['status_maps'] = {key: value for key,value in definition.get('status_maps', {}).items()
+                                             if key in definition['entities']}
+            for override in definition.get('zone_overrides', {}).values():
+                for field in ('color_entity','percentage_entity','background_entity','alternate_color_entity'):
+                    if field in override and not can_read(override[field].split(':',1)[0]):
+                        del override[field]
+            for label in definition.get('pill_labels', {}).values():
+                if 'entity' in label and not can_read(label['entity'].split(':',1)[0]):
+                    del label['entity']
+            if 'fault_rules' in definition:
+                definition['fault_rules'] = [rule for rule in definition['fault_rules'] if can_read(rule['entity'].split(':',1)[0])]
+            definitions.append(definition)
+    unit = None
+    if cluster['parent_unit_id'] is not None:
+        parent = lookup(state, common, cluster['parent_unit_id'])
+        unit = {k: deepcopy(parent[k]) for k in ('vlans','assign_vlan_colors') if k in parent}
+    return {'revision':state['revision'], 'cluster':cluster, 'definitions':definitions, 'unit':unit}

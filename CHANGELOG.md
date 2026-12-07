@@ -1,5 +1,14 @@
 # Changelog
 
+## Registry 0.4.0 / Cluster Card 1.4
+
+- Add independent switch, patch panel and console cluster definitions, with coordinate-based assignments and passive connector settings.
+- Add filtered Ethernet Port selection, cross-cluster reuse and generic ports.
+- Add per-cluster and per-port configuration, long-press access, conditional controls and save/discard navigation.
+- Require confirmation for destructive layout and type changes; delete removed and incompatible port data.
+- Add scoped dashboard views, registry revision subscriptions and English/Spanish configuration labels.
+- Add cluster configuration reference and four dashboard layouts.
+
 ## Registry 0.3.0 / Ethernet Port renderer 2.1
 
 - Define RJ45 and SFP Ethernet Port records with shared validation and generated IDs.

@@ -6,10 +6,10 @@ RackCardStudio JavaScript components and active/passive graphics configuration.
 |---|---|---|
 | `ethernet-port.js` | 2.1 | Active RJ45/SFP SVG renderer, runtime state model, CSS zones, speed/activity and PoE animation, shared registry WebSocket client. Registry definition adapter and independent zone overrides. |
 | `ethernet-port-popup.js` | 1.6 | Port information dialogs, groups/tabs and shared popup rendering. |
-| `ethernet-port-translations.js` | 1.4 | Shared English and Spanish translation lookup. |
-| `ethernet-network-cluster.js` | 1.3 | Registry-backed layout for switch, patch panel and console clusters; passive SVG rendering via the icon bundle. |
-| `ethernet-passive-port-config.js` | 0.2 | Admin configuration of existing passive connector outline, background and extended information; shared graphic preview and registry save. |
-| `ethernet-vlan-setup.js` | 2.1 | Registry-backed VLAN definitions, color assignment, validation/preview and saving. No hardware writes. |
+| `ethernet-port-translations.js` | 1.5 | Shared English and Spanish translation lookup. |
+| `ethernet-network-cluster.js` | 1.4 | Independent active and passive cluster layout, port rendering, numbering, descriptions and interactions. |
+| `rackcardstudio-cluster-config.js` | 0.1.0 | Shared compact Per Cluster and Per Port configuration popup. |
+| `rackcardstudio-registry.js` | 0.1.0 | Shared registry actions, scoped component views and revision subscriptions. |
 | `rackcardstudio-icons.js` | 0.2.0 | All 17 original SVGs, project-local rackcardstudio: lookup; full SVG markup preserves CSS variables. |
 
 ## Active port graphics and color zones
@@ -107,6 +107,6 @@ Tagged VLAN marker: `#003366`. In registry mode, connected copper PoE delivery u
 
 ## Passive connectors
 
-The full SVG markup in `rackcardstudio-icons.js` is looked up by the project-local `rackcardstudio:` namespace. The cluster renderer sets `--connector-outline` (default `#666666`) and `--connector-bg` (default `#FFFFFF`) independently. The configuration popup changes these properties and the optional plain-text information for each existing passive port, stored in its device registry record. USB-C uses the same symmetrical SVG for either orientation. The namespace is internal to RackCardStudio, not registered as a native HA icon provider.
+The full SVG markup in `rackcardstudio-icons.js` is looked up by the project-local `rackcardstudio:` namespace. The cluster renderer sets `--connector-outline` (default `#666666`) and `--connector-bg` (default `#FFFFFF`) independently. The configuration popup changes these properties and the optional plain-text information for each existing passive port, stored in its cluster registry record. USB-C uses the same symmetrical SVG for either orientation. The namespace is internal to RackCardStudio, not registered as a native HA icon provider.
 
 See [Ethernet Port Definitions](ethernet-port.md) and [zone overrides](ethernet-port-graphics.md) for the registry-based configuration API.

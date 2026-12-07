@@ -64,3 +64,7 @@ These records are provided by the catalog, not stored as custom components, and 
 ## Python interface
 
 `query(state, schema, category=None, type_code=None, identifier=None, include_generic=True)` creates a filtered snapshot. `lookup(state, schema, identifier)` resolves a custom or built-in definition for internal validation. `generic_records(schema, category)` constructs immutable-in-practice built-in definitions on demand. `RegistryOperations.query()` reads through the locked store; `RegistryOperations.export()` serializes the resulting snapshot using safe YAML output.
+
+## Dashboard views
+
+Authenticated dashboard clients can request one component through the WebSocket command `rackcardstudio/view` with `component_id`. The cluster projection returns the requested cluster, the Ethernet Port Definitions assigned to its positions, and its parent Unit VLAN display settings. It omits unassigned definitions and entity bindings for which the current HA user lacks read permission. Static display metadata, including descriptions and passive information, is available to authenticated HA users; it is not a separate component-level access-control system. The `rackcardstudio/subscribe` WebSocket command publishes revision notifications. Full catalog queries, exports and mutations remain administrator-only.

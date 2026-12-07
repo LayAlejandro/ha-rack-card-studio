@@ -8,13 +8,16 @@ _LOGGER = logging.getLogger(__name__)
 async def async_setup(hass, config):
     """Register administrator-only registry actions and initialize the catalog."""
     import probatio
-    from homeassistant.core import SupportsResponse
+    from homeassistant.core import SupportsResponse, callback
+    from homeassistant.components import websocket_api
+    from homeassistant.auth.permissions.const import POLICY_READ
     from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
     from homeassistant.helpers.service import async_register_admin_service
     from .registry.storage import RegistryStore, StorageError, DurabilityError
     from .registry.operations import RegistryOperations
     from .registry.validation import ValidationError, require
     from .registry.yaml_input import load_items
+    from .registry.views import component_view
 
     def initialize():
         store = RegistryStore(hass.config.path('rackcardstudio_registry.json'))
@@ -59,4 +62,28 @@ async def async_setup(hass, config):
     for operation in ('create','import','update','replace','delete','query','export'):
         async_register_admin_service(hass, DOMAIN, operation, handler_for(operation), schema=action_schema,
             supports_response=SupportsResponse.ONLY if operation in ('query','export') else SupportsResponse.OPTIONAL)
+    @websocket_api.websocket_command({probatio.Required('type'): DOMAIN + '/view', probatio.Required('component_id'): str})
+    @websocket_api.async_response
+    async def ws_view(hass, connection, msg):
+        try:
+            state = await hass.async_add_executor_job(registry.store.read)
+            user = connection.user
+            result = component_view(state, registry.schemas, msg['component_id'],
+                                    lambda entity: user.is_admin or user.permissions.check_entity(entity, POLICY_READ))
+        except (StorageError, ValidationError, ValueError, TypeError) as exc:
+            connection.send_error(msg['id'], 'invalid_config', str(exc))
+            return
+        connection.send_result(msg['id'], result)
+
+    @websocket_api.websocket_command({probatio.Required('type'): DOMAIN + '/subscribe'})
+    @callback
+    def ws_subscribe(hass, connection, msg):
+        @callback
+        def changed(event):
+            connection.send_event(msg['id'], {'revision': event.data['revision']})
+        connection.subscriptions[msg['id']] = hass.bus.async_listen('rackcardstudio_registry_changed', changed)
+        connection.send_result(msg['id'])
+
+    websocket_api.async_register_command(hass, ws_view)
+    websocket_api.async_register_command(hass, ws_subscribe)
     return True

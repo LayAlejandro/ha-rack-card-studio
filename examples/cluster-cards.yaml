@@ -1,0 +1,17 @@
+# Full-width view for the four definitions created in cluster-registry.yaml.
+# Replace the sample IDs with the IDs returned by the import action.
+views:
+  - title: Cluster Examples
+    path: cluster-examples
+    type: panel
+    cards:
+      - type: vertical-stack
+        cards:
+          - type: custom:rackcardstudio-cluster
+            cluster_id: cid_swi_1
+          - type: custom:rackcardstudio-cluster
+            cluster_id: cid_swi_2
+          - type: custom:rackcardstudio-cluster
+            cluster_id: cid_pp_3
+          - type: custom:rackcardstudio-cluster
+            cluster_id: cid_con_4

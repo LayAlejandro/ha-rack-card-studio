@@ -1,40 +1,38 @@
 # Installation
 
-## Registry and Ethernet Port Definitions
+## Registry
 
-1. Copy the complete `custom_components/rackcardstudio/` directory into `/config/custom_components/rackcardstudio/`.
-2. Add this top-level entry to the existing `/config/configuration.yaml`:
+1. Copy `custom_components/rackcardstudio/` into `/config/custom_components/rackcardstudio/`.
+2. Add the following top-level entry to the existing `/config/configuration.yaml`:
 
    ```yaml
    rackcardstudio:
    ```
 
-3. Restart Home Assistant to register the integration's actions. The registry is stored at `/config/rackcardstudio_registry.json`; there is no separate component-definition YAML file.
-4. Open **Tools → Actions** and run `rackcardstudio.query` with `category: ethernet_ports`. Use `rackcardstudio.create` or `rackcardstudio.import` to define hardware ports; see [operations](registry/operations.md) and [Ethernet Port Definitions](ethernet-port.md).
-5. Copy the renderer, popup and translation modules into `/config/www/`. Set their dashboard JavaScript module resource versions to `2.1`, `1.6` and `1.4` respectively; refresh the browser after changing the URLs.
+3. Restart Home Assistant to register the integration's actions. The persistent registry is `/config/rackcardstudio_registry.json`.
+4. Open **Tools → Actions**. Use `rackcardstudio.create` or `rackcardstudio.import` to create Ethernet Port Definitions and clusters. See [registry operations](registry/operations.md).
 
-## Existing network cluster configurations
+## Dashboard resources
 
-The `ethernet_registry` integration supports the original cluster configuration format. Its installation and resource list are below.
+Copy these files into `/config/www/`. Add the first four as JavaScript module resources:
 
-1. Copy `custom_components/ethernet_registry/` into `/config/custom_components/ethernet_registry/` and the completed frontend JS modules into `/config/www/`. Copy `rackcardstudio-icons.js` alongside the Cluster Card; it is imported automatically and does not need a separate resource entry.
-2. For a fresh registry only, copy `examples/ethernet_registry_example.yaml` to `/config/ethernet_registry_example.yaml` and merge this configuration into the existing `configuration.yaml` (do not replace the file):
+| Resource | Version |
+|---|---|
+| `/local/ethernet-port-translations.js?v=1.5` | 1.5 |
+| `/local/ethernet-port-popup.js?v=1.6` | 1.6 |
+| `/local/ethernet-port.js?v=2.1` | 2.1 |
+| `/local/ethernet-network-cluster.js?v=1.4` | 1.4 |
 
-   ```yaml
-   ethernet_registry:
-     seed_file: ethernet_registry_example.yaml
-   ```
+The Cluster Card imports these three modules automatically; copy them alongside the resource files without adding separate resource entries:
 
-3. Restart HA for the Python integration. Existing installations with a registry JSON do not automatically import a replacement seed file. Do not delete their registry.
-4. Register the following JavaScript module resources (existing higher cache versions should not be decreased):
+- `rackcardstudio-icons.js` (0.2.0)
+- `rackcardstudio-registry.js` (0.1.0)
+- `rackcardstudio-cluster-config.js` (0.1.0)
 
-   - `/local/ethernet-port-translations.js?v=1.4`
-   - `/local/ethernet-port-popup.js?v=1.6`
-   - `/local/ethernet-port.js?v=2.1`
-   - `/local/ethernet-network-cluster.js?v=1.3`
-   - `/local/ethernet-passive-port-config.js?v=0.2`
-   - `/local/ethernet-vlan-setup.js?v=2.1` (optional VLAN configuration)
+Refresh the browser after adding or changing JavaScript resource URLs. Generic active and passive ports do not require hardware integrations. The SVG bundle supplies the project's `rackcardstudio:` namespace internally; no separate Custom Icon integration is needed.
 
-5. Use the dashboard example in a YAML dashboard. Active ports render without actual bindings but have unavailable data. Passive icons use the bundled project-local `rackcardstudio:` namespace; the external Custom Icon provider is not required.
+## First cluster
 
-The optional graphics palette YAML is supplied unchanged as a reference for the older helper-based configuration. Registry mode uses the embedded default palette. Do not install legacy hardware-specific helpers or backend services simply to display registry-based clusters.
+Import the [four example cluster definitions](../examples/cluster-registry.yaml) through **Tools → Actions**. Use the returned `cluster_id` values in [the dashboard example](../examples/cluster-cards.yaml). To display active port data, create Ethernet Port Definitions using entity IDs from your own installation and assign them to cluster positions through YAML actions or the cluster configuration popup.
+
+Registry actions and configuration changes require HA administrator access. Authenticated users can view individual cluster cards and their configured display metadata; entity-driven values and bindings respect HA entity read permissions. Registry changes through the actions or popup do not require a restart.

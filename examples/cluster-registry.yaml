@@ -1,0 +1,79 @@
+action: rackcardstudio.import
+data:
+  request_id: cluster-visual-examples-1
+  items:
+    - category: clusters
+      type: swi
+      alias: rj45_example
+      record:
+        cluster_name: Left RJ45 for Garage Switch
+        port_type: rj45
+        rows: 2
+        columns: 8
+        show_port_numbers: true
+        numbering: vertical
+        show_description: true
+        top_graphic: above
+        bottom_graphic: below
+        top_row_order: [description, number, graphic]
+        bottom_row_order: [graphic, number, description]
+        border_color: '#356B9D'
+        border_width: 3
+        border_radius: 5
+        padding_between_ports: 3
+        ports:
+          R01C01: {description: Router}
+          R02C02: {description: Camera}
+          R01C04: {description: Office}
+          R02C06: {description: NAS}
+    - category: clusters
+      type: swi
+      alias: sfp_example
+      record:
+        cluster_name: SFP Uplink Ports
+        port_type: sfp
+        rows: 1
+        columns: 6
+        top_graphic: below
+        start_port: 1
+        step: 2
+        show_port_numbers: true
+        show_description: false
+        show_border: false
+    - category: clusters
+      type: pp
+      alias: patch_example
+      record:
+        cluster_name: Staggered Patch Panel
+        rows: 2
+        columns: 10
+        staggering: staggered_use
+        numbering: horizontal
+        start_port: 101
+        port_number_digits: 3
+        show_port_numbers: true
+        show_description: true
+        description_max_length: 12
+        top_row_order: [number, description, graphic]
+        bottom_row_order: [graphic, description, number]
+        ports:
+          R01C01: {description: Router, outline: '#336699', bg: '#DAE9F8', information: 'Office network'}
+          R01C03: {description: Camera, outline: '#006633', bg: '#CDEFCF'}
+          R01C05: {description: Office, outline: '#CC6600', bg: '#FFE0B3'}
+          R02C02: {description: NAS, outline: '#663399', bg: '#EBDEF5'}
+          R02C04: {description: Access Pt, outline: '#996600', bg: '#FFF2B3'}
+    - category: clusters
+      type: con
+      alias: console_example
+      record:
+        cluster_name: Vertical Console Ports
+        rows: 2
+        columns: 1
+        show_border: true
+        show_port_numbers: false
+        show_description: true
+        top_row_order: [description, number, graphic]
+        bottom_row_order: [description, number, graphic]
+        ports:
+          R01C01: {connector: usb-c, orientation: above, description: USB-C}
+          R02C01: {connector: rj45, orientation: above, description: Console}

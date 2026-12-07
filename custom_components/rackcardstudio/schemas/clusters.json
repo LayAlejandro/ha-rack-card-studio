@@ -1,0 +1,415 @@
+{
+  "type_field": "cluster_type",
+  "implementation": "cluster_rules",
+  "shared": {
+    "properties": {
+      "cluster_name": {
+        "type": "string",
+        "format": "name"
+      },
+      "rows": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 2,
+        "default": 1
+      },
+      "start_port": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 999,
+        "default": 1
+      },
+      "step": {
+        "enum": [
+          1,
+          2
+        ],
+        "default": 1
+      },
+      "numbering": {
+        "enum": [
+          "horizontal",
+          "vertical"
+        ],
+        "default": "vertical"
+      },
+      "top_graphic": {
+        "enum": [
+          "above",
+          "below"
+        ],
+        "default": "above"
+      },
+      "bottom_graphic": {
+        "enum": [
+          "above",
+          "below"
+        ],
+        "default": "below"
+      },
+      "show_port_numbers": {
+        "type": "boolean",
+        "default": false
+      },
+      "port_number_digits": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 3,
+        "default": 2
+      },
+      "show_description": {
+        "type": "boolean",
+        "default": false
+      },
+      "description_max_length": {
+        "type": "integer",
+        "minimum": 5,
+        "maximum": 64,
+        "default": 8
+      },
+      "top_row_order": {
+        "enum": [
+          [
+            "number",
+            "description",
+            "graphic"
+          ],
+          [
+            "description",
+            "number",
+            "graphic"
+          ],
+          [
+            "graphic",
+            "number",
+            "description"
+          ],
+          [
+            "graphic",
+            "description",
+            "number"
+          ]
+        ],
+        "default": [
+          "number",
+          "description",
+          "graphic"
+        ]
+      },
+      "bottom_row_order": {
+        "enum": [
+          [
+            "number",
+            "description",
+            "graphic"
+          ],
+          [
+            "description",
+            "number",
+            "graphic"
+          ],
+          [
+            "graphic",
+            "number",
+            "description"
+          ],
+          [
+            "graphic",
+            "description",
+            "number"
+          ]
+        ],
+        "default": [
+          "graphic",
+          "description",
+          "number"
+        ]
+      },
+      "show_border": {
+        "type": "boolean",
+        "default": true
+      },
+      "border_color": {
+        "type": "string",
+        "pattern": "#[0-9A-Fa-f]{6}",
+        "default": "#999999"
+      },
+      "border_width": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 6,
+        "default": 2
+      },
+      "border_radius": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 8,
+        "default": 3
+      },
+      "padding_inside": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 25,
+        "default": 4
+      },
+      "padding_outside": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 25,
+        "default": 4
+      },
+      "padding_between_ports": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 25,
+        "default": 2
+      },
+      "parent_unit_id": {
+        "default": null
+      }
+    },
+    "required": [
+      "cluster_name",
+      "cluster_type"
+    ],
+    "additional_properties": false
+  },
+  "types": {
+    "swi": {
+      "properties": {
+        "cluster_type": {
+          "enum": [
+            "swi"
+          ]
+        },
+        "port_type": {
+          "enum": [
+            "rj45",
+            "sfp"
+          ],
+          "default": "rj45"
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16,
+          "default": 1
+        },
+        "staggering": {
+          "enum": [
+            "none",
+            "staggered_use",
+            "staggered_skip"
+          ],
+          "default": "none"
+        },
+        "ports": {
+          "type": "object",
+          "additional_properties": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string",
+                "format": "description",
+                "default": ""
+              },
+              "port_id": {
+                "type": "string"
+              }
+            },
+            "additional_properties": false
+          },
+          "default": {}
+        }
+      },
+      "references": [
+        {
+          "path": [
+            "parent_unit_id"
+          ],
+          "category": "units",
+          "nullable": true
+        },
+        {
+          "path": [
+            "ports",
+            "*",
+            "port_id"
+          ],
+          "category": "ethernet_ports",
+          "types": [
+            "rj45",
+            "sfp"
+          ],
+          "allow_generic": true,
+          "unique": true
+        }
+      ]
+    },
+    "pp": {
+      "properties": {
+        "cluster_type": {
+          "enum": [
+            "pp"
+          ]
+        },
+        "port_type": {
+          "enum": [
+            "rj45"
+          ],
+          "default": "rj45"
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32,
+          "default": 1
+        },
+        "staggering": {
+          "enum": [
+            "none",
+            "staggered_use",
+            "staggered_skip"
+          ],
+          "default": "none"
+        },
+        "ports": {
+          "type": "object",
+          "additional_properties": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string",
+                "format": "description",
+                "default": ""
+              },
+              "outline": {
+                "type": "string",
+                "pattern": "#[0-9A-Fa-f]{6}",
+                "default": "#666666"
+              },
+              "bg": {
+                "type": "string",
+                "pattern": "#[0-9A-Fa-f]{6}",
+                "default": "#FFFFFF"
+              },
+              "information": {
+                "type": "string",
+                "format": "description",
+                "default": ""
+              }
+            },
+            "additional_properties": false
+          },
+          "default": {}
+        }
+      },
+      "references": [
+        {
+          "path": [
+            "parent_unit_id"
+          ],
+          "category": "units",
+          "nullable": true
+        }
+      ]
+    },
+    "con": {
+      "properties": {
+        "cluster_type": {
+          "enum": [
+            "con"
+          ]
+        },
+        "port_type": {
+          "enum": [
+            "rj45",
+            "sfp",
+            "db9",
+            "usb-a",
+            "usb-c",
+            "usb-mini-b",
+            "usb-micro-b"
+          ],
+          "default": "rj45"
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2,
+          "default": 1
+        },
+        "staggering": {
+          "enum": [
+            "none"
+          ],
+          "default": "none"
+        },
+        "ports": {
+          "type": "object",
+          "additional_properties": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string",
+                "format": "description",
+                "default": ""
+              },
+              "outline": {
+                "type": "string",
+                "pattern": "#[0-9A-Fa-f]{6}",
+                "default": "#666666"
+              },
+              "bg": {
+                "type": "string",
+                "pattern": "#[0-9A-Fa-f]{6}",
+                "default": "#FFFFFF"
+              },
+              "information": {
+                "type": "string",
+                "format": "description",
+                "default": ""
+              },
+              "connector": {
+                "enum": [
+                  "rj45",
+                  "sfp",
+                  "db9",
+                  "usb-a",
+                  "usb-c",
+                  "usb-mini-b",
+                  "usb-micro-b"
+                ]
+              },
+              "orientation": {
+                "enum": [
+                  "above",
+                  "below"
+                ]
+              }
+            },
+            "additional_properties": false
+          },
+          "default": {}
+        },
+        "empty_positions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "R[0-9]{2}C[0-9]{2}"
+          },
+          "default": []
+        }
+      },
+      "references": [
+        {
+          "path": [
+            "parent_unit_id"
+          ],
+          "category": "units",
+          "nullable": true
+        }
+      ]
+    }
+  }
+}

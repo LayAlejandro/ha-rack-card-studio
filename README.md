@@ -7,8 +7,8 @@ Modular, hardware-independent visualization, monitoring and management of physic
 ## Components
 
 - Active RJ45 and SFP port graphics and configurable status colors.
-- Network Cluster Card for active switch ports, patch panels and console connectors.
-- Passive port color and information configuration, bilingual labels, and registry dependencies.
+- Independent Cluster Cards for active RJ45 and SFP switch ports, patch panels and console connectors.
+- Per-cluster and per-port configuration popups, passive connector colors and information, and bilingual labels.
 - Registry-managed Ethernet Port Definitions and YAML action examples.
 
 ## Icons
@@ -61,3 +61,11 @@ See [installation](docs/installation.md) and [configuration](docs/configuration.
 - [Sensor associations](docs/ethernet-port-associations.md)
 - [Active port graphics and overrides](docs/ethernet-port-graphics.md)
 - [YAML examples](examples/ethernet-ports.yaml) and [JetStream associations](examples/jetstream-ports.yaml)
+
+### Cluster Cards
+
+Define independent switch, patch panel and console clusters with configurable numbering, orientation, descriptions, borders and spacing. Long-press a port to edit its configuration. The same hardware Ethernet Port Definition can be displayed in different independent clusters, while each cluster retains its own layout and labels.
+
+- [Cluster Card reference](docs/cluster-card.md)
+- [Four example cluster definitions](examples/cluster-registry.yaml)
+- [Cluster Examples dashboard](examples/cluster-cards.yaml)

@@ -26,6 +26,8 @@ Clusters own their own layout, numbering, descriptions, connector colors and ext
 | `registry/operations.py` | Atomic mutations, persistent request receipts and YAML export |
 | `registry/references.py` | Schema-declared references, type-change rewrites and dependency checks |
 | `registry/catalog.py` | Filtered component snapshots and built-in definitions |
+| `registry/views.py` | Schema-dispatched read-only projections for dashboard cards |
+| `registry/cluster_rules.py` | Cluster layout constraints, per-position normalization, destructive edits and scoped cluster views |
 | `registry/yaml_input.py` | Strict safe YAML input parsing |
 | `registry/__init__.py` | Registry package boundary |
 | `__init__.py` | Home Assistant adapter and administrator-only actions |
@@ -48,3 +50,7 @@ These operation semantics are the shared contract for the application layer. The
 ## Shared component schema fields
 
 A category schema may declare a `shared` type rule and a `types` mapping. Each type overlays the shared rule at the top level; its `properties` entries replace the corresponding shared property rules by key. This allows the association catalog and common parameters for multiple types to be defined once, with individual type constraints and defaults declared only where they differ.
+
+## Specialized component hooks
+
+A component schema may declare an `implementation` module within the registry package. Its `normalize` function validates cross-field relationships and canonicalizes records. An optional `prepare_edit` hook handles destructive structural changes before the replacement record is validated. An optional `view` hook projects the display data for one component and its necessary dependencies, respecting entity-read access. Shared operation, ID, storage and catalog functions dispatch through these hooks.

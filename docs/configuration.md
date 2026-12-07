@@ -1,13 +1,20 @@
 # Configuration
 
-Cluster cards reference persistent registry IDs. Configure clusters in YAML for a fresh registry; the backend schema defines the exact supported fields, constraints and defaults. The registry is authoritative after initialization. Use the backend's explicit registry operations to update saved records; do not overwrite the live JSON.
+RackCardStudio stores component definitions in one persistent registry. Use YAML actions in Home Assistant **Tools → Actions** to create, query, update, replace, delete, import or export definitions. Dashboard YAML references their generated IDs.
+
+- [Registry operations](registry/operations.md)
+- [Ethernet Port Definitions](ethernet-port.md)
+- [Cluster Card parameters and configuration](cluster-card.md)
+- [Registry validation rules](registry/validation.md)
+
+Example dashboard card:
 
 ```yaml
-type: custom:ethernet-network-cluster
-cluster_id: cid_demo_rj45
+type: custom:rackcardstudio-cluster
+cluster_id: cid_swi_1
 language: en
 ```
 
-`used_for` selects switch, patch_panel or console. Cluster dimensions, orientation, numbering, staggering, labels, borders and padding are defined in the registry. Active port sensor bindings are explicit entity IDs or entity IDs with attributes (`entity_id:attribute`). The generic examples deliberately leave these unconfigured; assign actual entities from the installation rather than inventing hardware-specific names. Passive colors and extended information are stored in the associated device's passive port records. The Passive Port Configuration card uses a device `switch_id` and requires administrator access to save.
+Use the ID returned when the cluster was created. Cluster appearance, position assignments, descriptions and passive connector properties belong to the cluster record. Active hardware associations belong to the Ethernet Port Definition, which is managed through YAML actions. Long-press an occupied cluster position to edit its configuration.
 
-See `examples/ethernet_registry_example.yaml` for complete basic layouts and `custom_components/ethernet_registry/schema.json` for supported parameters. The patch-panel example is 2 rows by 6 physical columns with six occupied staggered positions. No hardware polling is required for these generic examples.
+The [cluster registry examples](../examples/cluster-registry.yaml) and [dashboard examples](../examples/cluster-cards.yaml) provide four standalone layouts. No hardware entity associations are needed for generic active ports or passive connectors.

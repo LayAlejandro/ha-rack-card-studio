@@ -103,7 +103,7 @@ class RegistryOperations:
             require(set(item) == {'id'}, 'Delete accepts only id')
             del records[old_id]
             return {'id': old_id, 'deleted': True}
-        require(set(item) <= {'id','type','record'} and 'record' in item, 'Edit accepts id, record and optional type')
+        require(set(item) <= {'id','type','record','confirm_destructive'} and 'record' in item, 'Edit accepts id, record, optional type and confirm_destructive')
         require(type(item['record']) is dict, 'record must be a mapping')
         tc = item.get('type', ident.type_code)
         new_id = retype_id(self.schema, old_id, tc)
@@ -114,6 +114,8 @@ class RegistryOperations:
         if tf and tc != ident.type_code:
             old_record.pop(tf, None)
         record = {**old_record, **item['record']} if operation == 'update' else deepcopy(item['record'])
+        record = self.schemas.prepare_edit(cat, old_record, record, item['record'], ident.type_code, tc,
+                                           operation, item.get('confirm_destructive', False))
         replacement = self.schemas.normalize(state, cat, tc, new_id, record, exclude_id=old_id)
         del records[old_id]
         records[new_id] = replacement

@@ -128,14 +128,16 @@ class Adapter(unittest.IsolatedAsyncioTestCase):
     async def test_registration_and_query_dispatch(self):
         # Test the adapter contract with mock HA interfaces. No live HA runtime.
         from custom_components.rackcardstudio import async_setup
-        registrations={}; events=[]
+        registrations={}; events=[]; websocket_commands=[]
         tmp=tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup)
         async def executor(fn): return fn()
         def register(hass,domain,name,handler,**kw): registrations[name]=(handler,kw)
         class Error(Exception): pass
         modules={
-            'probatio':types.SimpleNamespace(Schema=lambda *a,**k:object(),ALLOW_EXTRA=object()),
-            'homeassistant.core':types.SimpleNamespace(SupportsResponse=types.SimpleNamespace(ONLY='only',OPTIONAL='optional')),
+            'probatio':types.SimpleNamespace(Schema=lambda *a,**k:object(),ALLOW_EXTRA=object(),Required=lambda x:x),
+            'homeassistant.components':types.SimpleNamespace(websocket_api=types.SimpleNamespace(websocket_command=lambda schema:lambda f:f,async_response=lambda f:f,async_register_command=lambda hass,fn:websocket_commands.append(fn))),
+            'homeassistant.auth.permissions.const':types.SimpleNamespace(POLICY_READ='read'),
+            'homeassistant.core':types.SimpleNamespace(SupportsResponse=types.SimpleNamespace(ONLY='only',OPTIONAL='optional'),callback=lambda f:f),
             'homeassistant.exceptions':types.SimpleNamespace(HomeAssistantError=Error,ServiceValidationError=Error),
             'homeassistant.helpers.service':types.SimpleNamespace(async_register_admin_service=register),
         }
@@ -147,3 +149,4 @@ class Adapter(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result['components']['ethernet_ports'][0]['port_id'],'epc_sfp_0')
         with self.assertRaises(Error): await handler(types.SimpleNamespace(data={'unknown':1},return_response=True,context=None))
         self.assertEqual(events,[])
+        self.assertEqual([f.__name__ for f in websocket_commands],['ws_view','ws_subscribe'])

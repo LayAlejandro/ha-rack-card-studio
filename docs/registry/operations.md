@@ -68,6 +68,7 @@ A bulk `import` uses the same `items` format. The engine first allocates all IDs
 | `id` | Yes | None | Existing canonical custom component ID. |
 | `type` | No | Existing type | An allowed type within the same category. |
 | `record` | Yes | None | Component properties, excluding the ID field. |
+| `confirm_destructive` | No | `false` | `true`, `false`; `true` is accepted for cluster structural changes requiring explicit confirmation. |
 
 `update` preserves omitted top-level properties. A supplied mapping or list replaces that whole property's value; include every entry you intend to retain in that property. `replace` applies the supplied definition and schema defaults to omitted optional fields. Required properties must be supplied for replacement.
 
@@ -91,7 +92,7 @@ data:
         port_name: Garage Router Port
 ```
 
-IDs above are examples; use IDs returned by the registry. A type change retains the numeric identity, reconstructs the full ID and updates all schema-declared references atomically. Incompatible definitions or references cause rejection. For a change that removes type-specific fields, use a complete compatible `replace` definition. External dashboard YAML references must be updated separately.
+IDs above are examples; use IDs returned by the registry. A type change retains the numeric identity, reconstructs the full ID and updates all schema-declared references atomically. Incompatible definitions or references cause rejection. For clusters, a confirmed structural `update` removes incompatible inherited port data and deleted positions automatically when `ports` is omitted. A full `replace` applies the supplied definition. See [Cluster Card](../cluster-card.md#changing-dimensions-and-types). External dashboard YAML references must be updated separately.
 
 ## Delete
 
