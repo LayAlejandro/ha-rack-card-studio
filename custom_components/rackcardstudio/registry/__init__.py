@@ -1,0 +1,1 @@
+"""RackCardStudio shared registry foundation."""

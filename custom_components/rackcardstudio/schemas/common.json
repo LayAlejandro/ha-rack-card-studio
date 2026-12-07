@@ -1,0 +1,71 @@
+{
+  "format_version": 1,
+  "id": {
+    "separator": "_",
+    "generic_number": 0,
+    "first_number": 1
+  },
+  "name": {
+    "min_length": 3,
+    "max_length": 32,
+    "punctuation": "-_.,():#&",
+    "unique_case_insensitive": true
+  },
+  "description": {
+    "max_length": 512,
+    "allow_empty": true,
+    "newline": "LF"
+  },
+  "categories": {
+    "ethernet_ports": {
+      "prefix": "epc",
+      "id_field": "port_id",
+      "name_field": "port_name",
+      "type_field": "port_type",
+      "types": [
+        "rj45",
+        "sfp"
+      ],
+      "generic_types": [
+        "rj45",
+        "sfp"
+      ],
+      "reserved_names": [
+        "Generic RJ45",
+        "Generic SFP"
+      ]
+    },
+    "clusters": {
+      "prefix": "cid",
+      "id_field": "cluster_id",
+      "name_field": "cluster_name",
+      "types": [
+        "swi",
+        "pp",
+        "con"
+      ],
+      "generic_types": []
+    },
+    "panels": {
+      "prefix": "panel",
+      "id_field": "panel_id",
+      "name_field": "panel_name",
+      "types": [],
+      "generic_types": []
+    },
+    "units": {
+      "prefix": "unit",
+      "id_field": "unit_id",
+      "name_field": "unit_name",
+      "types": [],
+      "generic_types": []
+    },
+    "racks": {
+      "prefix": "rack",
+      "id_field": "rack_id",
+      "name_field": "rack_name",
+      "types": [],
+      "generic_types": []
+    }
+  }
+}
