@@ -18,16 +18,16 @@ Copy these files into `/config/www/`. Add the first four as JavaScript module re
 
 | Resource | Version |
 |---|---|
-| `/local/ethernet-port-translations.js?v=1.5` | 1.5 |
+| `/local/ethernet-port-translations.js?v=1.6` | 1.6 |
 | `/local/ethernet-port-popup.js?v=1.6` | 1.6 |
-| `/local/ethernet-port.js?v=2.1` | 2.1 |
-| `/local/ethernet-network-cluster.js?v=1.4` | 1.4 |
+| `/local/ethernet-port.js?v=2.2` | 2.2 |
+| `/local/ethernet-network-cluster.js?v=1.5` | 1.5 |
 
 The Cluster Card imports these three modules automatically; copy them alongside the resource files without adding separate resource entries:
 
 - `rackcardstudio-icons.js` (0.2.0)
 - `rackcardstudio-registry.js` (0.1.0)
-- `rackcardstudio-cluster-config.js` (0.1.0)
+- `rackcardstudio-cluster-config.js` (0.2.0)
 
 Refresh the browser after adding or changing JavaScript resource URLs. Generic active and passive ports do not require hardware integrations. The SVG bundle supplies the project's `rackcardstudio:` namespace internally; no separate Custom Icon integration is needed.
 

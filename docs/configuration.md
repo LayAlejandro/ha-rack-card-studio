@@ -5,6 +5,7 @@ RackCardStudio stores component definitions in one persistent registry. Use YAML
 - [Registry operations](registry/operations.md)
 - [Ethernet Port Definitions](ethernet-port.md)
 - [Cluster Card parameters and configuration](cluster-card.md)
+- [Dimensional standards](dimensions.md)
 - [Registry validation rules](registry/validation.md)
 
 Example dashboard card:

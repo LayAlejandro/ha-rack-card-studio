@@ -2,6 +2,8 @@
 
 The active renderer uses the original RJ45 and SFP above/below SVGs. A Cluster Card controls the displayed connector and its orientation. A definition contains sensor associations and optional behavior overrides, not graphical placement. The nine zones are independent and may be repurposed for any suitable entity-based behavior.
 
+Active graphics render at a fixed 52 × 52 CSS pixels using the original SVG viewBox. See [dimensional standards](dimensions.md).
+
 ## Color zones
 
 | Zone name | SVG variable | Base default | Predefined use |

@@ -67,5 +67,6 @@ See [installation](docs/installation.md) and [configuration](docs/configuration.
 Define independent switch, patch panel and console clusters with configurable numbering, orientation, descriptions, borders and spacing. Long-press a port to edit its configuration. The same hardware Ethernet Port Definition can be displayed in different independent clusters, while each cluster retains its own layout and labels.
 
 - [Cluster Card reference](docs/cluster-card.md)
+- [Dimensional standards](docs/dimensions.md)
 - [Four example cluster definitions](examples/cluster-registry.yaml)
 - [Cluster Examples dashboard](examples/cluster-cards.yaml)

@@ -1,4 +1,4 @@
-// Ethernet Port translations v1.5. Only predefined labels and recognized status fields are translated.
+// Ethernet Port translations v1.6. Only predefined labels and recognized status fields are translated.
 const ES = {
   "Cluster Configuration": "Configuración del Clúster",
   "Configuration": "Configuración",
@@ -53,6 +53,7 @@ const ES = {
   "Select a compatible Ethernet port.": "Seleccione un puerto Ethernet compatible.",
   "Invalid extended information.": "Información adicional no válida.",
   "Invalid component name.": "Nombre del componente no válido.",
+  "Border width and padding must total 5 px per side.": "El borde y los márgenes deben sumar 5 px por lado.",
   "Numeric value outside the permitted range.": "Valor numérico fuera del rango permitido.",
   "Port numbering exceeds 999.": "La numeración de puertos supera 999.",
   "Registry changed during loading. Reload the card.": "El registro cambió durante la carga. Vuelva a cargar la tarjeta.",

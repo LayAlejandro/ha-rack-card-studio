@@ -18,8 +18,9 @@ data:
         top_row_order: [description, number, graphic]
         bottom_row_order: [graphic, number, description]
         border_color: '#356B9D'
-        border_width: 3
-        border_radius: 5
+        border_width: 2
+        padding_inside: 1
+        border_radius: 4
         padding_between_ports: 3
         ports:
           R01C01: {description: Router}
@@ -53,7 +54,6 @@ data:
         port_number_digits: 3
         show_port_numbers: true
         show_description: true
-        description_max_length: 12
         top_row_order: [number, description, graphic]
         bottom_row_order: [graphic, description, number]
         ports:

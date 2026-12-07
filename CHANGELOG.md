@@ -1,5 +1,12 @@
 # Changelog
 
+## Registry 0.4.1 / Cluster Card 1.5 / Ethernet Port 2.2
+
+- Set fixed 52 px active and passive connector graphics and fixed 9 px labels.
+- Enforce a combined 5 px border and padding allocation per side and 0–4 px port separation.
+- Display the first description line with width-based ellipsis.
+- Define the 17-inch Unit width, 168 px rack-unit height and placement limits.
+
 ## Registry 0.4.0 / Cluster Card 1.4
 
 - Add independent switch, patch panel and console cluster definitions, with coordinate-based assignments and passive connector settings.

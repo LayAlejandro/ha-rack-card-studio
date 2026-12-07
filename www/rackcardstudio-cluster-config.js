@@ -1,4 +1,4 @@
-// Shared Cluster Configuration v0.1.0; uses the established Ethernet popup.
+// Shared Cluster Configuration v0.2.0; uses the established Ethernet popup.
 import { requestToken } from './rackcardstudio-registry.js?v=0.1.0';
 const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const copy=value=>JSON.parse(JSON.stringify(value));
@@ -8,7 +8,7 @@ const connectors=['rj45','sfp','db9','usb-a','usb-c','usb-mini-b','usb-micro-b']
 const connectorLabels=['RJ45','SFP','DB9','USB-A','USB-C','USB Mini-B','USB Micro-B'];
 const types=[['swi','Switch'],['pp','Patch Panel'],['con','Console']];
 const orders=[['number','description','graphic'],['description','number','graphic'],['graphic','number','description'],['graphic','description','number']];
-const clusterFields=['cluster_name','port_type','rows','columns','staggering','start_port','step','numbering','top_graphic','bottom_graphic','show_port_numbers','port_number_digits','show_description','description_max_length','top_row_order','bottom_row_order','show_border','border_color','border_width','border_radius','padding_inside','padding_outside','padding_between_ports','empty_positions'];
+const clusterFields=['cluster_name','port_type','rows','columns','staggering','start_port','step','numbering','top_graphic','bottom_graphic','show_port_numbers','port_number_digits','show_description','top_row_order','bottom_row_order','show_border','border_color','border_width','border_radius','padding_inside','padding_outside','padding_between_ports','empty_positions'];
 const range=(n)=>Array.from({length:n},(_,i)=>[i+1,String(i+1)]);
 const maximum=c=>c.cluster_type==='con'?2:c.cluster_type==='pp'?32:c.port_type==='sfp'?8:16;
 const media=type=>type==='con'?connectors:type==='pp'?['rj45']:['rj45','sfp'];
@@ -61,7 +61,6 @@ class ClusterConfiguration {
   this.toggle(table,'Show Port Numbers','show_port_numbers');
   if(d.show_port_numbers){const n=this.text(d.start_port,v=>this.set('start_port',v),true);n.min='1';n.max='999';this.field(table,'Starting Port',n);this.dropdown(table,'Port Number Digits','port_number_digits',range(3),false,true);this.dropdown(table,'Numbering Direction','numbering',[['vertical','Vertical'],['horizontal','Horizontal']]);this.dropdown(table,'Number Increment','step',range(d.rows===1?2:1),false,true);}
   this.toggle(table,'Show Descriptions','show_description');
-  if(d.show_description){const n=this.text(d.description_max_length,v=>this.set('description_max_length',v),true);n.min='5';n.max='64';this.field(table,'Maximum Characters',n);}
   const orientation=[['above','Above'],['below','Below']];this.dropdown(table,'Upper Row Graphic','top_graphic',orientation);if(d.rows===2)this.dropdown(table,'Lower Row Graphic','bottom_graphic',orientation);
   const visible=order=>order.filter(k=>k==='graphic'||k==='number'&&d.show_port_numbers||k==='description'&&d.show_description);
   for(const [key,label] of [['top_row_order','Upper Row Arrangement'],['bottom_row_order','Lower Row Arrangement']]){
@@ -69,8 +68,8 @@ class ClusterConfiguration {
    const choices=new Map();for(const order of [d[key],...orders]){const projection=visible(order).join(',');if(!choices.has(projection))choices.set(projection,order);}
    this.field(table,label,this.select([...choices].map(([value,order])=>[value,visible(order).map(x=>this.t(x[0].toUpperCase()+x.slice(1))).join(' · ')]),visible(d[key]).join(','),v=>this.set(key,copy(choices.get(v)))));
   }
-  this.toggle(table,'Show Border','show_border');if(d.show_border){this.color(table,'Border Color','border_color');this.pixels(table,'Border Width','border_width',6);this.pixels(table,'Border Radius','border_radius',8);}
-  this.pixels(table,'Outside Padding','padding_outside',25);this.pixels(table,'Inside Padding','padding_inside',25);this.pixels(table,'Padding Between Ports','padding_between_ports',25);
+  this.toggle(table,'Show Border','show_border');if(d.show_border){this.color(table,'Border Color','border_color');this.pixels(table,'Border Width','border_width',2);this.pixels(table,'Border Radius','border_radius',4);}
+  this.pixels(table,'Outside Padding','padding_outside',5);this.pixels(table,'Inside Padding','padding_inside',5);this.pixels(table,'Padding Between Ports','padding_between_ports',4);
  }
  drawPort(table){const c=this.cluster,d=this.draft;
   const selector=this.select(positions(c).map(k=>[k,k]),this.position,v=>{selector.value=this.position;this.navigate('port',v);});this.field(table,'Position',selector);
@@ -98,8 +97,9 @@ class ClusterConfiguration {
   }
   if(!nameOK(d.cluster_name))return 'Invalid component name.';
   if(!hex(d.border_color))return 'Invalid HEX color.';
-  const ints=[['start_port',1,999],['description_max_length',5,64],['border_width',0,6],['border_radius',0,8],['padding_inside',0,25],['padding_outside',0,25],['padding_between_ports',0,25]];
+  const ints=[['start_port',1,999],['border_width',0,2],['border_radius',0,4],['padding_inside',0,5],['padding_outside',0,5],['padding_between_ports',0,4]];
   if(!ints.every(([key,min,max])=>Number.isInteger(d[key])&&d[key]>=min&&d[key]<=max))return 'Numeric value outside the permitted range.';
+  if(d.border_width+d.padding_inside+d.padding_outside!==5)return 'Border width and padding must total 5 px per side.';
   const count=grid(d).filter(k=>occupied(d,k)).length;
   if(!count)return 'At least one occupied position is required.';
   if(d.start_port+(count-1)*(d.rows===1?d.step:1)>999)return 'Port numbering exceeds 999.';

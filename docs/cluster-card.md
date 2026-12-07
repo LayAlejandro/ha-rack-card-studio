@@ -71,18 +71,19 @@ For a console, `port_type` is the default connector type for new occupied positi
 | `show_port_numbers` | `false` | `true`, `false`. |
 | `port_number_digits` | `2` | Integer `1`, `2`, `3`; minimum number of displayed digits, using leading zeros. Does not truncate larger numbers. |
 | `show_description` | `false` | `true`, `false`. |
-| `description_max_length` | `8` | Integer 5–64 Unicode characters; limits the displayed label, not stored text. |
 | `top_row_order` | `[number, description, graphic]` | Four exact arrays listed below. |
 | `bottom_row_order` | `[graphic, description, number]` | Four exact arrays listed below. |
 | `show_border` | `true` | `true`, `false`. |
 | `border_color` | `#999999` | RGB hexadecimal string `#RRGGBB`, stored uppercase. Quote in YAML. |
-| `border_width` | `2` | Integer 0–6 px. |
-| `border_radius` | `3` | Integer 0–8 px. |
-| `padding_inside` | `4` | Integer 0–25 px between the border and contents. |
-| `padding_outside` | `4` | Integer 0–25 px outside the cluster grid. |
-| `padding_between_ports` | `2` | Integer 0–25 px between physical grid positions, horizontally and vertically. |
+| `border_width` | `1` | Integer 0–2 px. |
+| `border_radius` | `2` | Integer 0–4 px. |
+| `padding_inside` | `2` | Integer 0–5 px between the border and contents. |
+| `padding_outside` | `2` | Integer 0–5 px outside the cluster grid. |
+| `padding_between_ports` | `2` | Integer 0–4 px between physical grid positions, horizontally and vertically. |
 | `parent_unit_id` | `null` | `null` or an existing compatible Unit ID, `unit_<type>_<number>`. Parent placement is managed by the Unit. |
 | `ports` | `{}` on input | Mapping of occupied `R##C##` positions to type-specific port records. Omitted positions receive their defaults. The registry stores every occupied position. |
+
+The sum of `border_width`, `padding_inside` and `padding_outside` must equal exactly 5 px per side. When `show_border` is `false`, the renderer adds the configured border width to the effective inside padding; stored values remain unchanged. See [dimensional standards](dimensions.md).
 
 ### Row arrangements
 
@@ -111,7 +112,7 @@ A 2×10 staggered cluster contains 10 occupied ports within 20 physical position
 
 ### Description display
 
-Port descriptions are plain multiline text. They accept 0–512 Unicode characters, with no leading or trailing whitespace unless empty. LF line breaks are stored as text, not HTML markup. CRLF and CR input is normalized to LF. See [validation](registry/validation.md) for the complete text rules. `description_max_length` applies to the displayed label; a longer value is shortened to the first `description_max_length - 3` characters followed by `...`. Hard line breaks are preserved in the displayed text. Rows reserve equal label heights to keep graphics aligned. The stored full description remains available as the label tooltip. Extended information is a separate field and is never truncated by the cluster label setting.
+Port descriptions are plain multiline text. They accept 0–512 Unicode characters, with no leading or trailing whitespace unless empty. LF line breaks are stored as text, not HTML markup. CRLF and CR input is normalized to LF. See [validation](registry/validation.md) for the complete text rules. The cluster label displays the first line only in a fixed 52 px column with centered 9 px text, 9 px line height, no wrapping and width-based ellipsis. Each visible label occupies 9 px, with a 1 px gap between adjacent labels or a label and the graphic. The full stored description, including hard line breaks, remains available in the configuration interface and the label tooltip. Extended information is a separate field displayed as multiline plain text in its popup.
 
 ## Per-port configuration
 

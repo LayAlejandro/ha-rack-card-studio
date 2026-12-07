@@ -61,12 +61,6 @@
         "type": "boolean",
         "default": false
       },
-      "description_max_length": {
-        "type": "integer",
-        "minimum": 5,
-        "maximum": 64,
-        "default": 8
-      },
       "top_row_order": {
         "enum": [
           [
@@ -137,31 +131,31 @@
       "border_width": {
         "type": "integer",
         "minimum": 0,
-        "maximum": 6,
-        "default": 2
+        "maximum": 2,
+        "default": 1
       },
       "border_radius": {
         "type": "integer",
         "minimum": 0,
-        "maximum": 8,
-        "default": 3
+        "maximum": 4,
+        "default": 2
       },
       "padding_inside": {
         "type": "integer",
         "minimum": 0,
-        "maximum": 25,
-        "default": 4
+        "maximum": 5,
+        "default": 2
       },
       "padding_outside": {
         "type": "integer",
         "minimum": 0,
-        "maximum": 25,
-        "default": 4
+        "maximum": 5,
+        "default": 2
       },
       "padding_between_ports": {
         "type": "integer",
         "minimum": 0,
-        "maximum": 25,
+        "maximum": 4,
         "default": 2
       },
       "parent_unit_id": {

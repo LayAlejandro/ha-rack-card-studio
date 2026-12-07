@@ -45,6 +45,8 @@ def normalize(record, type_code, common):
     require(bool(occupied), 'At least one occupied position is required')
     require(max(numbers(record).values()) <= 999, 'Port numbering exceeds 999')
     require(set(record['ports']) <= set(occupied), 'Port data outside occupied positions')
+    require(record['border_width'] + record['padding_inside'] + record['padding_outside'] == 5,
+            'Border width and padding must total 5 px per side.')
     record['border_color'] = record['border_color'].upper()
     ports = {}
     for key in occupied:
