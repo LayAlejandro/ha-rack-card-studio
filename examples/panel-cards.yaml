@@ -1,0 +1,14 @@
+# Use the actual IDs returned by panel-registry.yaml.
+views:
+  - title: Panel Examples
+    path: panel-examples
+    type: panel
+    cards:
+      - type: vertical-stack
+        cards:
+          - type: custom:rackcardstudio-panel
+            panel_id: panel_table_1
+          - type: custom:rackcardstudio-panel
+            panel_id: panel_card_2
+          - type: custom:rackcardstudio-panel
+            panel_id: panel_media_3

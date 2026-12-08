@@ -8,11 +8,11 @@ RackCardStudio uses one authoritative registry for component definitions. YAML i
 | --- | --- | --- | --- |
 | Ethernet Port | `ethernet_ports` | `epc` | Hardware data bindings and configurable active-zone behavior |
 | Cluster Card | `clusters` | `cid` | Independent physical group of ports, including its port assignments and display settings |
-| Panel Card | `panels` | `panel` | Text, lights, sensor values, tables, graphs, graphics and controls within a unit |
+| Panel Card | `panels` | `panel` | Full-height HTML/CSS table, embedded HA card or image/video section within a unit |
 | Unit Card | `units` | `unit` | Physical equipment, including cluster and panel placement and unit-wide settings |
 | Rack Card | `racks` | `rack` | Vertical capacity in rack units (U) and placement of units |
 
-Clusters own their own layout, numbering, descriptions, connector colors and extended information. They do not share a mutable reusable cluster definition. Ethernet ports provide active hardware associations; they do not own cluster graphics or interactions. Unit definitions own unit-wide VLAN settings and placement of their clusters and panels. A cluster or unit can stand alone. A rack owns unit placement.
+Clusters own their own layout, numbering, descriptions, connector colors and extended information. They do not share a mutable reusable cluster definition. Ethernet ports provide active hardware associations; they do not own cluster graphics or interactions. Unit definitions own unit-wide VLAN settings and placement of their clusters and panels. A cluster, panel or unit can stand alone. Panels have one content type per definition and independently positioned components. A rack owns unit placement.
 
 ## Common modules
 

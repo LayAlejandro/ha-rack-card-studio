@@ -1,5 +1,7 @@
-// Ethernet Port translations v1.6. Only predefined labels and recognized status fields are translated.
+// Ethernet Port translations v1.7. Only predefined labels and recognized status fields are translated.
 const ES = {
+  "Panel Error": "Error del Panel",
+  "Media could not be loaded": "No se pudo cargar el contenido multimedia",
   "Cluster Configuration": "Configuración del Clúster",
   "Configuration": "Configuración",
   "Cluster Name": "Nombre del Clúster",

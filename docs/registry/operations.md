@@ -40,7 +40,7 @@ Each item has these fields:
 | Field | Required | Default | Accepted values |
 | --- | --- | --- | --- |
 | `category` | Yes | None | `ethernet_ports`, `clusters`, `panels`, `units`, `racks` |
-| `type` | Yes | None | `ethernet_ports`: `rj45`, `sfp`; `clusters`: `swi`, `pp`, `con`. Additional type codes are defined in the category schema. |
+| `type` | Yes | None | `ethernet_ports`: `rj45`, `sfp`; `clusters`: `swi`, `pp`, `con`; `panels`: `table`, `card`, `media`. Additional type codes are defined in the category schema. |
 | `record` | Yes | None | Mapping of properties defined by the component schema; exclude the registry-assigned ID. |
 | `alias` | No | Omitted | Unique token within the batch, 1–64 lowercase ASCII letters, digits and underscores; must start with a lowercase letter. |
 
@@ -68,7 +68,7 @@ A bulk `import` uses the same `items` format. The engine first allocates all IDs
 | `id` | Yes | None | Existing canonical custom component ID. |
 | `type` | No | Existing type | An allowed type within the same category. |
 | `record` | Yes | None | Component properties, excluding the ID field. |
-| `confirm_destructive` | No | `false` | `true`, `false`; `true` is accepted for cluster structural changes requiring explicit confirmation. |
+| `confirm_destructive` | No | `false` | `true`, `false`; `true` is accepted for cluster structural changes and panel type changes or component removals requiring explicit confirmation. |
 
 `update` preserves omitted top-level properties. A supplied mapping or list replaces that whole property's value; include every entry you intend to retain in that property. `replace` applies the supplied definition and schema defaults to omitted optional fields. Required properties must be supplied for replacement.
 
@@ -92,7 +92,7 @@ data:
         port_name: Garage Router Port
 ```
 
-IDs above are examples; use IDs returned by the registry. A type change retains the numeric identity, reconstructs the full ID and updates all schema-declared references atomically. Incompatible definitions or references cause rejection. For clusters, a confirmed structural `update` removes incompatible inherited port data and deleted positions automatically when `ports` is omitted. A full `replace` applies the supplied definition. See [Cluster Card](../cluster-card.md#changing-dimensions-and-types). External dashboard YAML references must be updated separately.
+IDs above are examples; use IDs returned by the registry. A type change retains the numeric identity, reconstructs the full ID and updates all schema-declared references atomically. Incompatible definitions or references cause rejection. For clusters, a confirmed structural `update` removes incompatible inherited port data and deleted positions automatically when `ports` is omitted. A full `replace` applies the supplied definition. See [Cluster Card](../cluster-card.md#changing-dimensions-and-types). For panels, changing type requires explicit replacement components; removing components or changing type requires confirmation. See [Panel Cards](../panel-card.md). External dashboard YAML references must be updated separately.
 
 ## Delete
 

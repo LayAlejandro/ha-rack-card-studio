@@ -50,8 +50,13 @@
       "prefix": "panel",
       "id_field": "panel_id",
       "name_field": "panel_name",
-      "types": [],
-      "generic_types": []
+      "types": [
+        "table",
+        "card",
+        "media"
+      ],
+      "generic_types": [],
+      "type_field": "panel_type"
     },
     "units": {
       "prefix": "unit",

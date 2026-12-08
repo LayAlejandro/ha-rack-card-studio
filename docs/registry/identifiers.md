@@ -6,7 +6,7 @@ Canonical format: `<category_prefix>_<type_prefix>_<number>`.
 | --- | --- | --- | --- |
 | `ethernet_ports` | `epc` | `rj45`, `sfp` | `epc_rj45_1` |
 | `clusters` | `cid` | `swi` (switch), `pp` (patch panel), `con` (console) | `cid_pp_2` |
-| `panels` | `panel` | None declared in the common schema | — |
+| `panels` | `panel` | `table`, `card`, `media` | `panel_table_1` |
 | `units` | `unit` | None declared in the common schema | — |
 | `racks` | `rack` | None declared in the common schema | — |
 

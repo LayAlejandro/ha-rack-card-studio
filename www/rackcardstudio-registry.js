@@ -1,4 +1,4 @@
-// Shared RackCardStudio registry transport v0.1.0.
+// Shared RackCardStudio registry transport v0.2.0.
 const clients=new WeakMap();
 const requestToken=()=>Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
 const response=reply=>reply?.response??reply;
@@ -11,7 +11,8 @@ class RegistryClient {
   }
   async view(component_id){
     const result=await this.hass.callWS({type:'rackcardstudio/view',component_id});
-    if(!result?.cluster||!Number.isInteger(result.revision))throw Error('Invalid component view');
+    const key=component_id.startsWith('panel_')?'panel':'cluster';
+    if(!result?.[key]||!Number.isInteger(result.revision))throw Error('Invalid component view');
     return result;
   }
   async mutate(operation,items,expected_revision,request_id=requestToken()){

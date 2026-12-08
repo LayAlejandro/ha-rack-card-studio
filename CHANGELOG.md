@@ -1,5 +1,14 @@
 # Changelog
 
+## Registry 0.5.0 / Panel Card 0.1.0
+
+- Add Table, Card and Media panel definitions, generated IDs, fixed total width and full-height 1U–4U dimensions.
+- Validate component bounds, overlap, content type and the 5 px perimeter allocation.
+- Add scoped HTML/CSS tables, live entity and attribute bindings, conditional colors and icons.
+- Embed standard HA cards without rewriting their configuration; render images and video with configurable fit and playback.
+- Extend the shared registry client and scoped views to panels; add YAML examples, documentation and tests.
+- Update Cluster Card to 1.6 and Cluster Configuration to 0.2.1 for the shared registry-client resource version; update translations to 1.7.
+
 ## Registry 0.4.1 / Cluster Card 1.5 / Ethernet Port 2.2
 
 - Set fixed 52 px active and passive connector graphics and fixed 9 px labels.

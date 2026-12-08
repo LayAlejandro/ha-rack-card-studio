@@ -8,7 +8,7 @@ The registry provides component lists by category, type or ID. Components do not
 | --- | --- |
 | `ethernet_ports` | `rj45`, `sfp` |
 | `clusters` | `swi`, `pp`, `con` |
-| `panels` | Defined by the Panel schema |
+| `panels` | `table`, `card`, `media` |
 | `units` | Defined by the Unit schema |
 | `racks` | Defined by the Rack schema |
 
@@ -67,4 +67,4 @@ These records are provided by the catalog, not stored as custom components, and 
 
 ## Dashboard views
 
-Authenticated dashboard clients can request one component through the WebSocket command `rackcardstudio/view` with `component_id`. The cluster projection returns the requested cluster, the Ethernet Port Definitions assigned to its positions, and its parent Unit VLAN display settings. It omits unassigned definitions and entity bindings for which the current HA user lacks read permission. Static display metadata, including descriptions and passive information, is available to authenticated HA users; it is not a separate component-level access-control system. The `rackcardstudio/subscribe` WebSocket command publishes revision notifications. Full catalog queries, exports and mutations remain administrator-only.
+Authenticated dashboard clients can request one component through the WebSocket command `rackcardstudio/view` with `component_id`. The cluster projection returns the requested cluster, the Ethernet Port Definitions assigned to its positions, and its parent Unit VLAN display settings. It omits unassigned definitions and entity bindings for which the current HA user lacks read permission. The panel projection returns one requested panel, omitting table bindings the HA user cannot read. Embedded HA cards use the viewing user’s HA state and service permissions. Static display metadata, including descriptions, passive information and panel content/configuration, is available to authenticated HA users; it is not a separate component-level access-control system. The `rackcardstudio/subscribe` WebSocket command publishes revision notifications. Full catalog queries, exports and mutations remain administrator-only.

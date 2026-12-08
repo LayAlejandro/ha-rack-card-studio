@@ -5,6 +5,7 @@ RackCardStudio stores component definitions in one persistent registry. Use YAML
 - [Registry operations](registry/operations.md)
 - [Ethernet Port Definitions](ethernet-port.md)
 - [Cluster Card parameters and configuration](cluster-card.md)
+- [Panel Card parameters and configuration](panel-card.md)
 - [Dimensional standards](dimensions.md)
 - [Registry validation rules](registry/validation.md)
 
@@ -19,3 +20,7 @@ language: en
 Use the ID returned when the cluster was created. Cluster appearance, position assignments, descriptions and passive connector properties belong to the cluster record. Active hardware associations belong to the Ethernet Port Definition, which is managed through YAML actions. Long-press an occupied cluster position to edit its configuration.
 
 The [cluster registry examples](../examples/cluster-registry.yaml) and [dashboard examples](../examples/cluster-cards.yaml) provide four standalone layouts. No hardware entity associations are needed for generic active ports or passive connectors.
+
+## Panel Cards
+
+Use YAML actions to register full-height Table, Card and Media panels. Reference a generated ID using `type: custom:rackcardstudio-panel` and `panel_id: panel_table_1`. See [Panel Cards](panel-card.md) and the [panel registry examples](../examples/panel-registry.yaml).

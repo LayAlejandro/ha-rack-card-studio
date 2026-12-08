@@ -58,8 +58,21 @@ For a cluster with C physical columns, R physical rows, L visible labels per occ
 
 Every valid cluster fits vertically in the 158 px internal height of a 1U Unit. A 32-column standalone patch-panel cluster is wider than a Unit even at zero port separation; its standalone viewport scrolls horizontally.
 
+## Panel geometry
+
+Panel dimensions include the complete perimeter allocation. A Panel Card's `unit_size` is an integer from 1 to 4 and must match its parent Unit. Its total height is `168 × unit_size − 10`; its content height is `168 × unit_size − 20`. The panel occupies the full internal Unit height, so its Unit vertical offset is zero. Its total `width` is 40–1622 px, providing 30–1612 px of content width.
+
+| Size | Total panel height | Content height |
+|---|---:|---:|
+| 1U | 158 | 148 |
+| 2U | 326 | 316 |
+| 3U | 494 | 484 |
+| 4U | 662 | 652 |
+
+Internal Panel components use fixed positive integer `width` and `height` and nonnegative `x` and `y` offsets from the usable content origin. They must fit inside the content area without overlap. The rectangle sizes exclude the Panel's own perimeter allocation. See [Panel Cards](panel-card.md).
+
 ## Unit placement
 
-`vertical_offset` is an integer pixel offset from the top of the Unit's internal area. Its range is 0 through (internal Unit height − complete child card height). It belongs to the Unit's placement of a Cluster or Panel, not to the child's appearance. Child dimensions include their own border and padding. Placement must remain within the internal bounds, without overlapping other components. The same rules apply for 1U through 4U. Scrollbars accommodate viewport limits rather than invalid equipment placement.
+`vertical_offset` is an integer pixel offset from the top of the Unit's internal area. Its range is 0 through (internal Unit height − complete child card height). It belongs to the Unit's placement of a Cluster, not to the child's appearance. Full-height Panels have zero vertical offset. Child dimensions include their own border and padding. Placement must remain within the internal bounds, without overlapping other components. The same rules apply for 1U through 4U. Scrollbars accommodate viewport limits rather than invalid equipment placement.
 
 A representative 48-port switch uses three 2×8 RJ45 clusters and one 2×2 SFP cluster. At default port separation of 2 px, their widths are 440, 440, 440 and 116 px. With 2 px between the four clusters, they occupy 1442 px of the 1622 px internal Unit width, leaving 180 px for additional components and their separation. At maximum port separation of 4 px, the corresponding width is 1486 px, leaving 136 px.

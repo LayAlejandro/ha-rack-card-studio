@@ -2,7 +2,7 @@
 
 Network & infrastructure management cards for Home Assistant.
 
-Modular, hardware-independent visualization, monitoring and management of physical equipment. A central registry stores component definitions; YAML actions create and manage Ethernet Port Definitions.
+Modular, hardware-independent visualization, monitoring and management of physical equipment. A central registry stores component definitions; YAML actions create and manage component definitions.
 
 ## Components
 
@@ -10,6 +10,7 @@ Modular, hardware-independent visualization, monitoring and management of physic
 - Independent Cluster Cards for active RJ45 and SFP switch ports, patch panels and console connectors.
 - Per-cluster and per-port configuration popups, passive connector colors and information, and bilingual labels.
 - Registry-managed Ethernet Port Definitions and YAML action examples.
+- Full-height Table, Card and Media Panels with independently positioned components.
 
 ## Icons
 
@@ -70,3 +71,11 @@ Define independent switch, patch panel and console clusters with configurable nu
 - [Dimensional standards](docs/dimensions.md)
 - [Four example cluster definitions](examples/cluster-registry.yaml)
 - [Cluster Examples dashboard](examples/cluster-cards.yaml)
+
+### Panel Cards
+
+Define 1U–4U panels with fixed total widths, HTML/CSS tables with live HA values, embedded HA cards or images and videos. Configure panels through YAML registry actions.
+
+- [Panel Card reference](docs/panel-card.md)
+- [Panel registry examples](examples/panel-registry.yaml)
+- [Panel dashboard examples](examples/panel-cards.yaml)
