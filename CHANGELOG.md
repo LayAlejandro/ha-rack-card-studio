@@ -1,5 +1,10 @@
 # Changelog
 
+## Ethernet Port 2.3
+
+- Remove the obsolete registry WebSocket client and switch-ID subscription path; retain the current definition adapter, VLAN colors and optional palette.
+- Use manufacturer-neutral switch examples with illustrative entity identifiers.
+
 ## Registry 0.7.0 / Unit and Rack Cards 0.2.0
 
 - Add fixed 1U KVM and 1–4U storage drawer Units, with matching mandatory mounting ears and configurable graphic colors.

@@ -4,7 +4,7 @@ RackCardStudio JavaScript components and active/passive graphics configuration.
 
 | File | Version | Responsibility |
 |---|---|---|
-| `ethernet-port.js` | 2.2 | Active RJ45/SFP SVG renderer, runtime state model, CSS zones, speed/activity and PoE animation, shared registry WebSocket client. Registry definition adapter and independent zone overrides. |
+| `ethernet-port.js` | 2.3 | Active RJ45/SFP SVG renderer, runtime state model, CSS zones, speed/activity and PoE animation, Registry definition adapter and independent zone overrides. |
 | `ethernet-port-popup.js` | 1.6 | Port information dialogs, groups/tabs and shared popup rendering. |
 | `ethernet-port-translations.js` | 1.8 | Shared English and Spanish translation lookup. |
 | `ethernet-network-cluster.js` | 1.8 | Independent active and passive cluster layout, port rendering, numbering, descriptions and interactions. |

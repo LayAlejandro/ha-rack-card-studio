@@ -6,7 +6,7 @@ data:
       type: swi
       alias: rj45_example
       record:
-        cluster_name: Left RJ45 for Garage Switch
+        cluster_name: Example Left RJ45 Cluster
         port_type: rj45
         rows: 2
         columns: 8

@@ -68,7 +68,7 @@ See [installation](docs/installation.md) and [configuration](docs/configuration.
 - [Ethernet Port Definitions](docs/ethernet-port.md)
 - [Sensor associations](docs/ethernet-port-associations.md)
 - [Active port graphics and overrides](docs/ethernet-port-graphics.md)
-- [YAML examples](examples/ethernet-ports.yaml) and [JetStream associations](examples/jetstream-ports.yaml)
+- [YAML examples](examples/ethernet-ports.yaml) and [Generic switch associations](examples/generic-switch-example.yaml)
 
 ### Cluster Cards
 

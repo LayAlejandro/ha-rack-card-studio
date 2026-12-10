@@ -121,14 +121,14 @@ zone_overrides:
     rate: 3000
 ```
 
-An entity-driven example using a configured JetStream utilization sensor as the percentage source for the same zone:
+An entity-driven example using a configured switch utilization sensor as the percentage source for the same zone:
 
 ```yaml
 zone_overrides:
   jack-outline:
     color: '#0066CC'
     background: '#666666'
-    percentage_entity: sensor.jetstream_port_47_rx_utilization
+    percentage_entity: sensor.example_switch_port_47_rx_utilization
     percentage: 0
 ```
 

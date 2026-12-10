@@ -100,5 +100,5 @@ Information popups use configured associations only. Missing or unavailable conf
 ## Examples
 
 - [Ethernet Port actions and static zone overrides](../examples/ethernet-ports.yaml)
-- [JetStream ports 47 and 48](../examples/jetstream-ports.yaml)
+- [Generic switch ports 47 and 48](../examples/generic-switch-example.yaml)
 - [Shared registry actions](../examples/registry-operations.yaml)

@@ -51,7 +51,7 @@ class EthernetPorts(unittest.TestCase):
         result=self.execute('replace','retype',{'id':'epc_rj45_1','type':'sfp','record':{'port_name':'Changing port'}})
         self.assertEqual(result['results'][0]['id'],'epc_sfp_1');self.assertEqual(self.get('epc_sfp_1')['alternate_mode'],'optical')
     def test_examples(self):
-        for filename in ('ethernet-ports.yaml','jetstream-ports.yaml'):
+        for filename in ('ethernet-ports.yaml','generic-switch-example.yaml'):
             for action in yaml.safe_load_all((ROOT/'examples'/filename).read_text()):
                 op=action['action'].split('.')[1];data=action['data']
                 if op in ('create','import'):self.ops.execute(op,request_id=data['request_id'],items=data['items'])

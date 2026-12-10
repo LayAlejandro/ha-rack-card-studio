@@ -20,7 +20,7 @@ Copy these files into `/config/www/`. Add the following seven as JavaScript modu
 |---|---|
 | `/local/ethernet-port-translations.js?v=1.8` | 1.8 |
 | `/local/ethernet-port-popup.js?v=1.6` | 1.6 |
-| `/local/ethernet-port.js?v=2.2` | 2.2 |
+| `/local/ethernet-port.js?v=2.3` | 2.3 |
 | `/local/ethernet-network-cluster.js?v=1.8` | 1.8 |
 | `/local/rackcardstudio-panel.js?v=0.2.1` | 0.2.1 |
 | `/local/rackcardstudio-unit.js?v=0.2.0` | 0.2.0 |
