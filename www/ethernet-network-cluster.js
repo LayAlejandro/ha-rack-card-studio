@@ -1,6 +1,6 @@
-// RackCardStudio Cluster Card v1.7. One independent physical cluster.
+// RackCardStudio Cluster Card v1.8. One independent physical cluster.
 // Registry is authoritative; YAML supplies persistent cluster_id and language.
-import { RackCardStudioIcons } from "./rackcardstudio-icons.js?v=0.3.0";
+import { RackCardStudioIcons } from "./rackcardstudio-icons.js?v=0.4.0";
 import { registryClient, contrastColor } from "./rackcardstudio-registry.js?v=0.3.0";
 import { ClusterConfiguration } from "./rackcardstudio-cluster-config.js?v=0.3.0";
 const tr=(s,l)=>globalThis.EthernetPortTranslations?.translate(s,l)??s;

@@ -32,12 +32,16 @@ def ear_type(record):
 
 
 def normalize(record, type_code, common):
-    for field in ('bg_color', 'ear_color', 'face_color', 'border_color', 'highlight_color', 'notch_color'):
+    for field in ('bg_color', 'ear_color', 'face_color', 'border_color', 'highlight_color', 'notch_color', 'handle_color', 'eject_color', 'lock_color', 'strap_color'):
         if field in record:
             record[field] = record[field].upper()
     ears = ear_type(record)
     require(ears == 'none' or ears in EARS[record['unit_size']], 'Mounting ears do not match Unit size')
-    require(type_code not in ('blank', 'cable') or ears != 'none', 'Blank and cable management Units require mounting ears')
+    require(type_code not in ('blank', 'cable', 'kvm', 'drawer') or ears != 'none', 'This Unit type requires mounting ears')
+    if type_code == 'kvm':
+        require(record['unit_size'] == 1 and ears == '1u-2hole', 'KVM requires 1U two-hole ears')
+    if type_code == 'cable' and record['cable_manager_style'].startswith('dring_'):
+        require(ears == EARS[record['unit_size']][0], 'D-Ring managers require two-hole 1U or four-hole 2U ears')
     count = 0 if ears == 'none' else int(ears.split('-')[1].removesuffix('hole'))
     if not record['screw_pairs']:
         record['screw_pairs'] = [True] * count

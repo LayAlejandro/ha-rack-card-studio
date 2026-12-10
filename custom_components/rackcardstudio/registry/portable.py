@@ -19,7 +19,7 @@ FIELDS = {
     'ethernet_ports': {'port_type','jack_mode','alternate_mode','default_colors','blink_enabled','blink_timing'},
     'clusters': {'cluster_type','port_type','rows','columns','start_port','step','numbering','top_graphic','bottom_graphic','show_port_numbers','port_number_digits','show_description','top_row_order','bottom_row_order','show_border','border_color','border_width','border_radius','padding_inside','padding_outside','padding_between_ports','background_color','empty_positions','staggering'},
     'panels': {'panel_type','unit_size','width','show_border','border_color','border_width','border_radius','padding_inside','padding_outside','background_color'},
-    'units': {'unit_type','unit_size','bg_color','ear_color','face_color','rack_ears','screw_pairs','show_border','border_color','border_width','border_radius','padding_inside','padding_outside','shelf_thickness','blank_style','ridge_thickness','cable_manager_style','highlight_color','notch_color'},
+    'units': {'unit_type','unit_size','bg_color','ear_color','face_color','rack_ears','screw_pairs','show_border','border_color','border_width','border_radius','padding_inside','padding_outside','shelf_thickness','blank_style','ridge_thickness','cable_manager_style','highlight_color','notch_color','handle_color','eject_color','lock_color','strap_color'},
 }
 ZONE_FIELDS = {'color','percentage','background','steps','alternate_steps','cycles','alternate_cycles','rate','alternate_color'}
 PORT_FIELDS = {'outline','bg','connector','orientation'}

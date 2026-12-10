@@ -1,5 +1,12 @@
 # Changelog
 
+## Registry 0.7.0 / Unit and Rack Cards 0.2.0
+
+- Add fixed 1U KVM and 1–4U storage drawer Units, with matching mandatory mounting ears and configurable graphic colors.
+- Add four D-Ring cable management styles in 1U and 2U; enforce two-hole 1U and four-hole 2U ears.
+- Preserve all 13 supplied SVGs and extend portable export, registry validation, previews and tests.
+- Update SVG bundle to 0.4.0, Cluster to 1.8 and Panel to 0.2.1 for resource dependencies.
+
 ## Registry 0.6.0 / Unit Card 0.1.0 / Rack Card 0.1.0
 
 - Add Equipment, Shelf, Blank and Cable Management Units; six Rack types with 1–42U capacity and fixed physical placement.

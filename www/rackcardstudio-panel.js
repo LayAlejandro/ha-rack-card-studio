@@ -1,6 +1,6 @@
-// RackCardStudio Panel Card v0.2.0. YAML registry definitions only.
+// RackCardStudio Panel Card v0.2.1. YAML registry definitions only.
 import { registryClient, contrastColor } from './rackcardstudio-registry.js?v=0.3.0';
-import { RackCardStudioIcons } from './rackcardstudio-icons.js?v=0.3.0';
+import { RackCardStudioIcons } from './rackcardstudio-icons.js?v=0.4.0';
 
 const panelId=id=>typeof id==='string'&&/^panel_(table|card|media)_[1-9][0-9]*$/.test(id);
 const panelDimensions=p=>({width:p.width,height:168*p.unit_size-10,contentWidth:p.width-10,contentHeight:168*p.unit_size-20});

@@ -133,7 +133,21 @@ def main():
             const allImages=[...root.querySelectorAll('img'),...sr.querySelectorAll('img')];await Promise.all(allImages.map(img=>img.decode()));check(allImages.every(img=>img.naturalWidth>0),'All assembled SVG source images decode');
             const snapshotRoot=rackCard.shadowRoot.querySelector('.rcs-rack');for(const cb of callbacks)cb();await new Promise(r=>setTimeout(r,100));check(rackCard.shadowRoot.querySelector('.rcs-rack')===snapshotRoot,'Unchanged registry notifications do not rebuild Rack');
             stand.remove();rackCard.remove();await waitFor(()=>callbacks.size===0);check(callbacks.size===0,'Shared subscription released after nested components disconnect');
-            let rejected=false;try{document.createElement('rackcardstudio-unit').setConfig({unit_id:'unit_kvm_1'});}catch{rejected=true;}check(rejected,'Removed KVM ID is rejected');
+            const base={unit_name:'Test',rack_ears:'auto',bg_color:'#123456',face_color:'#334455',screw_pairs:[true,true]};
+            for(const [kind,styles,sizes] of [['kvm',[null],[1]],['drawer',[null],[1,2,3,4]],['cable',['dring_4','dring_4_solid','dring_5','dring_5_solid'],[1,2]]]){
+              for(const style of styles)for(const u of sizes){
+                const unit={...base,unit_type:kind,unit_id:`unit_${kind}_1`,unit_size:u,screw_pairs:Array(2*u).fill(true),cable_manager_style:style,handle_color:'#963B40',eject_color:'#5B5D61',lock_color:'#AEB8C2',strap_color:'#262A2E'};
+                document.createElement('rackcardstudio-unit').setConfig({unit_id:unit.unit_id});
+                for(const rack of [null,{...fixtureRack,bg_color:'#ABCDEF'}]){
+                  const el=unitModule.renderUnit(unit,{rack}).root;document.querySelector('#test').append(el);
+                  const face=el.querySelector(`.rcs-${kind}-face`);const ears=[...el.querySelectorAll('.rcs-ear')];
+                  await Promise.all([...el.querySelectorAll('img')].map(img=>img.decode()));
+                  check(size(face)===`1632x${168*u}`&&face.naturalWidth===1632&&face.naturalHeight===168*u&&decoded(face).includes('#334455')&&ears.length===2&&ears.every(e=>decoded(e).includes('#334455')&&decoded(e).includes(rack?'#ABCDEF':'#123456'))&&el.querySelectorAll('.rcs-screw').length===(rack?4*u:0),`${kind} ${style??''} ${u}U ${rack?'mounted':'standalone'} geometry and inheritance`);
+                  if(kind==='cable'&&!style.endsWith('solid'))check(decoded(face).includes(rack?'#ABCDEF':'#123456'),'D-Ring perforation color');
+                  el.remove();
+                }
+              }
+            }
             return results;
         }''')
         if errors:raise AssertionError(errors)

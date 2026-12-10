@@ -1,0 +1,26 @@
+# Import this batch with rackcardstudio.import; use the returned IDs.
+action: rackcardstudio.import
+data:
+  request_id: special-units-example-01
+  items:
+    - category: units
+      type: kvm
+      record:
+        unit_name: Example KVM
+    - category: units
+      type: drawer
+      record:
+        unit_name: Example storage drawer
+        unit_size: 3
+    - category: units
+      type: cable
+      record:
+        unit_name: Example 4 ring manager
+        cable_manager_style: dring_4
+        strap_color: '#262A2E'
+    - category: units
+      type: cable
+      record:
+        unit_name: Example 5 ring manager
+        unit_size: 2
+        cable_manager_style: dring_5_solid

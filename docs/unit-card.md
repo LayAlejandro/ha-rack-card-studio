@@ -7,7 +7,9 @@ A Unit is a front-facing physical representation, not an inventory record. Creat
 | `equip` (default) | `unit_equip_` | 1–4U | Clusters and Panels |
 | `shelf` | `unit_shelf_` | 1–4U | Clusters and Panels above a shelf |
 | `blank` | `unit_blank_` | 1–4U | Vented or solid face |
-| `cable` | `unit_cable_` | 1–2U | Brush or slot manager |
+| `cable` | `unit_cable_` | 1–2U | Brush, slot or D-Ring manager |
+| `kvm` | `unit_kvm_` | 1U | Closed KVM drawer |
+| `drawer` | `unit_drawer_` | 1–4U | Storage drawer |
 
 ## Common fields
 
@@ -65,9 +67,27 @@ Optional `assign_vlan_colors` defaults to true; `vlans` defaults to an empty lis
 
 ## Cable management
 
-`cable_manager_style`: `brush` (default), `slot_simple`, `slot_dense`. `face_color` defaults to black and controls both the faceplate and ears. `highlight_color` defaults to `#93999F` and `notch_color` to `#C7C9CB`; they apply to slot managers. Brush bristles have fixed artwork. Ears are mandatory; the original full-size SVG is used without perimeter or child components.
+`cable_manager_style`: `brush` (default), `slot_simple`, `slot_dense`, `dring_4`, `dring_4_solid`, `dring_5`, `dring_5_solid`. D-Ring styles use `strap_color` (default `#262A2E`), shared face/ear `face_color`, and `bg_color` for perforations (Rack BG when mounted). Solid versions have no perforations. D-Ring ears are fixed to `1u-2hole` or `2u-4hole` by size; `auto` selects the correct pair. `face_color` defaults to black and controls both the faceplate and ears. `highlight_color` defaults to `#93999F` and `notch_color` to `#C7C9CB`; they apply to slot managers. Brush bristles have fixed artwork. Ears are mandatory; the original full-size SVG is used without perimeter or child components.
 
 ![Cable managers](../examples/media/cable-management-graphics.png)
+
+## KVM and storage drawers
+
+Both use the original full-size SVG, without borders, padding or child components. `face_color` (default `#000000`) also sets ear metal; `bg_color` controls ear holes and is overridden by Rack BG when mounted. Ears are mandatory; screws are drawn only by the rack.
+
+| Type | Field | Default | Allowed |
+|---|---|---|---|
+| KVM | `unit_size` | 1 | 1 only |
+| KVM | `rack_ears` | `auto` | `auto`, `1u-2hole` |
+| KVM | `handle_color` | `#963B40` | Six-digit hex |
+| KVM | `eject_color` | `#5B5D61` | Six-digit hex |
+| Drawer | `unit_size` | 1 | 1–4 |
+| Drawer | `rack_ears` | `auto` | Compatible ear pair, no `none` |
+| Drawer | `lock_color` | `#AEB8C2` | Six-digit hex |
+
+KVM controls and drawer locks are graphical only. Original highlights remain fixed. Drawer lock color is independent of Rack steel color.
+
+![KVM and storage drawers](../examples/media/kvm-drawer-graphics.png)
 
 ## Create and display
 
@@ -93,3 +113,5 @@ language: en
 ```
 
 Language is optional (`en` or `es`). See the [complete registry example](../examples/unit-rack-registry.yaml), [dashboard example](../examples/unit-rack-cards.yaml), [dimensions](dimensions.md), [rack reference](rack-card.md) and [portable equipment sharing](equipment-library.md). Registry updates, replacements and type changes revalidate all affected layouts; detaching existing placements or changing Unit type requires destructive confirmation where applicable. No automatic cascade deletion.
+
+See [KVM, drawer and D-Ring registry examples](../examples/special-unit-registry.yaml) for an additional batch.

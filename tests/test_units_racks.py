@@ -57,9 +57,38 @@ class UnitRackTests(unittest.TestCase):
         self.assertEqual(u['bg_color'],'#E7E8E3');self.assertEqual(u['face_color'],'#000000');self.assertEqual(u['ear_color'],'#000000')
         self.assertEqual(r['rack_size'],6);self.assertEqual(r['numbering_direction'],'top_to_bottom');self.assertEqual(r['frame_color'],'#70757A');self.assertEqual(r['steel_color'],'#BFC5CA');self.assertEqual(r['bg_color'],'#E7E8E3');self.assertEqual(r['screw_type'],'phillips');self.assertEqual(r['wall_bolt_type'],'washer')
         self.assertEqual(self.get('cid_swi_1')['background_color'],'#000000');self.assertEqual(self.get('panel_table_1')['background_color'],'#000000')
-    def test_four_types_no_kvm(self):
-        self.op('create',unit(),unit('shelf','Shelf example'),unit('blank','Blank example'),unit('cable','Cable example'))
-        self.rejects(lambda:self.op('create',unit('kvm','Removed type')))
+    def test_six_types(self):
+        self.op('create',unit(),unit('shelf','Shelf example'),unit('blank','Blank example'),unit('cable','Cable example'),unit('kvm','KVM example'),unit('drawer','Drawer example'))
+        self.rejects(lambda:self.op('create',unit('din','Unsupported type')))
+    def test_kvm_mounting_and_colors(self):
+        self.op('create',unit('kvm',handle_color='#abcdef',screw_pairs=[True,False]))
+        record=self.get('unit_kvm_1')
+        self.assertEqual((ear_type(record),bounds(record),record['handle_color'],record['eject_color']),('1u-2hole',(1632,168),'#ABCDEF','#5B5D61'))
+        for kwargs in ({'unit_size':2},{'rack_ears':'none'},{'rack_ears':'1u-3hole'},{'screw_pairs':[True]*3},{'handle_color':'transparent'},{'padding_inside':0}):
+            self.rejects(lambda:self.edit('unit_kvm_1',kwargs))
+    def test_drawer_all_sizes(self):
+        for u in range(1,5):
+            self.op('create',unit('drawer',f'Drawer {u}',unit_size=u,lock_color='#123456'))
+            rec=self.get(f'unit_drawer_{u}');self.assertEqual(bounds(rec),(1632,u*168));self.assertEqual(rec['screw_pairs'],[True]*(u*2))
+        self.rejects(lambda:self.edit('unit_drawer_1',{'rack_ears':'none'}))
+        self.edit('unit_drawer_1',{'rack_ears':'1u-3hole'});self.assertEqual(self.get('unit_drawer_1')['screw_pairs'],[True]*3)
+    def test_dring_all_styles_and_restrictions(self):
+        for i,style in enumerate(('dring_4','dring_4_solid','dring_5','dring_5_solid')):
+            for u in (1,2):
+                self.op('create',unit('cable',f'Ring {i} {u}',unit_size=u,cable_manager_style=style,strap_color='#abcdef'))
+                rec=self.get(f'unit_cable_{i*2+u}');self.assertEqual(ear_type(rec),f'{u}u-{2*u}hole');self.assertEqual(rec['strap_color'],'#ABCDEF')
+        for kwargs in ({'rack_ears':'1u-3hole'},{'rack_ears':'none'},{'unit_size':3},{'strap_color':'transparent'}):
+            self.rejects(lambda:self.edit('unit_cable_1',kwargs))
+    def test_new_types_portable_roundtrip(self):
+        for i,(kind,fields) in enumerate((('kvm',{'handle_color':'#123456','eject_color':'#654321'}),('drawer',{'lock_color':'#123456','unit_size':4}),('cable',{'cable_manager_style':'dring_5','strap_color':'#123456'}))):
+            self.op('create',unit(kind,f'Private example {i}',description='Private text',**fields))
+            ident=f'unit_{kind}_{i*2+1}'; text=self.ops.export_unit(ident)['yaml'];self.assertNotIn('Private',text)
+            result=self.op('import_unit',*yaml.safe_load(text)); rec=self.get(result['results'][-1]['id'])
+            for key,value in fields.items():self.assertEqual(rec[key],value)
+    def test_new_artwork_sizes(self):
+        assets=[('kvm-panel.svg',1)]+[(f'storage-drawer-{u}u.svg',u) for u in range(1,5)]+[(f'd-ring-velcro{v}-{u}u.svg',u) for v in ('','-solid','-5ring','-5ring-solid') for u in (1,2)]
+        for name,u in assets:
+            root=ET.parse(ROOT/'icons'/name).getroot();self.assertEqual((root.get('width'),root.get('height')),('1632',str(168*u)))
     def test_long_description_only_units_racks(self):
         text='a'*2048
         self.op('create',unit(description=text),rack(description=text))

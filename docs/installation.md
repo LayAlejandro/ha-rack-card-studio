@@ -21,14 +21,14 @@ Copy these files into `/config/www/`. Add the following seven as JavaScript modu
 | `/local/ethernet-port-translations.js?v=1.8` | 1.8 |
 | `/local/ethernet-port-popup.js?v=1.6` | 1.6 |
 | `/local/ethernet-port.js?v=2.2` | 2.2 |
-| `/local/ethernet-network-cluster.js?v=1.7` | 1.7 |
-| `/local/rackcardstudio-panel.js?v=0.2.0` | 0.2.0 |
-| `/local/rackcardstudio-unit.js?v=0.1.0` | 0.1.0 |
-| `/local/rackcardstudio-rack.js?v=0.1.0` | 0.1.0 |
+| `/local/ethernet-network-cluster.js?v=1.8` | 1.8 |
+| `/local/rackcardstudio-panel.js?v=0.2.1` | 0.2.1 |
+| `/local/rackcardstudio-unit.js?v=0.2.0` | 0.2.0 |
+| `/local/rackcardstudio-rack.js?v=0.2.0` | 0.2.0 |
 
 The cards import their required shared modules automatically; copy them alongside the resource files without adding separate resource entries:
 
-- `rackcardstudio-icons.js` (0.3.0)
+- `rackcardstudio-icons.js` (0.4.0)
 - `rackcardstudio-registry.js` (0.3.0)
 - `rackcardstudio-cluster-config.js` (0.3.0)
 

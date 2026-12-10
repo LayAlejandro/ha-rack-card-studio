@@ -15,13 +15,13 @@ Modular, hardware-independent visualization, monitoring and management of physic
 - Per-cluster and per-port configuration popups, passive connector colors and information, and bilingual labels.
 - Registry-managed Ethernet Port Definitions and YAML action examples.
 - Full-height Table, Card and Media Panels with independently positioned components.
-- Equipment, Shelf, Blank and Cable Management Units with configurable mounting ears.
+- Equipment, Shelf, Blank, Cable Management, KVM and Storage Drawer Units with configurable mounting ears.
 - Six Rack styles with fixed U placement, mounting hardware and unified colors.
 - Portable privacy-filtered Unit export/import for sharing equipment definitions.
 
 ## Icons
 
-All 45 SVG sources belong in `icons/`. `www/rackcardstudio-icons.js` provides the project-local `rackcardstudio:` namespace and full SVG markup. The cluster and passive preview use this bundle directly, preserving independent outline and background colors without the external Custom Icon integration. Active ports retain their existing embedded graphics. USB-C uses one symmetrical asset. This is not a native `ha-icon` provider. See [icon notes](docs/icons.md).
+All 58 SVG sources belong in `icons/`. `www/rackcardstudio-icons.js` provides the project-local `rackcardstudio:` namespace and full SVG markup. The cluster and passive preview use this bundle directly, preserving independent outline and background colors without the external Custom Icon integration. Active ports retain their existing embedded graphics. USB-C uses one symmetrical asset. This is not a native `ha-icon` provider. See [icon notes](docs/icons.md).
 
 ## JavaScript and color configuration
 

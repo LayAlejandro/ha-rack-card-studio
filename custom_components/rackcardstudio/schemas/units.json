@@ -13,7 +13,9 @@
           "equip",
           "shelf",
           "blank",
-          "cable"
+          "cable",
+          "kvm",
+          "drawer"
         ]
       },
       "description": {
@@ -381,7 +383,11 @@
           "enum": [
             "brush",
             "slot_simple",
-            "slot_dense"
+            "slot_dense",
+            "dring_4",
+            "dring_4_solid",
+            "dring_5",
+            "dring_5_solid"
           ],
           "default": "brush"
         },
@@ -399,6 +405,50 @@
           "type": "string",
           "pattern": "#[0-9A-Fa-f]{6}",
           "default": "#000000"
+        },
+        "strap_color": {
+          "type": "string",
+          "pattern": "#[0-9A-Fa-f]{6}",
+          "default": "#262A2E"
+        }
+      }
+    },
+    "kvm": {
+      "properties": {
+        "unit_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1,
+          "default": 1
+        },
+        "face_color": {
+          "type": "string",
+          "pattern": "#[0-9A-Fa-f]{6}",
+          "default": "#000000"
+        },
+        "handle_color": {
+          "type": "string",
+          "pattern": "#[0-9A-Fa-f]{6}",
+          "default": "#963B40"
+        },
+        "eject_color": {
+          "type": "string",
+          "pattern": "#[0-9A-Fa-f]{6}",
+          "default": "#5B5D61"
+        }
+      }
+    },
+    "drawer": {
+      "properties": {
+        "face_color": {
+          "type": "string",
+          "pattern": "#[0-9A-Fa-f]{6}",
+          "default": "#000000"
+        },
+        "lock_color": {
+          "type": "string",
+          "pattern": "#[0-9A-Fa-f]{6}",
+          "default": "#AEB8C2"
         }
       }
     }

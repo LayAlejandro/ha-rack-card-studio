@@ -1,15 +1,15 @@
-// RackCardStudio Unit Card v0.1.0. Fixed-size equipment composition.
+// RackCardStudio Unit Card v0.2.0. Fixed-size equipment composition.
 import { registryClient, contrastColor } from './rackcardstudio-registry.js?v=0.3.0';
-import { RackCardStudioIcons } from './rackcardstudio-icons.js?v=0.3.0';
+import { RackCardStudioIcons } from './rackcardstudio-icons.js?v=0.4.0';
 import './ethernet-port-translations.js?v=1.8';
 import './ethernet-port-popup.js?v=1.6';
 import './ethernet-port.js?v=2.2';
-import './ethernet-network-cluster.js?v=1.7';
-import './rackcardstudio-panel.js?v=0.2.0';
+import './ethernet-network-cluster.js?v=1.8';
+import './rackcardstudio-panel.js?v=0.2.1';
 
 const UNIT_WIDTH=1632, U_HEIGHT=168, POST_WIDTH=96, EAR_WIDTH=84, RACK_WIDTH=1824;
 const px=n=>`${n}px`;
-const unitId=id=>typeof id==='string'&&/^unit_(equip|shelf|blank|cable)_[1-9][0-9]*$/.test(id);
+const unitId=id=>typeof id==='string'&&/^unit_(equip|shelf|blank|cable|kvm|drawer)_[1-9][0-9]*$/.test(id);
 const svgCache=new Map();
 const earTypes={1:'1u-2hole',2:'2u-4hole',3:'3u-6hole',4:'4u-8hole'};
 const effectiveEars=unit=>unit.rack_ears==='auto'?earTypes[unit.unit_size]:unit.rack_ears;
@@ -37,7 +37,7 @@ function renderUnit(unit,{rack=null,hass,language='en'}={}){
  const ears=effectiveEars(unit),mounted=!!rack,hasEars=ears!=='none',height=U_HEIGHT*unit.unit_size;
  const bodyX=mounted?POST_WIDTH:hasEars?EAR_WIDTH:0,width=UNIT_WIDTH+bodyX*2;
  const bg=rack?.bg_color??unit.bg_color;
- const earColor=unit.unit_type==='blank'||unit.unit_type==='cable'?unit.face_color:unit.ear_color;
+ const earColor=['blank','cable','kvm','drawer'].includes(unit.unit_type)?unit.face_color:unit.ear_color;
  const root=boxAt(0,0,width,height,mounted?null:bg,'rcs-unit');root.style.position='relative';root.dataset.unitId=unit.unit_id;root.dataset.unitType=unit.unit_type;root.setAttribute('aria-label',unit.unit_name);root.title=[unit.unit_name,unit.description].filter(Boolean).join('\n');
  if(mounted){root.style.setProperty('--rcs-rack-bg',bg);root.style.setProperty('--rcs-rack-text',contrastColor(bg));}
  const body=boxAt(bodyX,0,UNIT_WIDTH,height,bg,'rcs-unit-body');root.append(body);
@@ -70,8 +70,18 @@ function renderUnit(unit,{rack=null,hass,language='en'}={}){
    body.style.backgroundSize='96px 168px';body.style.backgroundRepeat='repeat';
   }
  }else if(unit.unit_type==='cable'){
-  const style=unit.cable_manager_style,source=style==='brush'?`brush-panel-${unit.unit_size}u`:`slot-manager-${style==='slot_simple'?'simple':'dense'}-${unit.unit_size}u`;
+  const style=unit.cable_manager_style;
+  if(style.startsWith('dring_')){
+   const variant={dring_4:'',dring_4_solid:'-solid',dring_5:'-5ring',dring_5_solid:'-5ring-solid'}[style];
+   body.append(graphic(`d-ring-velcro${variant}-${unit.unit_size}u`,0,0,UNIT_WIDTH,height,{'--d-ring-bg-color':unit.face_color,'--d-ring-strap-color':unit.strap_color,'--d-ring-hole-color':bg},'rcs-cable-face'));
+  }else{
+  const source=style==='brush'?`brush-panel-${unit.unit_size}u`:`slot-manager-${style==='slot_simple'?'simple':'dense'}-${unit.unit_size}u`;
   body.append(graphic(source,0,0,UNIT_WIDTH,height,{'--brush-border-color':unit.face_color,'--cable-manager-bg':unit.face_color,'--cable-manager-highlight':unit.highlight_color,'--cable-manager-notch':unit.notch_color},'rcs-cable-face'));
+  }
+ }else if(unit.unit_type==='kvm'){
+  body.append(graphic('kvm-panel',0,0,UNIT_WIDTH,height,{'--kvm-bg-color':unit.face_color,'--kvm-handle-color':unit.handle_color,'--kvm-eject-color':unit.eject_color},'rcs-kvm-face'));
+ }else if(unit.unit_type==='drawer'){
+  body.append(graphic(`storage-drawer-${unit.unit_size}u`,0,0,UNIT_WIDTH,height,{'--drawer-bg-color':unit.face_color,'--drawer-lock-color':unit.lock_color},'rcs-drawer-face'));
  }
  if(hasEars){
   const colors={'--rack-metal-color':earColor,'--rack-hole-color':bg};
