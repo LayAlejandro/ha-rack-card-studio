@@ -1,4 +1,4 @@
-// Shared RackCardStudio registry transport v0.2.0.
+// Shared RackCardStudio registry transport v0.3.0.
 const clients=new WeakMap();
 const requestToken=()=>Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
 const response=reply=>reply?.response??reply;
@@ -11,7 +11,7 @@ class RegistryClient {
   }
   async view(component_id){
     const result=await this.hass.callWS({type:'rackcardstudio/view',component_id});
-    const key=component_id.startsWith('panel_')?'panel':'cluster';
+    const key=({panel:'panel',cid:'cluster',unit:'unit',rack:'rack'})[component_id.split('_')[0]];
     if(!result?.[key]||!Number.isInteger(result.revision))throw Error('Invalid component view');
     return result;
   }
@@ -40,4 +40,9 @@ function registryClient(hass){
   let client=clients.get(hass.connection);if(!client){client=new RegistryClient(hass);clients.set(hass.connection,client);}else client.hass=hass;
   return client;
 }
-export {registryClient,RegistryClient,requestToken};
+function contrastColor(value){
+ if(!/^#[0-9a-f]{6}$/i.test(value))return '#FFFFFF';
+ const [r,g,b]=value.slice(1).match(/../g).map(x=>{const n=parseInt(x,16)/255;return n<=0.04045?n/12.92:((n+0.055)/1.055)**2.4;});
+ return (0.2126*r+0.7152*g+0.0722*b)>0.179?'#000000':'#FFFFFF';
+}
+export {registryClient,RegistryClient,requestToken,contrastColor};

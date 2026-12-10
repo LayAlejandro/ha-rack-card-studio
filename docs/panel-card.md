@@ -25,9 +25,9 @@ A Panel Card represents a full-height equipment information or media section. It
 | `border_radius` | No | 2 | 0–4 px |
 | `padding_inside` | No | 2 | 0–5 px |
 | `padding_outside` | No | 2 | 0–5 px |
-| `background_color` | No | `transparent` | `transparent` or six-digit hex |
+| `background_color` | No | `#000000` | `transparent` or six-digit hex |
 | `components` | Yes | — | 1–64 components of the selected type |
-| `parent_unit_id` | No | `null` | Parent Unit registry reference, or `null` for standalone use |
+| `parent_unit_id` | No | `null` | Derived from Unit placement, or `null` for standalone use |
 
 All dimensions are integer CSS pixels. Total width and height include both the inner and outer padding and border. Each side reserves exactly 5 px: `border_width + padding_inside + padding_outside = 5`. Hiding the border transfers its reserved width to effective inside padding without changing the saved values. Quote hex colors in YAML.
 
@@ -175,3 +175,5 @@ language: en
 Query and export using `category: panels`, optionally `type: table`, `card` or `media`, or an individual `id`. Use the existing `update`, `replace`, and `delete` actions. A supplied `components` list replaces the previous list. Removing components or changing panel type requires `confirm_destructive: true`. A type change must supply the replacement `components` list and retains the numeric part of the panel ID; update any external dashboard YAML references to the new ID. Invalid geometry or content causes the entire registry transaction to fail.
 
 Panels refresh when the registry revision changes; table bindings and embedded cards also update with HA state changes. The scoped view omits table entity bindings the requesting HA user cannot read. Literal table markup, embedded card configuration and media paths are display metadata accessible to authenticated viewers; they must not contain secrets. Embedded cards use the viewer's HA permissions for entity states and service actions. See [registry operations](registry/operations.md) and [catalog](registry/catalog.md).
+
+Panel backgrounds default to black. An explicitly transparent background inherits Rack BG when mounted; an explicit hex color remains unchanged. Default table text uses contrasting foreground colors; embedded HA cards retain their own styling.

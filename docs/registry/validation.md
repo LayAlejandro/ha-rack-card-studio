@@ -25,7 +25,7 @@ All component categories use the same validation rules. Component-specific schem
 | --- | --- |
 | Type | String |
 | Default | Empty string when a component declares this default |
-| Length | 0–512 Unicode code points after newline normalization |
+| Length | 0–512 Unicode code points after newline normalization; Unit and Rack descriptions allow 0–2048 |
 | Line breaks | LF (U+000A); CRLF and CR normalized to LF |
 | Characters | Printable Unicode characters and LF; other nonprintable characters rejected |
 | Leading/trailing whitespace | Rejected for nonempty values |
@@ -73,7 +73,7 @@ The common field validator uses a project-specific rule format, not a complete J
 | Rule | Meaning |
 | --- | --- |
 | `type` | `string`, `integer`, `number`, `boolean`, `object`, `array`, `null` |
-| `format` | `name`, `description` |
+| `format` | `name`, `description`, `long_description` |
 | `enum` | List of permitted exact values and types |
 | `minimum`, `maximum` | Inclusive numeric bounds |
 | `min_length`, `max_length` | Inclusive string, array or object length |

@@ -32,6 +32,9 @@ async def async_setup(hass, config):
     hass.data[DOMAIN] = registry
 
     def dispatch(operation, data):
+        if operation == 'export_unit':
+            require(set(data) == {'id'}, 'Provide a Unit ID')
+            return registry.export_unit(data['id'])
         if operation in ('query', 'export'):
             require(set(data) <= {'category','type','id','include_generic'}, 'Unknown query/export field')
             filters = { {'type':'type_code','id':'identifier'}.get(k,k): v for k,v in data.items() }
@@ -53,15 +56,15 @@ async def async_setup(hass, config):
                 raise HomeAssistantError(str(exc)) from exc
             except (ValidationError, ValueError, TypeError, RecursionError) as exc:
                 raise ServiceValidationError(str(exc)) from exc
-            if operation not in ('query','export') and not result['replayed']:
+            if operation not in ('query','export','export_unit') and not result['replayed']:
                 hass.bus.async_fire('rackcardstudio_registry_changed', {'revision':result['revision']}, context=call.context)
             return result if call.return_response else None
         return handler
 
     action_schema = probatio.Schema({}, extra=probatio.ALLOW_EXTRA)
-    for operation in ('create','import','update','replace','delete','query','export'):
+    for operation in ('create','import','update','replace','delete','query','export','export_unit','import_unit'):
         async_register_admin_service(hass, DOMAIN, operation, handler_for(operation), schema=action_schema,
-            supports_response=SupportsResponse.ONLY if operation in ('query','export') else SupportsResponse.OPTIONAL)
+            supports_response=SupportsResponse.ONLY if operation in ('query','export','export_unit') else SupportsResponse.OPTIONAL)
     @websocket_api.websocket_command({probatio.Required('type'): DOMAIN + '/view', probatio.Required('component_id'): str})
     @websocket_api.async_response
     async def ws_view(hass, connection, msg):

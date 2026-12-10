@@ -68,11 +68,11 @@ def validate_unique_name(value, records, name_field, schema, exclude_id=None):
     return value
 
 
-def validate_description(value, schema):
+def validate_description(value, schema, max_length=None):
     require(isinstance(value, str), "Description must be text")
     value = value.replace("\r\n", "\n").replace("\r", "\n")
-    require(len(value) <= schema["description"]["max_length"],
-            "Description must not exceed 512 characters")
+    limit = schema["description"]["max_length"] if max_length is None else max_length
+    require(len(value) <= limit, f"Description must not exceed {limit} characters")
     require(value == value.strip(), "Description must not start or end with whitespace")
     require(all(c == "\n" or c.isprintable() for c in value),
             "Description contains a prohibited control or nonprintable character")
@@ -127,6 +127,8 @@ def validate_value(value, rule, schema, path="value"):
         value = validate_name(value, schema)
     elif fmt == "description":
         value = validate_description(value, schema)
+    elif fmt == "long_description":
+        value = validate_description(value, schema, 2048)
     elif fmt is not None:
         raise ValidationError(f"{path}: unknown format {fmt}")
     if "enum" in rule:

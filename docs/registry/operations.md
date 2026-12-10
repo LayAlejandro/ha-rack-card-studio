@@ -4,7 +4,7 @@ RackCardStudio uses one registry for definitions. YAML is an input and export fo
 
 ## Actions in Home Assistant
 
-The integration domain is `rackcardstudio`. The seven actions are accessible through **Tools → Actions**. Administrators can use these actions to manage definitions. The adapter executes storage work outside the Home Assistant event loop and publishes a `rackcardstudio_registry_changed` event with the committed revision after a new successful mutation.
+The integration domain is `rackcardstudio`. The nine actions are accessible through **Tools → Actions**. Administrators can use these actions to manage definitions. The adapter executes storage work outside the Home Assistant event loop and publishes a `rackcardstudio_registry_changed` event with the committed revision after a new successful mutation.
 
 Enable the integration by adding `rackcardstudio:` at the top level of `configuration.yaml` and restarting Home Assistant once. The integration stores data at `/config/rackcardstudio_registry.json`. Ordinary registry operations require no restart. The lock file beside the registry is used for synchronization and is not a separate source of definitions.
 
@@ -17,6 +17,8 @@ Enable the integration by adding `rackcardstudio:` at the top level of `configur
 | `rackcardstudio.delete` | Delete definitions, subject to dependency checks | Optional |
 | `rackcardstudio.query` | Read definitions with optional filters | Required |
 | `rackcardstudio.export` | Export filtered definitions as YAML | Required |
+| `rackcardstudio.export_unit` | Privacy-filtered portable Unit and dependencies | Required |
+| `rackcardstudio.import_unit` | Create a complete portable Unit bundle atomically | Optional |
 
 Creation and updates require a component schema installed for the requested category and type. Each component reference defines its own properties, defaults, options and dependencies. The registry does not accept arbitrary undocumented properties.
 
@@ -40,7 +42,7 @@ Each item has these fields:
 | Field | Required | Default | Accepted values |
 | --- | --- | --- | --- |
 | `category` | Yes | None | `ethernet_ports`, `clusters`, `panels`, `units`, `racks` |
-| `type` | Yes | None | `ethernet_ports`: `rj45`, `sfp`; `clusters`: `swi`, `pp`, `con`; `panels`: `table`, `card`, `media`. Additional type codes are defined in the category schema. |
+| `type` | Yes, except Units and Racks | `equip` for Units, `bottom` for Racks | See [identifiers](identifiers.md) for all type codes. |
 | `record` | Yes | None | Mapping of properties defined by the component schema; exclude the registry-assigned ID. |
 | `alias` | No | Omitted | Unique token within the batch, 1–64 lowercase ASCII letters, digits and underscores; must start with a lowercase letter. |
 
@@ -68,7 +70,7 @@ A bulk `import` uses the same `items` format. The engine first allocates all IDs
 | `id` | Yes | None | Existing canonical custom component ID. |
 | `type` | No | Existing type | An allowed type within the same category. |
 | `record` | Yes | None | Component properties, excluding the ID field. |
-| `confirm_destructive` | No | `false` | `true`, `false`; `true` is accepted for cluster structural changes and panel type changes or component removals requiring explicit confirmation. |
+| `confirm_destructive` | No | `false` | `true`, `false`; `true` is accepted for cluster structural changes and panel, Unit and Rack type changes or component/placement removals requiring explicit confirmation. |
 
 `update` preserves omitted top-level properties. A supplied mapping or list replaces that whole property's value; include every entry you intend to retain in that property. `replace` applies the supplied definition and schema defaults to omitted optional fields. Required properties must be supplied for replacement.
 
@@ -128,3 +130,7 @@ The frontend must disable submission while its request is pending and retain the
 `RegistryOperations(store, schemas=None)` accepts a shared `RegistryStore` and optionally a `ComponentSchemas` instance. `execute(operation, request_id=..., items=..., expected_revision=None)` performs a mutation and returns its receipt. `query(**filters)` and `export(**filters)` read filtered data. The HA adapter maps action fields `type` and `id` to Python arguments `type_code` and `identifier`.
 
 See [Catalog](catalog.md), [References](references.md), [Identifiers](identifiers.md), [Validation](validation.md) and [Storage](storage.md).
+
+## Portable Unit sharing
+
+`export_unit` accepts a Unit `id` and returns privacy-filtered YAML with its dependency bundle. `import_unit` accepts `request_id`, either `yaml` or `items`, and optional `expected_revision`. It requires exactly one Unit with a closed dependency set and allocates new local IDs, making names unique as necessary. See [portable equipment definitions](../equipment-library.md) for examples, privacy rules and community review.

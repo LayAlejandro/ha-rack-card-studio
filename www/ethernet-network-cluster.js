@@ -1,8 +1,8 @@
-// RackCardStudio Cluster Card v1.6. One independent physical cluster.
+// RackCardStudio Cluster Card v1.7. One independent physical cluster.
 // Registry is authoritative; YAML supplies persistent cluster_id and language.
-import { RackCardStudioIcons } from "./rackcardstudio-icons.js?v=0.2.0";
-import { registryClient } from "./rackcardstudio-registry.js?v=0.2.0";
-import { ClusterConfiguration } from "./rackcardstudio-cluster-config.js?v=0.2.1";
+import { RackCardStudioIcons } from "./rackcardstudio-icons.js?v=0.3.0";
+import { registryClient, contrastColor } from "./rackcardstudio-registry.js?v=0.3.0";
+import { ClusterConfiguration } from "./rackcardstudio-cluster-config.js?v=0.3.0";
 const tr=(s,l)=>globalThis.EthernetPortTranslations?.translate(s,l)??s;
 const pad=(n,d=2)=>String(n).padStart(d,'0');
 const coord=(r,c)=>`R${pad(r)}C${pad(c)}`;
@@ -77,7 +77,7 @@ class EthernetNetworkCluster extends HTMLElement{
   const language=this.config.language??'en',byId=new Map(definitions.map(p=>[p.port_id,p]));
   const style=document.createElement('style');style.textContent=`:host{display:block;width:100%;min-width:0;box-sizing:border-box}.viewport{max-width:100%;overflow-x:auto;box-sizing:border-box}.outer{width:max-content;margin-inline:auto;box-sizing:border-box}.cluster{width:max-content;box-sizing:border-box;display:grid;align-items:start;justify-items:stretch}.port-stack{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:52px;width:52px;justify-self:center;gap:1px;box-sizing:border-box}.label{font:inherit;font-size:9px;font-weight:bold;text-align:center;white-space:nowrap;line-height:9px;height:9px;flex:0 0 9px;width:52px;display:block;margin:0;padding:0;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}.port-stack:focus-visible{outline:2px solid var(--primary-color);outline-offset:1px}`;
   const viewport=document.createElement('div');viewport.className='viewport';const outer=document.createElement('div');outer.className='outer';outer.style.padding=`${c.padding_outside}px`;const dimensions=clusterDimensions(c,this.config.reserve_number_rows??[]);outer.style.width=`${dimensions.width}px`;outer.style.height=`${dimensions.height}px`;
-  const grid=document.createElement('div');grid.className='cluster';grid.style.gridTemplateColumns=`repeat(${c.columns},52px)`;grid.style.gridTemplateRows=`${Array.from({length:c.rows},(_,i)=>`${rowHeight(c,c.cluster_type==='con'&&(this.config.reserve_number_rows??[]).includes(i+1))}px`).join(' ')}`;grid.style.gap=`${c.padding_between_ports}px`;grid.style.padding=`${c.padding_inside+(c.show_border?0:c.border_width)}px`;grid.style.border=c.show_border?`${c.border_width}px solid ${c.border_color}`:'none';grid.style.borderRadius=c.show_border?`${c.border_radius}px`:'0';
+  const grid=document.createElement('div');grid.className='cluster';grid.style.gridTemplateColumns=`repeat(${c.columns},52px)`;grid.style.gridTemplateRows=`${Array.from({length:c.rows},(_,i)=>`${rowHeight(c,c.cluster_type==='con'&&(this.config.reserve_number_rows??[]).includes(i+1))}px`).join(' ')}`;grid.style.gap=`${c.padding_between_ports}px`;grid.style.padding=`${c.padding_inside+(c.show_border?0:c.border_width)}px`;grid.style.border=c.show_border?`${c.border_width}px solid ${c.border_color}`:'none';grid.style.borderRadius=c.show_border?`${c.border_radius}px`:'0';grid.style.backgroundColor=(c.background_color??'#000000')==='transparent'?'var(--rcs-rack-bg, transparent)':(c.background_color??'#000000');grid.style.color=c.background_color==='transparent'?'var(--rcs-rack-text, inherit)':contrastColor(c.background_color??'#000000');
   this.passiveDialog?.close();this.holds.forEach(clear=>clear());this.holds=[];
   const graphics=[];
   for(let r=1;r<=c.rows;r++)for(let col=1;col<=c.columns;col++){

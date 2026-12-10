@@ -1,5 +1,9 @@
-// Ethernet Port translations v1.7. Only predefined labels and recognized status fields are translated.
+// Ethernet Port translations v1.8. Only predefined labels and recognized status fields are translated.
 const ES = {
+  "Background Color": "Color de Fondo",
+  "Unit Error": "Error de la Unidad",
+  "Rack Error": "Error del Rack",
+  "Empty slot": "Espacio Vacío",
   "Panel Error": "Error del Panel",
   "Media could not be loaded": "No se pudo cargar el contenido multimedia",
   "Cluster Configuration": "Configuración del Clúster",

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="96" viewBox="0 96 192 96" role="img" aria-label="Lower half of a caster wheel with visible ball bearing">
+  <style>
+    .steel { fill: var(--bolt-head-color, #AEB8C2); }
+    .rubber { fill: var(--caster-wheel-color, #262A2E); }
+    .edge { stroke: #000000; stroke-linecap: round; stroke-linejoin: round; }
+    .black-detail { fill: none; stroke: #000000; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <g transform="scale(2)"><!-- Cut-away lower inch of a 2-inch swivel caster: everything above y=0 is hidden by the frame. -->
+  <!-- Steel swivel collar and lower fork behind the tire. -->
+  <path class="steel edge" stroke-width="1.8" d="M62 -3 H80 V12 Q80 18 75 22 H65 Q60 19 62 12 Z"/>
+  <path class="black-detail" stroke-width="1.15" opacity=".40" d="M65 4 H77 M64 9 H78 M66 14 H76"/>
+  <path class="steel edge" stroke-width="1.8" d="M66 19 Q82 23 83 40 L78 60 Q74 72 58 73 L50 65 Q67 59 70 44 Q73 30 64 26 Z"/>
+  <path fill="#000000" opacity=".15" d="M79 30 Q83 45 77 60 Q73 68 62 70 L58 66 Q75 58 77 41 Z"/>
+  <path class="black-detail" stroke-width="1.1" opacity=".30" d="M70 25 Q80 36 77 49"/>
+
+  <!-- Dark rubber tire with a fixed black edge and tire sidewall detail. -->
+  <circle class="rubber edge" cx="44" cy="63" r="30.5" stroke-width="2.1"/>
+  <circle class="black-detail" cx="44" cy="63" r="26.1" stroke-width="1.5" opacity=".66"/>
+  <path class="black-detail" stroke-width="2.3" opacity=".65" d="M24 43 A29 29 0 0 1 60 38"/>
+  <path class="black-detail" stroke-width="3.3" opacity=".58" d="M23 82 A29 29 0 0 0 62 81"/>
+  <!-- Steel wheel rim and bearing with black fixed groove and shadows. -->
+  <circle class="steel edge" cx="44" cy="63" r="19.8" stroke-width="1.8"/>
+  <circle class="black-detail" cx="44" cy="63" r="16.2" stroke-width="1.1" opacity=".45"/>
+  <path fill="#000" opacity=".13" d="M25 69 A20 20 0 0 0 63 69 L58 70 A15.3 15.3 0 0 1 30 70 Z"/>
+  <circle cx="44" cy="63" r="10.3" fill="#000000" opacity=".26"/>
+  <circle class="steel edge" cx="44" cy="63" r="8.2" stroke-width="1.2"/>
+  <circle class="black-detail" cx="44" cy="63" r="4.9" stroke-width="1.25" opacity=".65"/>
+  <circle cx="44" cy="63" r="2.0" fill="#000000" opacity=".6"/>
+  <!-- Front steel fork end lands on the center bearing. -->
+  <path class="steel edge" stroke-width="1.8" d="M70 22 Q78 29 76 41 Q73 55 62 62 L52 67 L48 57 Q60 49 64 39 Q67 30 64 25 Z"/>
+  <path fill="#000000" opacity=".13" d="M72 28 Q76 42 62 58 L53 62 L51 59 Q70 43 70 31 Z"/>
+  <!-- Exposed wheel bearing: outer race, eight steel balls and central axle. -->
+  <circle class="steel edge" cx="44" cy="63" r="15.0" stroke-width="1.7"/>
+  <circle cx="44" cy="63" r="12.9" fill="#000000" opacity=".72"/>
+  <circle class="steel edge" cx="44.00" cy="53.20" r="2.65" stroke-width=".85"/>
+  <path fill="#000000" opacity=".24" d="M 42.15 53.82 A 2.25 2.25 0 0 0 45.85 53.82 A 2.1 2.1 0 0 1 42.15 53.82 Z"/>
+  <circle class="steel edge" cx="50.93" cy="56.07" r="2.65" stroke-width=".85"/>
+  <path fill="#000000" opacity=".24" d="M 49.08 56.69 A 2.25 2.25 0 0 0 52.78 56.69 A 2.1 2.1 0 0 1 49.08 56.69 Z"/>
+  <circle class="steel edge" cx="53.80" cy="63.00" r="2.65" stroke-width=".85"/>
+  <path fill="#000000" opacity=".24" d="M 51.95 63.62 A 2.25 2.25 0 0 0 55.65 63.62 A 2.1 2.1 0 0 1 51.95 63.62 Z"/>
+  <circle class="steel edge" cx="50.93" cy="69.93" r="2.65" stroke-width=".85"/>
+  <path fill="#000000" opacity=".24" d="M 49.08 70.55 A 2.25 2.25 0 0 0 52.78 70.55 A 2.1 2.1 0 0 1 49.08 70.55 Z"/>
+  <circle class="steel edge" cx="44.00" cy="72.80" r="2.65" stroke-width=".85"/>
+  <path fill="#000000" opacity=".24" d="M 42.15 73.42 A 2.25 2.25 0 0 0 45.85 73.42 A 2.1 2.1 0 0 1 42.15 73.42 Z"/>
+  <circle class="steel edge" cx="37.07" cy="69.93" r="2.65" stroke-width=".85"/>
+  <path fill="#000000" opacity=".24" d="M 35.22 70.55 A 2.25 2.25 0 0 0 38.92 70.55 A 2.1 2.1 0 0 1 35.22 70.55 Z"/>
+  <circle class="steel edge" cx="34.20" cy="63.00" r="2.65" stroke-width=".85"/>
+  <path fill="#000000" opacity=".24" d="M 32.35 63.62 A 2.25 2.25 0 0 0 36.05 63.62 A 2.1 2.1 0 0 1 32.35 63.62 Z"/>
+  <circle class="steel edge" cx="37.07" cy="56.07" r="2.65" stroke-width=".85"/>
+  <path fill="#000000" opacity=".24" d="M 35.22 56.69 A 2.25 2.25 0 0 0 38.92 56.69 A 2.1 2.1 0 0 1 35.22 56.69 Z"/>
+  <circle class="steel edge" cx="44" cy="63" r="5.1" stroke-width="1.2"/>
+  <circle class="black-detail" cx="44" cy="63" r="3.25" stroke-width=".95" opacity=".5"/>
+  <circle cx="44" cy="63" r="1.45" fill="#000000" opacity=".65"/>
+</g></svg>

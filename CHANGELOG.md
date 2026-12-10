@@ -1,5 +1,15 @@
 # Changelog
 
+## Registry 0.6.0 / Unit Card 0.1.0 / Rack Card 0.1.0
+
+- Add Equipment, Shelf, Blank and Cable Management Units; six Rack types with 1–42U capacity and fixed physical placement.
+- Add mounting ear pairs, selectable screws and wall bolts, cabinet supports and unified rack colors using the original SVG artwork.
+- Enforce child bounds, ownership, matching panel U size and nonoverlapping unit placement atomically.
+- Add black default Cluster and Panel backgrounds; transparent backgrounds inherit Rack BG when installed.
+- Add privacy-filtered portable Unit export/import with dependency aliases, independent local IDs and content placeholders.
+- Document residential scope, community equipment sharing, configuration, dimensions, source-rendered graphic previews and automated tests.
+- Update Cluster to 1.7, Panel to 0.2.0, configuration and shared registry client to 0.3.0, icon bundle to 0.3.0 and translations to 1.8.
+
 ## Registry 0.5.0 / Panel Card 0.1.0
 
 - Add Table, Card and Media panel definitions, generated IDs, fixed total width and full-height 1U–4U dimensions.

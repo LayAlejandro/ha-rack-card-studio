@@ -200,3 +200,38 @@ export:
       name: Include generic definitions
       selector:
         boolean: {}
+
+export_unit:
+  name: Export portable Unit
+  description: Return the selected Unit and its dependencies as privacy-filtered YAML.
+  fields:
+    id:
+      name: Unit ID
+      required: true
+      selector:
+        text: {}
+import_unit:
+  name: Import portable Unit
+  description: Import a complete Unit bundle with new IDs in a single transaction. Review community content before importing.
+  fields:
+    request_id:
+      name: Request ID
+      required: true
+      selector:
+        text: {}
+    yaml:
+      name: Portable YAML
+      selector:
+        text:
+          multiline: true
+    items:
+      name: Portable items
+      selector:
+        object: {}
+    expected_revision:
+      name: Expected revision
+      selector:
+        number:
+          min: 0
+          mode: box
+          step: 1

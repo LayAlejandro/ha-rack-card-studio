@@ -1,0 +1,68 @@
+# Rack Cards
+
+Rack Cards render a standard 19-inch rack as a fixed 1824 px wide front elevation, with 96 px left and right posts and a 1632 px equipment body area. Capacity is 1–42U. Side post SVGs repeat only within the usable U positions; horizontal frames are solid color. Rack types change the appearance, not the usable capacity.
+
+| Type | ID prefix | Top | Bottom | Support |
+|---|---|---:|---:|---|
+| `open` | `rack_open_` | 0 | 0 | None |
+| `bottom` (default) | `rack_bottom_` | 0 | 192 | None |
+| `both` | `rack_both_` | 96 | 192 | None |
+| `wall` | `rack_wall_` | 96 | 96 | Four lag bolts on each horizontal frame |
+| `wheels` | `rack_wheels_` | 96 | 96 | Two 192 × 96 px casters below frame |
+| `feet` | `rack_feet_` | 96 | 96 | Two 192 × 96 px leveling feet below frame |
+
+All dimensions are CSS pixels. Opening height is 168 × rack_size; total height adds the listed frames and 96 px for wheels or feet.
+
+![Rack types](../examples/media/rack-types.png)
+
+## Fields
+
+| Field | Default | Values |
+|---|---|---|
+| `rack_name` | Required | Unique, 3–32 characters |
+| `rack_type` | `bottom` | Derived from action type |
+| `description` | Empty | 0–2048 characters |
+| `rack_size` | 6 | 1–42 integer U |
+| `numbering_direction` | `top_to_bottom` | `top_to_bottom`, `bottom_to_top` |
+| `show_u_numbers` | true | Boolean |
+| `frame_color` | `#70757A` | Frame, post background and post metal |
+| `steel_color` | `#BFC5CA` | All screws, lag bolts and metallic wheel/foot hardware |
+| `bg_color` | `#E7E8E3` | Empty positions, exposed Unit background, post/ear/vent holes and ridges |
+| `screw_type` | `phillips` | `hex`, `phillips`, `flat` |
+| `wall_bolt_type` | `washer` | `hex`, `washer`, `phillips`; wall only |
+| `caster_wheel_color` | `#262A2E` | Wheels only |
+| `leveling_pad_color` | `#262A2E` | Feet only |
+| `units` | [] | Unit placements, up to 42 |
+
+All colors are opaque six-digit hex; transparency is not a Rack or Unit color option. Rack BG replaces only transparent Cluster and Panel backgrounds; explicit component colors remain. Unit face and ear metal colors remain independent. Ethernet graphic transparency naturally shows its component background. A single frame control colors the horizontal frames and post SVGs. The single steel control colors all metallic fasteners and support hardware.
+
+## Placement
+
+Each `units` entry contains `unit_id` and `start_u`. `start_u` is the lowest numeric slot occupied, independent of visual numbering direction. A 2U Unit with `start_u: 2` occupies slots 2 and 3; top-to-bottom places slot 2 above 3, bottom-to-top places 3 above 2. Screws follow the physical top-to-bottom pair order of the Unit, not the numbering direction. Occupancy is derived from Unit size and prevents overlaps or overflow. One Unit definition can be installed in at most one Rack. Removing a placement does not delete the Unit.
+
+```yaml
+action: rackcardstudio.create
+data:
+  request_id: create-home-rack-01
+  items:
+    - category: racks
+      type: bottom
+      record:
+        rack_name: Home Rack
+        rack_size: 6
+        units:
+          - unit_id: unit_equip_1
+            start_u: 1
+```
+
+Use actual registry IDs. The entire batch is checked for layout and reference validity before commit. A Unit change that would invalidate an existing Rack is rejected. Removing placements or changing rack type requires confirmation where applicable.
+
+```yaml
+type: custom:rackcardstudio-rack
+rack_id: rack_bottom_1
+language: en
+```
+
+Use a panel dashboard view to maximize available width; the fixed-size card scrolls horizontally when needed, and the dashboard scrolls vertically. See [complete example](../examples/unit-rack-registry.yaml), [dashboard](../examples/unit-rack-cards.yaml), [Unit Cards](unit-card.md), and [graphics](rack-graphics.md).
+
+![Assembled 6U rack](../examples/media/rack-example.png)

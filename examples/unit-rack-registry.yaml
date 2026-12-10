@@ -1,0 +1,120 @@
+# Run in Tools > Actions. Aliases keep this example independent of local IDs.
+action: rackcardstudio.import
+data:
+  request_id: example-unit-rack-01
+  items:
+    - category: clusters
+      type: swi
+      alias: switch_left
+      record:
+        cluster_name: Example switch left
+        rows: 2
+        columns: 8
+        show_port_numbers: true
+        show_description: true
+    - category: clusters
+      type: swi
+      alias: switch_middle
+      record:
+        cluster_name: Example switch middle
+        rows: 2
+        columns: 8
+        start_port: 17
+        show_port_numbers: true
+        show_description: true
+    - category: clusters
+      type: swi
+      alias: switch_right
+      record:
+        cluster_name: Example switch right
+        rows: 2
+        columns: 8
+        start_port: 33
+        show_port_numbers: true
+        show_description: true
+    - category: clusters
+      type: swi
+      alias: switch_sfp
+      record:
+        cluster_name: Example switch SFP
+        port_type: sfp
+        rows: 2
+        columns: 2
+        start_port: 49
+        show_port_numbers: true
+    - category: panels
+      type: table
+      alias: switch_display
+      record:
+        panel_name: Example status panel
+        width: 178
+        unit_size: 1
+        components:
+          - width: 168
+            height: 148
+            html: >-
+              <table style="width:100%;font-size:12px;line-height:18px;color:#FFFFFF">
+                <tr><th colspan="2">STATUS (DEMO)</th></tr>
+                <tr><td>Power</td><td style="color:#00CC66">●</td></tr>
+                <tr><td>System</td><td style="color:#00CC66">●</td></tr>
+                <tr><td>Alarm</td><td style="color:#999999">●</td></tr>
+              </table>
+    - category: units
+      type: equip
+      alias: example_switch
+      record:
+        unit_name: Example 48 port switch
+        description: Generic ports and illustrative status indicators.
+        rack_ears: 1u-3hole
+        screw_pairs: [true, false, true]
+        panels:
+          - panel_id: '@switch_display'
+        clusters:
+          - cluster_id: '@switch_left'
+            horizontal_offset: 180
+          - cluster_id: '@switch_middle'
+            horizontal_offset: 622
+          - cluster_id: '@switch_right'
+            horizontal_offset: 1064
+          - cluster_id: '@switch_sfp'
+            horizontal_offset: 1506
+    - category: units
+      type: cable
+      alias: example_brush
+      record:
+        unit_name: Example brush panel
+        cable_manager_style: brush
+    - category: units
+      type: blank
+      alias: example_vent
+      record:
+        unit_name: Example vented blank
+        unit_size: 2
+        blank_style: small_vent
+    - category: units
+      type: shelf
+      alias: example_shelf
+      record:
+        unit_name: Example shelf
+        shelf_thickness: 8
+    - category: units
+      type: blank
+      alias: example_solid
+      record:
+        unit_name: Example solid blank
+        blank_style: solid
+        ridge_thickness: 2
+    - category: racks
+      type: bottom
+      alias: example_rack
+      record:
+        rack_name: Example home rack
+        units:
+          - unit_id: '@example_switch'
+            start_u: 1
+          - unit_id: '@example_brush'
+            start_u: 2
+          - unit_id: '@example_vent'
+            start_u: 3
+          - unit_id: '@example_shelf'
+            start_u: 5

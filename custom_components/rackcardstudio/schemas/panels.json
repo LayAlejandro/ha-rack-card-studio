@@ -64,7 +64,7 @@
       "background_color": {
         "type": "string",
         "pattern": "(?:transparent|#[0-9A-Fa-f]{6})",
-        "default": "transparent"
+        "default": "#000000"
       }
     },
     "required": [

@@ -24,3 +24,7 @@ The [cluster registry examples](../examples/cluster-registry.yaml) and [dashboar
 ## Panel Cards
 
 Use YAML actions to register full-height Table, Card and Media panels. Reference a generated ID using `type: custom:rackcardstudio-panel` and `panel_id: panel_table_1`. See [Panel Cards](panel-card.md) and the [panel registry examples](../examples/panel-registry.yaml).
+
+## Units and Racks
+
+Use registry YAML actions to create Units and place them in Racks. The dashboard selects `type: custom:rackcardstudio-unit` with `unit_id`, or `type: custom:rackcardstudio-rack` with `rack_id`. See [Unit Cards](unit-card.md), [Rack Cards](rack-card.md), [registry example](../examples/unit-rack-registry.yaml) and [portable sharing](equipment-library.md).

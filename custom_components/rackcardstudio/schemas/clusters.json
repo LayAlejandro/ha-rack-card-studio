@@ -160,6 +160,11 @@
       },
       "parent_unit_id": {
         "default": null
+      },
+      "background_color": {
+        "type": "string",
+        "pattern": "(?:transparent|#[0-9A-Fa-f]{6})",
+        "default": "#000000"
       }
     },
     "required": [

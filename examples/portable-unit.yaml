@@ -1,0 +1,22 @@
+# Example closed portable bundle. Use rackcardstudio.import_unit in Tools > Actions.
+# Export your own complete Unit with rackcardstudio.export_unit instead.
+- category: clusters
+  type: pp
+  alias: cluster_1
+  record:
+    cluster_name: Shared Cluster 1
+    rows: 2
+    columns: 8
+    show_port_numbers: true
+    background_color: '#000000'
+- category: units
+  type: equip
+  alias: unit_1
+  record:
+    unit_name: Shared Unit 1
+    rack_ears: 1u-3hole
+    screw_pairs: [true, false, true]
+    clusters:
+      - cluster_id: '@cluster_1'
+        horizontal_offset: 591
+        vertical_offset: 11

@@ -48,6 +48,8 @@ def normalize(record, type_code, common):
     require(record['border_width'] + record['padding_inside'] + record['padding_outside'] == 5,
             'Border width and padding must total 5 px per side.')
     record['border_color'] = record['border_color'].upper()
+    if record['background_color'] != 'transparent':
+        record['background_color'] = record['background_color'].upper()
     ports = {}
     for key in occupied:
         supplied = record['ports'].get(key, {})

@@ -1,6 +1,10 @@
 # RackCardStudio for Home Assistant
 
-Network & infrastructure management cards for Home Assistant.
+Interactive rack and equipment visualization for Home Assistant.
+
+## Project scope
+
+RackCardStudio is intended for home users and homelab operators. It focuses on standard 19-inch racks up to 42U and equipment from 1U to 4U. These limits are intentional: the project is a visual and interactive Home Assistant dashboard, not enterprise DCIM, IP address management, asset inventory or cable tracing.
 
 Modular, hardware-independent visualization, monitoring and management of physical equipment. A central registry stores component definitions; YAML actions create and manage component definitions.
 
@@ -11,10 +15,13 @@ Modular, hardware-independent visualization, monitoring and management of physic
 - Per-cluster and per-port configuration popups, passive connector colors and information, and bilingual labels.
 - Registry-managed Ethernet Port Definitions and YAML action examples.
 - Full-height Table, Card and Media Panels with independently positioned components.
+- Equipment, Shelf, Blank and Cable Management Units with configurable mounting ears.
+- Six Rack styles with fixed U placement, mounting hardware and unified colors.
+- Portable privacy-filtered Unit export/import for sharing equipment definitions.
 
 ## Icons
 
-All 17 original SVG sources belong in `icons/`. `www/rackcardstudio-icons.js` provides the project-local `rackcardstudio:` namespace and full SVG markup. The cluster and passive preview use this bundle directly, preserving independent outline and background colors without the external Custom Icon integration. Active ports retain their existing embedded graphics. USB-C uses one symmetrical asset. This is not a native `ha-icon` provider. See [icon notes](docs/icons.md).
+All 45 SVG sources belong in `icons/`. `www/rackcardstudio-icons.js` provides the project-local `rackcardstudio:` namespace and full SVG markup. The cluster and passive preview use this bundle directly, preserving independent outline and background colors without the external Custom Icon integration. Active ports retain their existing embedded graphics. USB-C uses one symmetrical asset. This is not a native `ha-icon` provider. See [icon notes](docs/icons.md).
 
 ## JavaScript and color configuration
 
@@ -79,3 +86,13 @@ Define 1U–4U panels with fixed total widths, HTML/CSS tables with live HA valu
 - [Panel Card reference](docs/panel-card.md)
 - [Panel registry examples](examples/panel-registry.yaml)
 - [Panel dashboard examples](examples/panel-cards.yaml)
+
+### Unit and Rack Cards
+
+![Example rack](examples/media/rack-example.png)
+
+- [Unit Card reference](docs/unit-card.md)
+- [Rack Card reference](docs/rack-card.md)
+- [Mounting, hardware and panel graphics](docs/rack-graphics.md)
+- [Unit and Rack registry example](examples/unit-rack-registry.yaml) and [dashboard example](examples/unit-rack-cards.yaml)
+- [Portable equipment sharing](docs/equipment-library.md) and [community contributions](CONTRIBUTING.md)

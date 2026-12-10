@@ -15,7 +15,7 @@ One rack unit is 1.75 inches (44.45 mm). A 19-inch mounting width corresponds to
 
 ## Border and padding allocation
 
-Each Cluster, Panel and Unit Card has exactly 5 px of combined border and padding on each side (10 px per dimension). The default allocation is 2 px outside padding, 1 px border, 2 px inside padding.
+Each Cluster, Panel and Equipment Unit Card has exactly 5 px of combined border and padding on each side (10 px per dimension). The default allocation is 2 px outside padding, 1 px border, 2 px inside padding.
 
 | Property | Default | Accepted integer range |
 |---|---:|---|
@@ -60,7 +60,7 @@ Every valid cluster fits vertically in the 158 px internal height of a 1U Unit. 
 
 ## Panel geometry
 
-Panel dimensions include the complete perimeter allocation. A Panel Card's `unit_size` is an integer from 1 to 4 and must match its parent Unit. Its total height is `168 × unit_size − 10`; its content height is `168 × unit_size − 20`. The panel occupies the full internal Unit height, so its Unit vertical offset is zero. Its total `width` is 40–1622 px, providing 30–1612 px of content width.
+Panel dimensions include the complete perimeter allocation. A Panel Card's `unit_size` is an integer from 1 to 4 and must match its parent Unit. Its total height is `168 × unit_size − 10`; its content height is `168 × unit_size − 20`. The panel matches the Equipment Unit internal height, and its Unit vertical offset is always zero. Shelves accept the same fixed-height panels if the shelf leaves enough room. Its total `width` is 40–1622 px, providing 30–1612 px of content width.
 
 | Size | Total panel height | Content height |
 |---|---:|---:|
@@ -73,6 +73,12 @@ Internal Panel components use fixed positive integer `width` and `height` and no
 
 ## Unit placement
 
+Only Equipment Units use the 5 px Unit perimeter. Shelves have no border or padding: usable width is 1632 px and height is 168U minus shelf thickness (3–20 px, default 5). A shelf thicker than 10 px cannot contain a full-height Panel. Blank and Cable Management Units use the entire 1632 × 168U face with no border/padding or child components. Cable Management is limited to 1–2U.
+
 `vertical_offset` is an integer pixel offset from the top of the Unit's internal area. Its range is 0 through (internal Unit height − complete child card height). It belongs to the Unit's placement of a Cluster, not to the child's appearance. Full-height Panels have zero vertical offset. Child dimensions include their own border and padding. Placement must remain within the internal bounds, without overlapping other components. The same rules apply for 1U through 4U. Scrollbars accommodate viewport limits rather than invalid equipment placement.
 
 A representative 48-port switch uses three 2×8 RJ45 clusters and one 2×2 SFP cluster. At default port separation of 2 px, their widths are 440, 440, 440 and 116 px. With 2 px between the four clusters, they occupy 1442 px of the 1622 px internal Unit width, leaving 180 px for additional components and their separation. At maximum port separation of 4 px, the corresponding width is 1486 px, leaving 136 px.
+
+## Mounting and rack geometry
+
+A rack is 1824 px wide: 96 px posts + 1632 px body + 96 px post. Ears are 84 px wide, aligned against the body; a standalone Unit with ears is 1800 px wide and without ears is 1632 px wide. Posts repeat at 168 px intervals only in usable U positions. Rack opening height is 168 × rack_size (1–42). Horizontal frames add 96 px at the top where present; the bottom is 192 px for `bottom` and `both`, 96 px for wall and cabinet types. Cabinet supports add another 96 px below the bottom frame. Vented tiles repeat at 96 × 168 px, 17 columns by U rows, without scaling. See [Rack Cards](rack-card.md).

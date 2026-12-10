@@ -1,6 +1,6 @@
-// RackCardStudio Panel Card v0.1.0. YAML registry definitions only.
-import { registryClient } from './rackcardstudio-registry.js?v=0.2.0';
-import { RackCardStudioIcons } from './rackcardstudio-icons.js?v=0.2.0';
+// RackCardStudio Panel Card v0.2.0. YAML registry definitions only.
+import { registryClient, contrastColor } from './rackcardstudio-registry.js?v=0.3.0';
+import { RackCardStudioIcons } from './rackcardstudio-icons.js?v=0.3.0';
 
 const panelId=id=>typeof id==='string'&&/^panel_(table|card|media)_[1-9][0-9]*$/.test(id);
 const panelDimensions=p=>({width:p.width,height:168*p.unit_size-10,contentWidth:p.width-10,contentHeight:168*p.unit_size-20});
@@ -84,9 +84,10 @@ class RackCardStudioPanel extends HTMLElement{
   this.panel=panel;const generation=++this.renderGeneration,language=this.config.language??'en',size=panelDimensions(panel);
   const outer=document.createElement('div');outer.style.cssText=`width:${pixel(size.width)};height:${pixel(size.height)};padding:${pixel(panel.padding_outside)};box-sizing:border-box;flex:none`;
   const frame=document.createElement('div'),border=panel.show_border?panel.border_width:0,padding=panel.padding_inside+(panel.show_border?0:panel.border_width);
-  frame.style.cssText=`width:100%;height:100%;box-sizing:border-box;border:${pixel(border)} solid ${panel.border_color};border-radius:${pixel(panel.border_radius)};padding:${pixel(padding)};overflow:hidden;background-color:${panel.background_color}`;
+  frame.style.cssText=`width:100%;height:100%;box-sizing:border-box;border:${pixel(border)} solid ${panel.border_color};border-radius:${pixel(panel.border_radius)};padding:${pixel(padding)};overflow:hidden;background-color:${panel.background_color==='transparent'?'var(--rcs-rack-bg, transparent)':(panel.background_color??'#000000')}`;
   const content=document.createElement('div');content.style.cssText=`position:relative;width:${pixel(size.contentWidth)};height:${pixel(size.contentHeight)};overflow:hidden;box-sizing:border-box`;
   frame.append(content);outer.append(frame);this.viewport.replaceChildren(outer);
+  if(panel.panel_type==='table')content.style.color=panel.background_color==='transparent'?'var(--rcs-rack-text, inherit)':contrastColor(panel.background_color??'#000000');
   const tasks=panel.components.map(async component=>{
    const slot=document.createElement('div');slot.style.cssText=`position:absolute;left:${pixel(component.x)};top:${pixel(component.y)};width:${pixel(component.width)};height:${pixel(component.height)};overflow:hidden;box-sizing:border-box;contain:layout paint`;content.append(slot);
    try{

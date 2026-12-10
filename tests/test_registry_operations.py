@@ -143,7 +143,7 @@ class Adapter(unittest.IsolatedAsyncioTestCase):
         }
         hass=types.SimpleNamespace(config=types.SimpleNamespace(path=lambda filename: str(Path(tmp.name)/filename)),data={},async_add_executor_job=executor,bus=types.SimpleNamespace(async_fire=lambda *a,**kw:events.append(a)))
         with patch.dict(sys.modules,modules): self.assertTrue(await async_setup(hass,{}))
-        self.assertEqual(set(registrations),{'create','import','update','replace','delete','query','export'})
+        self.assertEqual(set(registrations),{'create','import','update','replace','delete','query','export','export_unit','import_unit'})
         handler,kw=registrations['query']; self.assertEqual(kw['supports_response'],'only')
         result=await handler(types.SimpleNamespace(data={'category':'ethernet_ports','type':'sfp'},return_response=True,context=None))
         self.assertEqual(result['components']['ethernet_ports'][0]['port_id'],'epc_sfp_0')

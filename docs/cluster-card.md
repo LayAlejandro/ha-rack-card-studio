@@ -80,6 +80,7 @@ For a console, `port_type` is the default connector type for new occupied positi
 | `padding_inside` | `2` | Integer 0–5 px between the border and contents. |
 | `padding_outside` | `2` | Integer 0–5 px outside the cluster grid. |
 | `padding_between_ports` | `2` | Integer 0–4 px between physical grid positions, horizontally and vertically. |
+| `background_color` | `#000000` | Six-digit hex or `transparent`; mounted transparent backgrounds inherit Rack BG. |
 | `parent_unit_id` | `null` | `null` or an existing compatible Unit ID, `unit_<type>_<number>`. Parent placement is managed by the Unit. |
 | `ports` | `{}` on input | Mapping of occupied `R##C##` positions to type-specific port records. Omitted positions receive their defaults. The registry stores every occupied position. |
 
@@ -171,7 +172,7 @@ Administrators can long-press an occupied position to open Cluster Configuration
 
 The active-port selector lists compatible Ethernet Port Definitions by name and ID and excludes custom definitions already assigned elsewhere in the same cluster. Generic definitions remain selectable. For a patch panel, Per Port mode exposes description, outline, background and extended information. For a console, it additionally exposes the empty-position toggle, connector type and orientation.
 
-The popup hides irrelevant fields: border color, width and radius when the border is off; numbering controls when numbers are hidden; maximum label characters when descriptions are hidden; lower-row controls for one-row clusters; staggering for consoles; and unavailable arrangement choices. Padding remains available even without a border. Hidden valid settings are retained. When both Save and Discard are displayed they share the available width equally; when clean, Save occupies the full width. Navigation with unsaved edits asks whether to Discard or Save, and continues only after the chosen operation succeeds. Clicking X or outside the popup discards unsaved edits. Save writes only the selected configuration screen to the registry.
+The popup hides irrelevant fields: border color, width and radius when the border is off; numbering controls when numbers are hidden; lower-row controls for one-row clusters; staggering for consoles; and unavailable arrangement choices. Padding remains available even without a border. Hidden valid settings are retained. When both Save and Discard are displayed they share the available width equally; when clean, Save occupies the full width. Navigation with unsaved edits asks whether to Discard or Save, and continues only after the chosen operation succeeds. Clicking X or outside the popup discards unsaved edits. Save writes only the selected configuration screen to the registry.
 
 ## Changing dimensions and types
 
@@ -196,3 +197,5 @@ A type change retains the numeric identity, generates the new prefix and updates
 
 - [Four cluster definitions](../examples/cluster-registry.yaml): 2×8 RJ45 with vertical numbering and custom border; 1×6 SFP below graphics with skipped numbers; 2×10 staggered patch panel with three-digit numbers and descriptions; bordered vertical console with USB-C above RJ45.
 - [Full-width Cluster Examples dashboard](../examples/cluster-cards.yaml): displays the four imported definitions. Use the actual IDs returned by the import.
+
+The default background is black, with automatic contrasting label text. Explicit colors remain unchanged in a Rack; transparent backgrounds inherit the Rack BG. Parent ownership is derived from Unit placements.

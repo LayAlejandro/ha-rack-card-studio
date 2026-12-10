@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="96" viewBox="0 96 192 96" role="img" aria-label="Lower half of leveling foot with straight threaded shaft and rubber pad">
+  <style>
+    .steel { fill: var(--bolt-head-color, #AEB8C2); }
+    .rubber { fill: var(--leveling-pad-color, #262A2E); }
+    .edge { stroke: #000000; stroke-linecap: round; stroke-linejoin: round; }
+    .black-detail { fill: none; stroke: #000000; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <g transform="scale(2)"><!-- Lower inch of a 2-inch adjustable leveling foot, visible below a frame at y=0. -->
+  <!-- Steel threaded adjustment shaft enters from the hidden frame above. -->
+  <rect class="steel edge" x="40.75" y="-4" width="16.5" height="86" rx="1.4" stroke-width="1.8"/>
+  <path class="black-detail" stroke-width="1.0" opacity=".62" d="M56.5 6 L41.5 10 M56.5 13 L41.5 17 M56.5 20 L41.5 24 M56.5 27 L41.5 31 M56.5 34 L41.5 38 M56.5 41 L41.5 45 M56.5 48 L41.5 52 M56.5 55 L41.5 59 M56.5 62 L41.5 66 M56.5 69 L41.5 73 M56.5 76 L41.5 80"/>
+  <path fill="#000000" opacity=".12" d="M54.8 0 H57.1 V82 H54.8 Z"/>
+  <!-- Steel lock nut and black facets. -->
+  <path class="steel edge" stroke-width="1.5" d="M37 63 H61 L67 67 L61 71 H37 L31 67 Z"/>
+  <path fill="#000000" opacity=".12" d="M31 67 H67 L61 71 H37 Z"/>
+  <path class="black-detail" stroke-width="1.05" opacity=".50" d="M37 64 V70 M61 64 V70 M33 67 H65"/>
+  <!-- Straight shaft extends into the steel base, without a separate pivot joint. -->
+  <path class="steel edge" stroke-width="1.9" d="M33 79 Q49 72 65 79 L77 81 Q81 82 82 84 H16 Q17 82 21 81 Z"/>
+  <path class="black-detail" stroke-width="1.1" opacity=".55" d="M24 81 Q49 74 74 81"/>
+  <path fill="#000000" opacity=".14" d="M16 81 H82 V84 H16 Z"/>
+  <!-- Rubber non-slip floor pad; independent rubber color and fixed-black detailing. -->
+  <path class="rubber edge" stroke-width="1.9" d="M16 82 H82 Q84 82 83 87 Q82 94 74 94 H24 Q16 94 15 87 Q14 82 16 82 Z"/>
+  <path class="black-detail" stroke-width="1.5" opacity=".63" d="M19 86 H79 M24 91 H74"/>
+</g></svg>

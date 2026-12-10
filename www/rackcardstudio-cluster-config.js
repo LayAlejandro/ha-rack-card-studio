@@ -1,5 +1,5 @@
-// Shared Cluster Configuration v0.2.1; uses the established Ethernet popup.
-import { requestToken } from './rackcardstudio-registry.js?v=0.2.0';
+// Shared Cluster Configuration v0.3.0; uses the established Ethernet popup.
+import { requestToken } from './rackcardstudio-registry.js?v=0.3.0';
 const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const copy=value=>JSON.parse(JSON.stringify(value));
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -8,7 +8,7 @@ const connectors=['rj45','sfp','db9','usb-a','usb-c','usb-mini-b','usb-micro-b']
 const connectorLabels=['RJ45','SFP','DB9','USB-A','USB-C','USB Mini-B','USB Micro-B'];
 const types=[['swi','Switch'],['pp','Patch Panel'],['con','Console']];
 const orders=[['number','description','graphic'],['description','number','graphic'],['graphic','number','description'],['graphic','description','number']];
-const clusterFields=['cluster_name','port_type','rows','columns','staggering','start_port','step','numbering','top_graphic','bottom_graphic','show_port_numbers','port_number_digits','show_description','top_row_order','bottom_row_order','show_border','border_color','border_width','border_radius','padding_inside','padding_outside','padding_between_ports','empty_positions'];
+const clusterFields=['cluster_name','port_type','rows','columns','staggering','start_port','step','numbering','top_graphic','bottom_graphic','show_port_numbers','port_number_digits','show_description','top_row_order','bottom_row_order','show_border','background_color','border_color','border_width','border_radius','padding_inside','padding_outside','padding_between_ports','empty_positions'];
 const range=(n)=>Array.from({length:n},(_,i)=>[i+1,String(i+1)]);
 const maximum=c=>c.cluster_type==='con'?2:c.cluster_type==='pp'?32:c.port_type==='sfp'?8:16;
 const media=type=>type==='con'?connectors:type==='pp'?['rj45']:['rj45','sfp'];
@@ -42,7 +42,7 @@ class ClusterConfiguration {
  text(value,fn,number=false){const n=make('input');n.type=number?'number':'text';n.value=value??'';n.oninput=()=>fn(number?(n.value===''?'':Number(n.value)):n.value);return n;}
  dropdown(table,label,key,options,redraw=false,number=false){return this.field(table,label,this.select(options,this.draft[key],v=>this.set(key,number?Number(v):v,redraw)));}
  toggle(table,label,key,redraw=true){const n=customElements.get('ha-switch')?make('ha-switch'):make('input');if(n.tagName==='INPUT')n.type='checkbox';n.className='rcs-toggle';n.checked=Boolean(this.draft[key]);n.addEventListener('change',()=>this.set(key,Boolean(n.checked),redraw));this.field(table,label,n);}
- color(table,label,key){const line=make('div','rcs-line'),sw=make('span','rcs-swatch');sw.style.backgroundColor=hex(this.draft[key])?this.draft[key]:'transparent';const input=this.text(this.draft[key],v=>{const value=v.toUpperCase();input.value=value;sw.style.backgroundColor=hex(value)?value:'transparent';input.setAttribute('aria-invalid',String(!hex(value)));this.set(key,value);});input.maxLength=7;input.autocomplete='off';input.spellcheck=false;line.append(input,sw);this.field(table,label,line,input);}
+ color(table,label,key,allowTransparent=false){const valid=v=>hex(v)||(allowTransparent&&v==='transparent');const line=make('div','rcs-line'),sw=make('span','rcs-swatch');sw.style.backgroundColor=valid(this.draft[key])?this.draft[key]:'transparent';const input=this.text(this.draft[key],v=>{const value=allowTransparent&&v.toLowerCase()==='transparent'?'transparent':v.toUpperCase();input.value=value;sw.style.backgroundColor=valid(value)?value:'transparent';input.setAttribute('aria-invalid',String(!valid(value)));this.set(key,value);});input.maxLength=allowTransparent?11:7;input.autocomplete='off';input.spellcheck=false;line.append(input,sw);this.field(table,label,line,input);}
  pixels(table,label,key,max){const line=make('div','rcs-line'),slider=make('input'),numeric=this.text(this.draft[key],v=>{this.set(key,v);if(Number.isInteger(v)&&v>=0&&v<=max)slider.value=String(v);},true);slider.type='range';slider.min='0';slider.max=String(max);slider.step='1';slider.value=String(this.draft[key]);slider.setAttribute('aria-label',this.t(label));numeric.min='0';numeric.max=String(max);numeric.step='1';numeric.style.flex='0 0 44px';numeric.setAttribute('aria-label',this.t(label)+' px');slider.oninput=()=>{numeric.value=slider.value;this.set(key,Number(slider.value));};line.append(slider,numeric,make('span',null,'px'));this.field(table,label,line,slider);}
  area(table,label,key){const wrapper=make('div','rcs-span'),l=make('label',null,this.t(label)),n=make('textarea'),count=make('div','rcs-count');n.rows=3;n.value=this.draft[key]??'';n.id=`rcs-field-${++this.fieldCount}`;l.htmlFor=n.id;const update=()=>{count.textContent=`${Array.from(n.value).length}/512`;n.setAttribute('aria-invalid',String(!descriptionOK(n.value)));};n.oninput=()=>{this.set(key,normalizedText(n.value));update();};update();wrapper.append(l,n,count);table.append(wrapper);}
  draw(){if(!this.dialog?.open)return;this.body.replaceChildren();this.fieldCount=0;const style=make('style');style.textContent=styleText;this.body.append(style);const table=make('div','rcs-table');this.body.append(table);
@@ -68,6 +68,7 @@ class ClusterConfiguration {
    const choices=new Map();for(const order of [d[key],...orders]){const projection=visible(order).join(',');if(!choices.has(projection))choices.set(projection,order);}
    this.field(table,label,this.select([...choices].map(([value,order])=>[value,visible(order).map(x=>this.t(x[0].toUpperCase()+x.slice(1))).join(' · ')]),visible(d[key]).join(','),v=>this.set(key,copy(choices.get(v)))));
   }
+  this.color(table,'Background Color','background_color',true);
   this.toggle(table,'Show Border','show_border');if(d.show_border){this.color(table,'Border Color','border_color');this.pixels(table,'Border Width','border_width',2);this.pixels(table,'Border Radius','border_radius',4);}
   this.pixels(table,'Outside Padding','padding_outside',5);this.pixels(table,'Inside Padding','padding_inside',5);this.pixels(table,'Padding Between Ports','padding_between_ports',4);
  }
@@ -96,7 +97,7 @@ class ClusterConfiguration {
    return descriptionOK(d.information??'')?'':'Invalid extended information.';
   }
   if(!nameOK(d.cluster_name))return 'Invalid component name.';
-  if(!hex(d.border_color))return 'Invalid HEX color.';
+  if(!hex(d.border_color)||!(hex(d.background_color)||d.background_color==='transparent'))return 'Invalid HEX color.';
   const ints=[['start_port',1,999],['border_width',0,2],['border_radius',0,4],['padding_inside',0,5],['padding_outside',0,5],['padding_between_ports',0,4]];
   if(!ints.every(([key,min,max])=>Number.isInteger(d[key])&&d[key]>=min&&d[key]<=max))return 'Numeric value outside the permitted range.';
   if(d.border_width+d.padding_inside+d.padding_outside!==5)return 'Border width and padding must total 5 px per side.';

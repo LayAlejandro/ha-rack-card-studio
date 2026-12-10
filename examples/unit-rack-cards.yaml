@@ -1,0 +1,27 @@
+# Substitute the returned IDs if your registry already has Units or Racks.
+views:
+  - title: Rack example
+    path: rack-example
+    type: panel
+    cards:
+      - type: custom:rackcardstudio-rack
+        rack_id: rack_bottom_1
+        language: en
+  - title: Unit examples
+    path: unit-examples
+    cards:
+      - type: custom:rackcardstudio-unit
+        unit_id: unit_equip_1
+        language: en
+      - type: custom:rackcardstudio-unit
+        unit_id: unit_cable_2
+        language: en
+      - type: custom:rackcardstudio-unit
+        unit_id: unit_blank_3
+        language: en
+      - type: custom:rackcardstudio-unit
+        unit_id: unit_shelf_4
+        language: en
+      - type: custom:rackcardstudio-unit
+        unit_id: unit_blank_5
+        language: en

@@ -28,6 +28,10 @@ Clusters own their own layout, numbering, descriptions, connector colors and ext
 | `registry/catalog.py` | Filtered component snapshots and built-in definitions |
 | `registry/views.py` | Schema-dispatched read-only projections for dashboard cards |
 | `registry/cluster_rules.py` | Cluster layout constraints, per-position normalization, destructive edits and scoped cluster views |
+| `registry/panel_rules.py` | Panel content and geometry validation |
+| `registry/unit_rules.py` | Unit types, mounting, ownership and child placement validation |
+| `registry/rack_rules.py` | Rack occupancy and scoped rack views |
+| `registry/portable.py` | Privacy-filtered closed Unit bundles and portable import validation |
 | `registry/yaml_input.py` | Strict safe YAML input parsing |
 | `registry/__init__.py` | Registry package boundary |
 | `__init__.py` | Home Assistant adapter and administrator-only actions |
@@ -44,6 +48,7 @@ Component-specific schemas extend the shared rules. Component operations use the
 - Delete validates dependencies before removing a definition.
 - Query returns definitions filtered by category, type or ID.
 - Export produces selected definitions or the entire registry in YAML.
+- Portable Unit export/import gathers dependencies, removes installation-specific content and creates independent local identities.
 
 These operation semantics are the shared contract for the application layer. The storage transaction interface is an internal Python primitive; it is not a Home Assistant action. Type changes, relationship checks, authorization and request deduplication belong to the operation layer, not the storage engine. See [Identifiers](identifiers.md), [Validation](validation.md), [Storage](storage.md), [Operations](operations.md), [References](references.md) and [Catalog](catalog.md) for the complete shared registry interface.
 
@@ -54,3 +59,5 @@ A category schema may declare a `shared` type rule and a `types` mapping. Each t
 ## Specialized component hooks
 
 A component schema may declare an `implementation` module within the registry package. Its `normalize` function validates cross-field relationships and canonicalizes records. An optional `prepare_edit` hook handles destructive structural changes before the replacement record is validated. An optional `view` hook projects the display data for one component and its necessary dependencies, respecting entity-read access. Shared operation, ID, storage and catalog functions dispatch through these hooks.
+
+Unit placement lists are authoritative for child ownership. Rack placement lists are authoritative for occupied U positions. The operation layer checks all affected layouts before committing a transaction, including changes to dimensions or child ownership. The community library is separate from local operational data; see [portable sharing](../equipment-library.md).

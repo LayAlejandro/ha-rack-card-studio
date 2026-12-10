@@ -6,12 +6,16 @@ RackCardStudio JavaScript components and active/passive graphics configuration.
 |---|---|---|
 | `ethernet-port.js` | 2.2 | Active RJ45/SFP SVG renderer, runtime state model, CSS zones, speed/activity and PoE animation, shared registry WebSocket client. Registry definition adapter and independent zone overrides. |
 | `ethernet-port-popup.js` | 1.6 | Port information dialogs, groups/tabs and shared popup rendering. |
-| `ethernet-port-translations.js` | 1.7 | Shared English and Spanish translation lookup. |
-| `ethernet-network-cluster.js` | 1.6 | Independent active and passive cluster layout, port rendering, numbering, descriptions and interactions. |
-| `rackcardstudio-cluster-config.js` | 0.2.1 | Shared compact Per Cluster and Per Port configuration popup. |
-| `rackcardstudio-registry.js` | 0.2.0 | Shared registry actions, scoped component views and revision subscriptions. |
-| `rackcardstudio-icons.js` | 0.2.0 | All 17 original SVGs, project-local rackcardstudio: lookup; full SVG markup preserves CSS variables. |
-| `rackcardstudio-panel.js` | 0.1.0 | Full-height table, HA card and media panels with fixed component rectangles and live registry updates. |
+| `ethernet-port-translations.js` | 1.8 | Shared English and Spanish translation lookup. |
+| `ethernet-network-cluster.js` | 1.7 | Independent active and passive cluster layout, port rendering, numbering, descriptions and interactions. |
+| `rackcardstudio-cluster-config.js` | 0.3.0 | Shared compact Per Cluster and Per Port configuration popup. |
+| `rackcardstudio-registry.js` | 0.3.0 | Shared registry actions, scoped component views and revision subscriptions. |
+| `rackcardstudio-icons.js` | 0.3.0 | All 45 original and new SVGs, project-local rackcardstudio: lookup; full SVG markup preserves CSS variables. |
+| `rackcardstudio-panel.js` | 0.2.0 | Full-height table, HA card and media panels with fixed component rectangles and live registry updates. |
+| `rackcardstudio-unit.js` | 0.1.0 | Fixed equipment composition, ears, shelf, blank and cable graphics. |
+| `rackcardstudio-rack.js` | 0.1.0 | Rack frame, posts, placements, mounting hardware and inherited BG. |
+
+See [Rack and Unit graphics](rack-graphics.md) for the physical graphics color mapping. Cluster and Panel backgrounds default to black; explicit transparency inherits the rack BG when mounted.
 
 ## Active port graphics and color zones
 

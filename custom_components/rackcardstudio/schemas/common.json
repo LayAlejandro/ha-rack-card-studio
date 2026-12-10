@@ -62,15 +62,31 @@
       "prefix": "unit",
       "id_field": "unit_id",
       "name_field": "unit_name",
-      "types": [],
-      "generic_types": []
+      "types": [
+        "equip",
+        "shelf",
+        "blank",
+        "cable"
+      ],
+      "generic_types": [],
+      "type_field": "unit_type",
+      "default_type": "equip"
     },
     "racks": {
       "prefix": "rack",
       "id_field": "rack_id",
       "name_field": "rack_name",
-      "types": [],
-      "generic_types": []
+      "types": [
+        "open",
+        "bottom",
+        "both",
+        "wall",
+        "wheels",
+        "feet"
+      ],
+      "generic_types": [],
+      "type_field": "rack_type",
+      "default_type": "bottom"
     }
   }
 }

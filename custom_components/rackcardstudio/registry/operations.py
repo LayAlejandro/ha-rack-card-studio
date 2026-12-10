@@ -10,7 +10,7 @@ from .references import resolve_aliases, rewrite, validate_references
 from .schemas import ComponentSchemas
 from .validation import require, validate_json_value
 
-_MUTATIONS = {'create', 'import', 'update', 'replace', 'delete'}
+_MUTATIONS = {'create', 'import', 'import_unit', 'update', 'replace', 'delete'}
 _TOKEN = re.compile(r'[A-Za-z0-9_-]{1,128}', re.ASCII)
 _ALIAS = re.compile(r'[a-z][a-z0-9_]{0,63}', re.ASCII)
 
@@ -28,6 +28,10 @@ class RegistryOperations:
         filters.setdefault('include_generic', False)
         snapshot = self.query(**filters)
         return {'revision': snapshot['revision'], 'yaml': yaml.safe_dump(snapshot, allow_unicode=True, sort_keys=False)}
+
+    def export_unit(self, identifier):
+        from .portable import export_unit
+        return export_unit(self.store.read(), self.schemas, identifier)
 
     def execute(self, operation, *, request_id, items, expected_revision=None):
         require(operation in _MUTATIONS, 'Unknown mutation')
@@ -48,11 +52,23 @@ class RegistryOperations:
                 require(receipt['digest'] == digest, 'request_id already used for different input')
                 return {**receipt['result'], 'replayed': True}
             require(expected_revision is None or expected_revision == state['revision'], 'Registry revision conflict')
-            if operation in ('create', 'import'):
-                results = self._create(state, items)
+            if operation == 'import_unit':
+                from .portable import validate_bundle
+                validate_bundle(items, self.schemas)
+            if operation in ('create', 'import', 'import_unit'):
+                results = self._create(state, items, portable=operation == 'import_unit')
             else:
                 results = [self._edit(state, operation, item) for item in items]
+            from .unit_rules import validate_layouts as validate_units
+            from .rack_rules import validate_layouts as validate_racks
+            explicit_parents = {}
+            for item, result in zip(items, results):
+                if 'parent_unit_id' in item.get('record', {}):
+                    ident = parse_id(self.schema, result['id'])
+                    explicit_parents[result['id']] = state['components'][ident.category][result['id']]['parent_unit_id']
+            validate_units(state, self.schemas, explicit_parents)
             validate_references(state, self.schemas)
+            validate_racks(state, self.schemas)
             # Retyping can change references in otherwise untouched records.
             # Validate their complete payloads as well as the reference targets.
             for category, records in state['components'].items():
@@ -69,12 +85,15 @@ class RegistryOperations:
         _, result = self.store.transaction(mutate)
         return result
 
-    def _create(self, state, items):
+    def _create(self, state, items, portable=False):
         allocated, aliases = [], {}
         for item in items:
             require(type(item) is dict and set(item) <= {'category','type','record','alias'}
-                    and {'category','type','record'} <= set(item), 'Create item requires category, type and record; alias is optional')
-            cat, tc = item['category'], item['type']
+                    and {'category','record'} <= set(item), 'Create item requires category and record; type is required unless a category default exists')
+            cat = item['category']
+            rules = category_rules(self.schema, cat)
+            tc = item.get('type', rules.get('default_type'))
+            require(tc is not None, 'Component type is required')
             self.schemas.rule(cat, tc)
             ident = allocate_id(self.schema, state['counters'], cat, tc)
             alias = item.get('alias')
@@ -87,6 +106,9 @@ class RegistryOperations:
         for cat, tc, ident, record, alias in allocated:
             require(type(record) is dict, 'record must be a mapping')
             resolve_aliases(record, self.schemas.rule(cat, tc), aliases)
+            if portable:
+                from .portable import unique_import_name
+                unique_import_name(record, cat, ident, state, self.schema)
             state['components'][cat][ident] = self.schemas.normalize(state, cat, tc, ident, record)
             results.append({'id': ident, **({'alias':alias} if alias is not None else {})})
         return results

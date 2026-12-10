@@ -1,0 +1,200 @@
+{
+  "type_field": "rack_type",
+  "implementation": "rack_rules",
+  "shared": {
+    "type": "object",
+    "properties": {
+      "rack_name": {
+        "type": "string",
+        "format": "name"
+      },
+      "rack_type": {
+        "enum": [
+          "open",
+          "bottom",
+          "both",
+          "wall",
+          "wheels",
+          "feet"
+        ]
+      },
+      "description": {
+        "type": "string",
+        "format": "long_description",
+        "default": ""
+      },
+      "rack_size": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 42,
+        "default": 6
+      },
+      "numbering_direction": {
+        "enum": [
+          "top_to_bottom",
+          "bottom_to_top"
+        ],
+        "default": "top_to_bottom"
+      },
+      "show_u_numbers": {
+        "type": "boolean",
+        "default": true
+      },
+      "frame_color": {
+        "type": "string",
+        "pattern": "#[0-9A-Fa-f]{6}",
+        "default": "#70757A"
+      },
+      "steel_color": {
+        "type": "string",
+        "pattern": "#[0-9A-Fa-f]{6}",
+        "default": "#BFC5CA"
+      },
+      "bg_color": {
+        "type": "string",
+        "pattern": "#[0-9A-Fa-f]{6}",
+        "default": "#E7E8E3"
+      },
+      "screw_type": {
+        "enum": [
+          "hex",
+          "phillips",
+          "flat"
+        ],
+        "default": "phillips"
+      },
+      "units": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "unit_id": {
+              "type": "string"
+            },
+            "start_u": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 42
+            }
+          },
+          "required": [
+            "unit_id",
+            "start_u"
+          ],
+          "additional_properties": false
+        },
+        "max_length": 42,
+        "default": []
+      },
+      "wall_bolt_type": {
+        "enum": [
+          "hex",
+          "washer",
+          "phillips"
+        ],
+        "default": "washer"
+      },
+      "caster_wheel_color": {
+        "type": "string",
+        "pattern": "#[0-9A-Fa-f]{6}",
+        "default": "#262A2E"
+      },
+      "leveling_pad_color": {
+        "type": "string",
+        "pattern": "#[0-9A-Fa-f]{6}",
+        "default": "#262A2E"
+      }
+    },
+    "required": [
+      "rack_name",
+      "rack_type"
+    ],
+    "additional_properties": false
+  },
+  "types": {
+    "open": {
+      "properties": {},
+      "references": [
+        {
+          "path": [
+            "units",
+            "*",
+            "unit_id"
+          ],
+          "category": "units",
+          "unique": true
+        }
+      ]
+    },
+    "bottom": {
+      "properties": {},
+      "references": [
+        {
+          "path": [
+            "units",
+            "*",
+            "unit_id"
+          ],
+          "category": "units",
+          "unique": true
+        }
+      ]
+    },
+    "both": {
+      "properties": {},
+      "references": [
+        {
+          "path": [
+            "units",
+            "*",
+            "unit_id"
+          ],
+          "category": "units",
+          "unique": true
+        }
+      ]
+    },
+    "wall": {
+      "properties": {},
+      "references": [
+        {
+          "path": [
+            "units",
+            "*",
+            "unit_id"
+          ],
+          "category": "units",
+          "unique": true
+        }
+      ]
+    },
+    "wheels": {
+      "properties": {},
+      "references": [
+        {
+          "path": [
+            "units",
+            "*",
+            "unit_id"
+          ],
+          "category": "units",
+          "unique": true
+        }
+      ]
+    },
+    "feet": {
+      "properties": {},
+      "references": [
+        {
+          "path": [
+            "units",
+            "*",
+            "unit_id"
+          ],
+          "category": "units",
+          "unique": true
+        }
+      ]
+    }
+  }
+}

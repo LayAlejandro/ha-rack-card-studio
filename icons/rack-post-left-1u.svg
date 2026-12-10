@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="168" viewBox="0 0 96 168" role="img" aria-label="1U left rack post">
+  <title>1U left rack post</title>
+  <rect x="0" y="0" width="96" height="168" fill="var(--rack-metal-color, #262A2E)"/>
+  <path d="M89 0 V168" stroke="#000000" stroke-opacity="0.30" stroke-width="1.4"/>
+  <rect x="52.000" y="6.000" width="36" height="36" fill="var(--rack-hole-color, #E7E8E3)"/>
+  <path d="M53.000 41.000 V7.000 H87.000" fill="none" stroke="#000000" stroke-opacity="0.19" stroke-width="1.2"/>
+  <rect x="52.000" y="66.000" width="36" height="36" fill="var(--rack-hole-color, #E7E8E3)"/>
+  <path d="M53.000 101.000 V67.000 H87.000" fill="none" stroke="#000000" stroke-opacity="0.19" stroke-width="1.2"/>
+  <rect x="52.000" y="126.000" width="36" height="36" fill="var(--rack-hole-color, #E7E8E3)"/>
+  <path d="M53.000 161.000 V127.000 H87.000" fill="none" stroke="#000000" stroke-opacity="0.19" stroke-width="1.2"/>
+</svg>

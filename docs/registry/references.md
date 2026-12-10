@@ -51,3 +51,7 @@ A create/import item may have a local `alias`. A reference field may contain the
 ## Python interface
 
 `validate_references(state, schemas)` checks the complete working state. `rewrite(state, schemas, old_id, new_id)` replaces declared reference values; it is called inside the same storage transaction as the ID change. `resolve_aliases(record, rule, aliases)` resolves local import aliases. `locations(obj, path)` traverses the reference paths. The schema registry supplies each type's rules; component-specific validators may impose additional relationship requirements.
+
+## Unit and Rack placement
+
+Each Cluster or Panel has at most one owning Unit. Its `parent_unit_id` is derived from the Unit placement list and cannot contradict it. Each Unit may be installed in at most one Rack. The entire working state is checked for component overlap, matching Panel size, Unit bounds, rack occupancy and capacity before commit. Detaching a child or Unit does not delete it.

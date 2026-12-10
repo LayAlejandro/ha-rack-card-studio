@@ -1,0 +1,406 @@
+{
+  "type_field": "unit_type",
+  "implementation": "unit_rules",
+  "shared": {
+    "type": "object",
+    "properties": {
+      "unit_name": {
+        "type": "string",
+        "format": "name"
+      },
+      "unit_type": {
+        "enum": [
+          "equip",
+          "shelf",
+          "blank",
+          "cable"
+        ]
+      },
+      "description": {
+        "type": "string",
+        "format": "long_description",
+        "default": ""
+      },
+      "unit_size": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4,
+        "default": 1
+      },
+      "bg_color": {
+        "type": "string",
+        "pattern": "#[0-9A-Fa-f]{6}",
+        "default": "#E7E8E3"
+      },
+      "rack_ears": {
+        "enum": [
+          "auto",
+          "none",
+          "1u-2hole",
+          "1u-3hole",
+          "2u-4hole",
+          "3u-6hole",
+          "4u-8hole"
+        ],
+        "default": "auto"
+      },
+      "screw_pairs": {
+        "type": "array",
+        "items": {
+          "type": "boolean"
+        },
+        "max_length": 8,
+        "default": []
+      }
+    },
+    "required": [
+      "unit_name",
+      "unit_type"
+    ],
+    "additional_properties": false
+  },
+  "types": {
+    "equip": {
+      "properties": {
+        "clusters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cluster_id": {
+                "type": "string"
+              },
+              "horizontal_offset": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1631,
+                "default": 0
+              },
+              "vertical_offset": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 671,
+                "default": 0
+              }
+            },
+            "required": [
+              "cluster_id"
+            ],
+            "additional_properties": false
+          },
+          "max_length": 128,
+          "default": []
+        },
+        "panels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "panel_id": {
+                "type": "string"
+              },
+              "horizontal_offset": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1631,
+                "default": 0
+              },
+              "vertical_offset": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 671,
+                "default": 0
+              }
+            },
+            "required": [
+              "panel_id"
+            ],
+            "additional_properties": false
+          },
+          "max_length": 128,
+          "default": []
+        },
+        "assign_vlan_colors": {
+          "type": "boolean",
+          "default": true
+        },
+        "vlans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4094
+              },
+              "name": {
+                "type": "string",
+                "format": "description",
+                "default": "",
+                "max_length": 64
+              },
+              "color": {
+                "type": "string",
+                "pattern": "#[0-9A-Fa-f]{6}",
+                "default": "#CCCCCC"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additional_properties": false
+          },
+          "max_length": 30,
+          "default": []
+        },
+        "show_border": {
+          "type": "boolean",
+          "default": true
+        },
+        "border_color": {
+          "type": "string",
+          "pattern": "#[0-9A-Fa-f]{6}",
+          "default": "#999999"
+        },
+        "border_width": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2,
+          "default": 1
+        },
+        "border_radius": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4,
+          "default": 2
+        },
+        "padding_inside": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "default": 2
+        },
+        "padding_outside": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "default": 2
+        },
+        "face_color": {
+          "type": "string",
+          "pattern": "#[0-9A-Fa-f]{6}",
+          "default": "#000000"
+        },
+        "ear_color": {
+          "type": "string",
+          "pattern": "#[0-9A-Fa-f]{6}",
+          "default": "#000000"
+        }
+      },
+      "references": [
+        {
+          "path": [
+            "clusters",
+            "*",
+            "cluster_id"
+          ],
+          "category": "clusters",
+          "unique": true
+        },
+        {
+          "path": [
+            "panels",
+            "*",
+            "panel_id"
+          ],
+          "category": "panels",
+          "unique": true
+        }
+      ]
+    },
+    "shelf": {
+      "properties": {
+        "clusters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cluster_id": {
+                "type": "string"
+              },
+              "horizontal_offset": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1631,
+                "default": 0
+              },
+              "vertical_offset": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 671,
+                "default": 0
+              }
+            },
+            "required": [
+              "cluster_id"
+            ],
+            "additional_properties": false
+          },
+          "max_length": 128,
+          "default": []
+        },
+        "panels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "panel_id": {
+                "type": "string"
+              },
+              "horizontal_offset": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1631,
+                "default": 0
+              },
+              "vertical_offset": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 671,
+                "default": 0
+              }
+            },
+            "required": [
+              "panel_id"
+            ],
+            "additional_properties": false
+          },
+          "max_length": 128,
+          "default": []
+        },
+        "assign_vlan_colors": {
+          "type": "boolean",
+          "default": true
+        },
+        "vlans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4094
+              },
+              "name": {
+                "type": "string",
+                "format": "description",
+                "default": "",
+                "max_length": 64
+              },
+              "color": {
+                "type": "string",
+                "pattern": "#[0-9A-Fa-f]{6}",
+                "default": "#CCCCCC"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additional_properties": false
+          },
+          "max_length": 30,
+          "default": []
+        },
+        "shelf_thickness": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 20,
+          "default": 5
+        },
+        "ear_color": {
+          "type": "string",
+          "pattern": "#[0-9A-Fa-f]{6}",
+          "default": "#000000"
+        }
+      },
+      "references": [
+        {
+          "path": [
+            "clusters",
+            "*",
+            "cluster_id"
+          ],
+          "category": "clusters",
+          "unique": true
+        },
+        {
+          "path": [
+            "panels",
+            "*",
+            "panel_id"
+          ],
+          "category": "panels",
+          "unique": true
+        }
+      ]
+    },
+    "blank": {
+      "properties": {
+        "blank_style": {
+          "enum": [
+            "vented",
+            "small_vent",
+            "solid"
+          ],
+          "default": "vented"
+        },
+        "ridge_thickness": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "default": 2
+        },
+        "face_color": {
+          "type": "string",
+          "pattern": "#[0-9A-Fa-f]{6}",
+          "default": "#000000"
+        }
+      }
+    },
+    "cable": {
+      "properties": {
+        "unit_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2,
+          "default": 1
+        },
+        "cable_manager_style": {
+          "enum": [
+            "brush",
+            "slot_simple",
+            "slot_dense"
+          ],
+          "default": "brush"
+        },
+        "highlight_color": {
+          "type": "string",
+          "pattern": "#[0-9A-Fa-f]{6}",
+          "default": "#93999F"
+        },
+        "notch_color": {
+          "type": "string",
+          "pattern": "#[0-9A-Fa-f]{6}",
+          "default": "#C7C9CB"
+        },
+        "face_color": {
+          "type": "string",
+          "pattern": "#[0-9A-Fa-f]{6}",
+          "default": "#000000"
+        }
+      }
+    }
+  }
+}
