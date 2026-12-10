@@ -15,12 +15,23 @@ def flatten(node,path=()):
     else: yield path,node
 class LocalizationTests(unittest.TestCase):
     def test_catalogs(self):
-        for directory in [ROOT/'www/translations',ROOT/'custom_components/rackcardstudio/translations']:
-            en=dict(flatten(read(directory/'en.json')));es=dict(flatten(read(directory/'es.json')))
-            self.assertEqual(en.keys(),es.keys())
-            for key,value in en.items():
-                self.assertIsInstance(value,str);self.assertIsInstance(es[key],str)
-                self.assertEqual(set(re.findall(r'\{\w+\}',value)),set(re.findall(r'\{\w+\}',es[key])),key)
+        frontend=ROOT/'www/translations'
+        native=ROOT/'custom_components/rackcardstudio/translations'
+        for directory in [frontend,native]:
+            en=dict(flatten(read(directory/'en.json')))
+            for path in sorted(directory.glob('*.json')):
+                with self.subTest(catalog=str(path)):
+                    values=dict(flatten(read(path)))
+                    regional=directory==frontend and '-' in path.stem
+                    self.assertTrue(values.keys()<=en.keys())
+                    if not regional:self.assertEqual(en.keys(),values.keys())
+                    for key,value in values.items():
+                        self.assertIsInstance(value,str);self.assertTrue(value.strip())
+                        self.assertEqual(sorted(re.findall(r'\{\w+\}',en[key])),sorted(re.findall(r'\{\w+\}',value)),key)
+    def test_locale_compatibility_copies(self):
+        directory=ROOT/'custom_components/rackcardstudio/translations'
+        for alias,source in [('es-419','es'),('pt-BR','pt'),('zh-Hans','zh')]:
+            self.assertEqual(read(directory/f'{alias}.json'),read(directory/f'{source}.json'))
     def test_native_service_fields(self):
         directory=ROOT/'custom_components/rackcardstudio'
         service=yaml.safe_load((directory/'services.yaml').read_text());catalog=read(directory/'translations/en.json')['services']

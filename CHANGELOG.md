@@ -2,6 +2,8 @@
 
 ## Registry 0.8.0 / Localization 2.0.0
 
+- Add German, French, Dutch, Italian, Polish, Portuguese, Russian, Simplified Chinese and regional Mexican/Spain Spanish catalogs; retain the original English and Spanish catalogs. Validate new catalog keys and placeholders.
+
 - Independent BCP 47 frontend and HA-native catalogs; automatic per-user helper precedence, nested-card inheritance and regional/English fallback.
 - Localize registry errors, native action labels and descriptions; preserve English diagnostics.
 - Remove unused manufacturer-specific polling, obsolete translation terms and outdated references.

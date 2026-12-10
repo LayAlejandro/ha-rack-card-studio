@@ -1,0 +1,718 @@
+{
+  "services": {
+    "create": {
+      "name": "Создать компоненты",
+      "description": "Создать новые определения.",
+      "fields": {
+        "request_id": {
+          "name": "ID запроса",
+          "description": "Уникальный токен этой отправки. Повторно используйте только для идентичных входных данных."
+        },
+        "items": {
+          "name": "Элементы",
+          "description": "Список элементов операции. Укажите этот список или исходный YAML, но не оба."
+        },
+        "yaml": {
+          "name": "Исходный YAML",
+          "description": "Список элементов операции в YAML с проверкой повторяющихся ключей."
+        },
+        "expected_revision": {
+          "name": "Ожидаемая ревизия",
+          "description": "Необязательная ревизия из предыдущего запроса."
+        }
+      }
+    },
+    "import": {
+      "name": "Импортировать компоненты",
+      "description": "Создать новые определения одной атомарной операцией.",
+      "fields": {
+        "request_id": {
+          "name": "ID запроса",
+          "description": "Уникальный токен этой отправки. Повторно используйте только для идентичных входных данных."
+        },
+        "items": {
+          "name": "Элементы",
+          "description": "Список элементов операции. Укажите этот список или исходный YAML, но не оба."
+        },
+        "yaml": {
+          "name": "Исходный YAML",
+          "description": "Список элементов операции в YAML с проверкой повторяющихся ключей."
+        },
+        "expected_revision": {
+          "name": "Ожидаемая ревизия",
+          "description": "Необязательная ревизия из предыдущего запроса."
+        }
+      }
+    },
+    "update": {
+      "name": "Обновить компоненты",
+      "description": "Обновить указанные свойства существующих определений.",
+      "fields": {
+        "request_id": {
+          "name": "ID запроса",
+          "description": "Уникальный токен этой отправки. Повторно используйте только для идентичных входных данных."
+        },
+        "items": {
+          "name": "Элементы",
+          "description": "Список элементов операции. Укажите этот список или исходный YAML, но не оба."
+        },
+        "yaml": {
+          "name": "Исходный YAML",
+          "description": "Список элементов операции в YAML с проверкой повторяющихся ключей."
+        },
+        "expected_revision": {
+          "name": "Ожидаемая ревизия",
+          "description": "Необязательная ревизия из предыдущего запроса."
+        }
+      }
+    },
+    "replace": {
+      "name": "Заменить компоненты",
+      "description": "Заменить существующие определения.",
+      "fields": {
+        "request_id": {
+          "name": "ID запроса",
+          "description": "Уникальный токен этой отправки. Повторно используйте только для идентичных входных данных."
+        },
+        "items": {
+          "name": "Элементы",
+          "description": "Список элементов операции. Укажите этот список или исходный YAML, но не оба."
+        },
+        "yaml": {
+          "name": "Исходный YAML",
+          "description": "Список элементов операции в YAML с проверкой повторяющихся ключей."
+        },
+        "expected_revision": {
+          "name": "Ожидаемая ревизия",
+          "description": "Необязательная ревизия из предыдущего запроса."
+        }
+      }
+    },
+    "delete": {
+      "name": "Удалить компоненты",
+      "description": "Удалить определения, на которые нет ссылок.",
+      "fields": {
+        "request_id": {
+          "name": "ID запроса",
+          "description": "Уникальный токен этой отправки. Повторно используйте только для идентичных входных данных."
+        },
+        "items": {
+          "name": "Элементы",
+          "description": "Список элементов операции. Укажите этот список или исходный YAML, но не оба."
+        },
+        "yaml": {
+          "name": "Исходный YAML",
+          "description": "Список элементов операции в YAML с проверкой повторяющихся ключей."
+        },
+        "expected_revision": {
+          "name": "Ожидаемая ревизия",
+          "description": "Необязательная ревизия из предыдущего запроса."
+        }
+      }
+    },
+    "query": {
+      "name": "Запросить компоненты",
+      "description": "Получить отфильтрованные определения компонентов.",
+      "fields": {
+        "category": {
+          "name": "Категория"
+        },
+        "type": {
+          "name": "Тип"
+        },
+        "id": {
+          "name": "ID компонента"
+        },
+        "include_generic": {
+          "name": "Включить универсальные определения"
+        }
+      }
+    },
+    "export": {
+      "name": "Экспортировать компоненты",
+      "description": "Вернуть отфильтрованные определения в формате YAML.",
+      "fields": {
+        "category": {
+          "name": "Категория"
+        },
+        "type": {
+          "name": "Тип"
+        },
+        "id": {
+          "name": "ID компонента"
+        },
+        "include_generic": {
+          "name": "Включить универсальные определения"
+        }
+      }
+    },
+    "export_unit": {
+      "name": "Экспортировать переносимое устройство",
+      "description": "Вернуть выбранное устройство и зависимости в YAML без конфиденциальных данных.",
+      "fields": {
+        "id": {
+          "name": "ID устройства"
+        }
+      }
+    },
+    "import_unit": {
+      "name": "Импортировать переносимое устройство",
+      "description": "Импортировать полный пакет устройства с новыми ID одной транзакцией. Проверяйте материалы сообщества перед импортом.",
+      "fields": {
+        "request_id": {
+          "name": "ID запроса"
+        },
+        "yaml": {
+          "name": "Переносимый YAML"
+        },
+        "items": {
+          "name": "Переносимые элементы"
+        },
+        "expected_revision": {
+          "name": "Ожидаемая ревизия"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_request": {
+      "message": "Недопустимый запрос к реестру. Проверьте указанную конфигурацию."
+    },
+    "registry_failure": {
+      "message": "Не удалось завершить операцию реестра. Проверьте журналы Home Assistant."
+    },
+    "registry_a_unit_id_is_required": {
+      "message": "Требуется ID устройства"
+    },
+    "registry_a_type_filter_requires_a_category": {
+      "message": "Фильтр по типу требует указания категории"
+    },
+    "registry_array_reference_path_requires_wildcard": {
+      "message": "Путь ссылки на массив требует подстановочного символа"
+    },
+    "registry_at_least_one_occupied_position_is_required": {
+      "message": "Требуется хотя бы одна занятая позиция"
+    },
+    "registry_border_width_and_padding_must_total_5_px_per_side": {
+      "message": "Толщина рамки и отступы должны составлять 5 пикселей с каждой стороны."
+    },
+    "registry_built_in_ids_cannot_be_retyped": {
+      "message": "Тип встроенных ID нельзя изменить"
+    },
+    "registry_built_in_generic_definitions_are_immutable": {
+      "message": "Встроенные универсальные определения неизменяемы"
+    },
+    "registry_built_in_generic_definitions_are_not_stored_as_custom_records": {
+      "message": "Встроенные универсальные определения не хранятся как пользовательские записи"
+    },
+    "registry_bundle_contains_unreferenced_definitions": {
+      "message": "Пакет содержит определения без ссылок"
+    },
+    "registry_cannot_reuse_retired_numeric_identity_value": {
+      "message": "Нельзя повторно использовать выведенный из обращения числовой идентификатор: {p1}"
+    },
+    "registry_changing_customized_screw_pairs_requires_confirm_destructive_true_or_replacement_screw_pairs": {
+      "message": "Изменение настроенных пар винтов требует confirm_destructive: true или новых screw_pairs"
+    },
+    "registry_cluster_layout_type_change_requires_confirm_destructive_true_removed_incompatible_port_data_will_be_deleted": {
+      "message": "Изменение компоновки/типа кластера требует confirm_destructive: true; удалённые/несовместимые данные портов будут удалены"
+    },
+    "registry_committed_request_receipts_cannot_be_modified_or_removed": {
+      "message": "Подтверждения зафиксированных запросов нельзя изменять или удалять"
+    },
+    "registry_component_type_is_required": {
+      "message": "Требуется тип компонента"
+    },
+    "registry_component_value_exceeds_panel_content_bounds": {
+      "message": "Компонент {p1} выходит за пределы содержимого панели"
+    },
+    "registry_component_value_overlaps_another_component": {
+      "message": "Компонент {p1} перекрывает другой компонент"
+    },
+    "registry_configured_vlans_must_include_vlan_1": {
+      "message": "Настроенные VLAN должны включать VLAN 1"
+    },
+    "registry_counter_cannot_decrease_value": {
+      "message": "Счётчик не может уменьшаться: {p1}"
+    },
+    "registry_create_item_requires_category_and_record_type_is_required_unless_a_category_default_exists": {
+      "message": "Элемент создания требует category и record; type обязателен, если у категории нет значения по умолчанию"
+    },
+    "registry_d_ring_managers_require_two_hole_1u_or_four_hole_2u_ears": {
+      "message": "Организаторы D-Ring требуют крепёжных ушей 1U с двумя или 2U с четырьмя отверстиями"
+    },
+    "registry_delete_accepts_only_id": {
+      "message": "Удаление принимает только id"
+    },
+    "registry_description_contains_a_prohibited_control_or_nonprintable_character": {
+      "message": "Описание содержит запрещённый управляющий или непечатаемый символ"
+    },
+    "registry_description_must_be_text": {
+      "message": "Описание должно быть текстом"
+    },
+    "registry_description_must_not_exceed_value_characters": {
+      "message": "Описание не должно превышать {p1} символов"
+    },
+    "registry_description_must_not_start_or_end_with_whitespace": {
+      "message": "Описание не должно начинаться или заканчиваться пробельными символами"
+    },
+    "registry_destructive_confirmation_not_supported_by_this_category": {
+      "message": "Эта категория не поддерживает подтверждение разрушительных изменений"
+    },
+    "registry_duplicate_json_key_value": {
+      "message": "Повторяющийся ключ JSON: {p1}"
+    },
+    "registry_duplicate_vlan_id": {
+      "message": "Повторяющийся ID VLAN"
+    },
+    "registry_duplicate_vlan_color": {
+      "message": "Повторяющийся цвет VLAN"
+    },
+    "registry_duplicate_yaml_key_value": {
+      "message": "Повторяющийся ключ YAML: {p1}"
+    },
+    "registry_duplicate_import_alias_value": {
+      "message": "Повторяющийся псевдоним импорта: {p1}"
+    },
+    "registry_duplicate_name_in_value_value": {
+      "message": "Повторяющееся имя в {p1}: {p2}"
+    },
+    "registry_edit_accepts_id_record_optional_type_and_confirm_destructive": {
+      "message": "Редактирование принимает id, record, необязательные type и confirm_destructive"
+    },
+    "registry_edit_item_requires_id": {
+      "message": "Элемент редактирования требует id"
+    },
+    "registry_equipment_unit_border_and_padding_must_total_5_px_per_side": {
+      "message": "Рамка и отступы устройства должны составлять 5 пикселей с каждой стороны"
+    },
+    "registry_every_portable_item_requires_category_type_alias_and_record": {
+      "message": "Каждый переносимый элемент требует category, type, alias и record"
+    },
+    "registry_generic_definitions_excluded": {
+      "message": "Универсальные определения исключены"
+    },
+    "registry_ha_card_config_requires_type": {
+      "message": "Конфигурация карточки HA требует type"
+    },
+    "registry_id_must_be_text": {
+      "message": "ID должен быть текстом"
+    },
+    "registry_id_number_exceeds_integer_conversion_limit": {
+      "message": "Числовая часть ID превышает предел преобразования в целое число"
+    },
+    "registry_id_number_must_be_a_nonnegative_integer": {
+      "message": "Числовая часть ID должна быть неотрицательным целым числом"
+    },
+    "registry_id_category_filter_mismatch": {
+      "message": "ID не соответствует фильтру категории"
+    },
+    "registry_id_type_filter_mismatch": {
+      "message": "ID не соответствует фильтру типа"
+    },
+    "registry_invalid_json_constant_value": {
+      "message": "Недопустимая константа JSON: {p1}"
+    },
+    "registry_invalid_yaml_value": {
+      "message": "Недопустимый YAML. Проверьте синтаксис; подробности в журналах Home Assistant."
+    },
+    "registry_invalid_canonical_id": {
+      "message": "Недопустимый канонический ID"
+    },
+    "registry_invalid_cluster_dimensions": {
+      "message": "Недопустимые размеры кластера"
+    },
+    "registry_invalid_collection_value": {
+      "message": "Недопустимая коллекция: {p1}"
+    },
+    "registry_invalid_counter_for_value": {
+      "message": "Недопустимый счётчик для {p1}"
+    },
+    "registry_invalid_empty_positions": {
+      "message": "Недопустимые пустые позиции"
+    },
+    "registry_invalid_import_alias": {
+      "message": "Недопустимый псевдоним импорта"
+    },
+    "registry_invalid_media_source": {
+      "message": "Недопустимый источник медиафайла"
+    },
+    "registry_invalid_or_duplicate_bundle_alias": {
+      "message": "Недопустимый или повторяющийся псевдоним пакета"
+    },
+    "registry_invalid_or_duplicate_numeric_identity_value": {
+      "message": "Недопустимый или повторяющийся числовой идентификатор: {p1}"
+    },
+    "registry_invalid_persistent_counter": {
+      "message": "Недопустимый постоянный счётчик"
+    },
+    "registry_invalid_portable_dependency": {
+      "message": "Недопустимая переносимая зависимость"
+    },
+    "registry_invalid_reference_path": {
+      "message": "Недопустимый путь ссылки"
+    },
+    "registry_invalid_registry_envelope": {
+      "message": "Недопустимая структура реестра"
+    },
+    "registry_invalid_request_digest": {
+      "message": "Недопустимый хеш запроса"
+    },
+    "registry_invalid_request_ledger": {
+      "message": "Недопустимый журнал запросов"
+    },
+    "registry_invalid_request_ledger_entry": {
+      "message": "Недопустимая запись журнала запросов"
+    },
+    "registry_invalid_request_result": {
+      "message": "Недопустимый результат запроса"
+    },
+    "registry_invalid_request_id": {
+      "message": "Недопустимый request_id"
+    },
+    "registry_invalid_revision": {
+      "message": "Недопустимая ревизия"
+    },
+    "registry_invalid_schema_implementation": {
+      "message": "Недопустимая реализация схемы"
+    },
+    "registry_invalid_table_binding_key_value": {
+      "message": "Недопустимый ключ привязки таблицы: {p1}"
+    },
+    "registry_invalid_value_categories": {
+      "message": "Недопустимые категории {p1}"
+    },
+    "registry_invalid_value_placement_reference": {
+      "message": "Недопустимая ссылка размещения {p1}"
+    },
+    "registry_kvm_requires_1u_two_hole_ears": {
+      "message": "KVM требует крепёжных ушей 1U с двумя отверстиями"
+    },
+    "registry_maximum_columns_value": {
+      "message": "Максимальное число столбцов: {p1}"
+    },
+    "registry_media_extension_does_not_match_media_type": {
+      "message": "Расширение медиафайла не соответствует media_type"
+    },
+    "registry_media_source_must_be_an_absolute_ha_path_or_http_s_url": {
+      "message": "Источник медиафайла должен быть абсолютным путём HA или URL HTTP(S)"
+    },
+    "registry_missing_counter_for_value": {
+      "message": "Отсутствует счётчик для {p1}"
+    },
+    "registry_missing_value": {
+      "message": "Отсутствует {p1}"
+    },
+    "registry_mounting_ears_do_not_match_unit_size": {
+      "message": "Крепёжные уши не соответствуют размеру устройства"
+    },
+    "registry_mutator_cannot_change_revision": {
+      "message": "Операция изменения не может менять ревизию"
+    },
+    "registry_name_already_exists_in_category_value": {
+      "message": "Имя уже существует в категории: {p1}"
+    },
+    "registry_name_contains_a_prohibited_character": {
+      "message": "Имя содержит запрещённый символ"
+    },
+    "registry_name_must_be_text": {
+      "message": "Имя должно быть текстом"
+    },
+    "registry_name_must_have_value_value_characters": {
+      "message": "Имя должно содержать {p1}–{p2} символов"
+    },
+    "registry_name_must_not_start_or_end_with_whitespace": {
+      "message": "Имя не должно начинаться или заканчиваться пробельными символами"
+    },
+    "registry_no_dashboard_view_for_this_component_category": {
+      "message": "Нет представления панели управления для этой категории компонентов"
+    },
+    "registry_no_installed_component_schema_for_value": {
+      "message": "Нет установленной схемы компонента для {p1}"
+    },
+    "registry_no_installed_schema_for_value_value": {
+      "message": "Нет установленной схемы для {p1}/{p2}"
+    },
+    "registry_noncanonical_name_value": {
+      "message": "Неканоническое имя: {p1}"
+    },
+    "registry_overlapping_unit_placements_in_value": {
+      "message": "Перекрывающиеся размещения устройств в {p1}"
+    },
+    "registry_panel_type_change_requires_confirm_destructive_true": {
+      "message": "Изменение типа панели требует confirm_destructive: true"
+    },
+    "registry_panel_type_change_requires_replacement_components": {
+      "message": "Изменение типа панели требует замены компонентов"
+    },
+    "registry_panel_vertical_offset_must_be_zero": {
+      "message": "Вертикальное смещение панели должно быть нулевым"
+    },
+    "registry_port_data_outside_occupied_positions": {
+      "message": "Данные портов вне занятых позиций"
+    },
+    "registry_port_numbering_exceeds_999": {
+      "message": "Нумерация портов превышает 999"
+    },
+    "registry_portable_yaml_exceeds_1_mib": {
+      "message": "Переносимый YAML превышает 1 МиБ"
+    },
+    "registry_portable_bundle_contains_unsupported_category": {
+      "message": "Переносимый пакет содержит неподдерживаемую категорию"
+    },
+    "registry_portable_bundle_must_contain_1_to_1000_items": {
+      "message": "Переносимый пакет должен содержать от 1 до 1000 элементов"
+    },
+    "registry_portable_bundle_must_contain_exactly_one_unit": {
+      "message": "Переносимый пакет должен содержать ровно одно устройство"
+    },
+    "registry_portable_dependencies_must_be_local_aliases_or_generic_ethernet_ports": {
+      "message": "Переносимые зависимости должны быть локальными псевдонимами или универсальными портами Ethernet"
+    },
+    "registry_portable_parent_ids_are_derived_from_unit_placements": {
+      "message": "Переносимые родительские ID определяются размещением устройств"
+    },
+    "registry_portable_record_must_be_a_mapping": {
+      "message": "Переносимая запись должна быть отображением"
+    },
+    "registry_provide_a_unit_id": {
+      "message": "Укажите ID устройства"
+    },
+    "registry_provide_request_id_and_exactly_one_of_items_or_yaml": {
+      "message": "Укажите request_id и ровно одно из items или yaml"
+    },
+    "registry_raw_yaml_must_be_a_list_of_operation_items": {
+      "message": "Исходный YAML должен быть списком элементов операции"
+    },
+    "registry_record_id_mismatch_value": {
+      "message": "Несоответствие ID записи: {p1}"
+    },
+    "registry_registry_revision_conflict": {
+      "message": "Конфликт ревизий реестра"
+    },
+    "registry_registry_was_published_but_directory_sync_failed_reread_before_retrying": {
+      "message": "Реестр опубликован, но синхронизация каталога не удалась; перечитайте перед повторной попыткой"
+    },
+    "registry_removing_rack_placements_requires_confirm_destructive_true": {
+      "message": "Удаление размещений в стойке требует confirm_destructive: true"
+    },
+    "registry_removing_unit_placements_requires_confirm_destructive_true": {
+      "message": "Удаление размещений устройств требует confirm_destructive: true"
+    },
+    "registry_removing_panel_components_requires_confirm_destructive_true": {
+      "message": "Удаление компонентов панели требует confirm_destructive: true"
+    },
+    "registry_request_exceeds_1_mib": {
+      "message": "Запрос превышает 1 МиБ"
+    },
+    "registry_request_receipt_refers_to_a_future_revision": {
+      "message": "Подтверждение запроса ссылается на будущую ревизию"
+    },
+    "registry_table_html_cannot_be_empty": {
+      "message": "HTML таблицы не может быть пустым"
+    },
+    "registry_this_unit_type_requires_mounting_ears": {
+      "message": "Этот тип устройства требует крепёжных ушей"
+    },
+    "registry_two_rows_require_step_1": {
+      "message": "Два ряда требуют шага 1"
+    },
+    "registry_type_mismatch_value": {
+      "message": "Несоответствие типа: {p1}"
+    },
+    "registry_unexpected_generic_dependency": {
+      "message": "Неожиданная универсальная зависимость"
+    },
+    "registry_unit_size_must_be_1_4u": {
+      "message": "Размер устройства должен быть 1–4U"
+    },
+    "registry_unit_type_change_requires_confirm_destructive_true": {
+      "message": "Изменение типа устройства требует confirm_destructive: true"
+    },
+    "registry_unknown_id_category_prefix_value": {
+      "message": "Неизвестный префикс категории ID: {p1}"
+    },
+    "registry_unknown_component_id_value": {
+      "message": "Неизвестный ID компонента: {p1}"
+    },
+    "registry_unknown_component_category_value": {
+      "message": "Неизвестная категория компонента: {p1}"
+    },
+    "registry_unknown_import_alias_value": {
+      "message": "Неизвестный псевдоним импорта: {p1}"
+    },
+    "registry_unknown_mutation": {
+      "message": "Неизвестная операция изменения"
+    },
+    "registry_unknown_operation_field": {
+      "message": "Неизвестное поле операции"
+    },
+    "registry_unknown_query_export_field": {
+      "message": "Неизвестное поле запроса/экспорта"
+    },
+    "registry_unknown_type_filter": {
+      "message": "Неизвестный фильтр типа"
+    },
+    "registry_unknown_type_value_value": {
+      "message": "Неизвестный тип: {p1}/{p2}"
+    },
+    "registry_unsupported_registry_format": {
+      "message": "Неподдерживаемый формат реестра"
+    },
+    "registry_unsupported_type_for_value_value": {
+      "message": "Неподдерживаемый тип для {p1}: {p2}"
+    },
+    "registry_wrong_category_for_value": {
+      "message": "Неверная категория для {p1}"
+    },
+    "registry_yaml_aliases_are_not_supported_use_registry_aliases_in_reference_fields": {
+      "message": "Псевдонимы YAML не поддерживаются; используйте @aliases реестра в полях ссылок"
+    },
+    "registry_yaml_input_must_be_text_of_at_most_1_mib": {
+      "message": "Входной YAML должен быть текстом размером не более 1 МиБ"
+    },
+    "registry_yaml_mapping_keys_must_be_strings": {
+      "message": "Ключи отображений YAML должны быть строками"
+    },
+    "registry_zero_is_reserved_for_declared_generic_types": {
+      "message": "Ноль зарезервирован для объявленных универсальных типов"
+    },
+    "registry_confirm_destructive_must_be_boolean": {
+      "message": "confirm_destructive должен быть логическим значением"
+    },
+    "registry_expected_revision_must_be_a_nonnegative_integer": {
+      "message": "expected_revision должен быть неотрицательным целым числом"
+    },
+    "registry_include_generic_must_be_boolean": {
+      "message": "include_generic должен быть логическим значением"
+    },
+    "registry_items_must_contain_1_to_1000_records": {
+      "message": "items должен содержать от 1 до 1000 записей"
+    },
+    "registry_parent_unit_id_must_match_authoritative_unit_placement": {
+      "message": "parent_unit_id должен соответствовать действительному размещению устройства"
+    },
+    "registry_record_must_be_a_mapping": {
+      "message": "record должен быть отображением"
+    },
+    "registry_request_id_already_used_for_different_input": {
+      "message": "request_id уже использован для других входных данных"
+    },
+    "registry_screw_pairs_length_must_match_mounting_ear_holes": {
+      "message": "Длина screw_pairs должна соответствовать отверстиям крепёжных ушей"
+    },
+    "registry_value_already_belongs_to_a_unit": {
+      "message": "{p1} уже принадлежит устройству"
+    },
+    "registry_value_conflicts_with_type": {
+      "message": "{p1} конфликтует с типом"
+    },
+    "registry_value_exceeds_value_capacity": {
+      "message": "{p1} превышает вместимость {p2}"
+    },
+    "registry_value_exceeds_value_content_bounds": {
+      "message": "{p1} выходит за пределы содержимого {p2}"
+    },
+    "registry_value_is_already_installed_in_a_rack": {
+      "message": "{p1} уже установлен в стойке"
+    },
+    "registry_value_is_assigned_by_the_registry": {
+      "message": "{p1} назначается реестром"
+    },
+    "registry_value_must_match_unit_u_size": {
+      "message": "{p1} должен соответствовать размеру устройства в U"
+    },
+    "registry_value_overlaps_another_component_in_value": {
+      "message": "{p1} перекрывает другой компонент в {p2}"
+    },
+    "registry_value_above_maximum": {
+      "message": "{p1}: выше максимума"
+    },
+    "registry_value_below_minimum": {
+      "message": "{p1}: ниже минимума"
+    },
+    "registry_value_circular_reference": {
+      "message": "{p1}: циклическая ссылка"
+    },
+    "registry_value_duplicate_reference_to_value": {
+      "message": "{p1}: повторяющаяся ссылка на {p2}"
+    },
+    "registry_value_expected_number": {
+      "message": "{p1}: ожидалось число"
+    },
+    "registry_value_expected_object": {
+      "message": "{p1}: ожидался объект"
+    },
+    "registry_value_expected_value": {
+      "message": "{p1}: ожидалось {p2}"
+    },
+    "registry_value_generic_reference_not_permitted": {
+      "message": "{p1}: универсальная ссылка не разрешена"
+    },
+    "registry_value_incompatible_ethernet_port_type": {
+      "message": "{p1}: несовместимый тип порта Ethernet"
+    },
+    "registry_value_incompatible_reference_category_for_value": {
+      "message": "{p1}: несовместимая категория ссылки для {p2}"
+    },
+    "registry_value_incompatible_reference_type_for_value": {
+      "message": "{p1}: несовместимый тип ссылки для {p2}"
+    },
+    "registry_value_invalid_unicode_surrogate": {
+      "message": "{p1}: недопустимый суррогат Unicode"
+    },
+    "registry_value_invalid_format": {
+      "message": "{p1}: недопустимый формат"
+    },
+    "registry_value_missing_required_field_value": {
+      "message": "{p1}: отсутствует обязательное поле {p2}"
+    },
+    "registry_value_no_length": {
+      "message": "{p1}: длина отсутствует"
+    },
+    "registry_value_not_a_json_value": {
+      "message": "{p1}: не является значением JSON"
+    },
+    "registry_value_number_must_be_finite": {
+      "message": "{p1}: число должно быть конечным"
+    },
+    "registry_value_object_keys_must_be_strings": {
+      "message": "{p1}: ключи объекта должны быть строками"
+    },
+    "registry_value_record_is_not_canonical": {
+      "message": "{p1}: запись не каноническая"
+    },
+    "registry_value_self_reference_not_permitted": {
+      "message": "{p1}: ссылка на себя не разрешена"
+    },
+    "registry_value_too_long": {
+      "message": "{p1}: слишком длинное значение"
+    },
+    "registry_value_too_short": {
+      "message": "{p1}: слишком короткое значение"
+    },
+    "registry_value_unknown_field_value": {
+      "message": "{p1}: неизвестное поле {p2}"
+    },
+    "registry_value_unknown_format_value": {
+      "message": "{p1}: неизвестный формат {p2}"
+    },
+    "registry_value_unknown_schema_type_value": {
+      "message": "{p1}: неизвестный тип схемы {p2}"
+    },
+    "registry_value_value_not_in_allowed_enumeration": {
+      "message": "{p1}: значение отсутствует в допустимом перечислении"
+    }
+  },
+  "selector": {
+    "component_category": {
+      "options": {
+        "ethernet_ports": "Порты Ethernet",
+        "clusters": "Кластеры",
+        "panels": "Панели",
+        "units": "Устройства",
+        "racks": "Стойки"
+      }
+    }
+  }
+}

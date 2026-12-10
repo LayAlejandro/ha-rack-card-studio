@@ -1,0 +1,718 @@
+{
+  "services": {
+    "create": {
+      "name": "创建组件",
+      "description": "创建新定义。",
+      "fields": {
+        "request_id": {
+          "name": "请求 ID",
+          "description": "本次提交的唯一令牌。仅在重试完全相同的输入时重复使用。"
+        },
+        "items": {
+          "name": "条目",
+          "description": "操作条目列表。请提供此列表或原始 YAML，不能同时提供。"
+        },
+        "yaml": {
+          "name": "原始 YAML",
+          "description": "操作条目的 YAML 列表，检查重复键。"
+        },
+        "expected_revision": {
+          "name": "预期修订号",
+          "description": "来自先前查询的可选修订号。"
+        }
+      }
+    },
+    "import": {
+      "name": "导入组件",
+      "description": "在一个原子批处理中创建新定义。",
+      "fields": {
+        "request_id": {
+          "name": "请求 ID",
+          "description": "本次提交的唯一令牌。仅在重试完全相同的输入时重复使用。"
+        },
+        "items": {
+          "name": "条目",
+          "description": "操作条目列表。请提供此列表或原始 YAML，不能同时提供。"
+        },
+        "yaml": {
+          "name": "原始 YAML",
+          "description": "操作条目的 YAML 列表，检查重复键。"
+        },
+        "expected_revision": {
+          "name": "预期修订号",
+          "description": "来自先前查询的可选修订号。"
+        }
+      }
+    },
+    "update": {
+      "name": "更新组件",
+      "description": "更新现有定义中提供的属性。",
+      "fields": {
+        "request_id": {
+          "name": "请求 ID",
+          "description": "本次提交的唯一令牌。仅在重试完全相同的输入时重复使用。"
+        },
+        "items": {
+          "name": "条目",
+          "description": "操作条目列表。请提供此列表或原始 YAML，不能同时提供。"
+        },
+        "yaml": {
+          "name": "原始 YAML",
+          "description": "操作条目的 YAML 列表，检查重复键。"
+        },
+        "expected_revision": {
+          "name": "预期修订号",
+          "description": "来自先前查询的可选修订号。"
+        }
+      }
+    },
+    "replace": {
+      "name": "替换组件",
+      "description": "替换现有定义。",
+      "fields": {
+        "request_id": {
+          "name": "请求 ID",
+          "description": "本次提交的唯一令牌。仅在重试完全相同的输入时重复使用。"
+        },
+        "items": {
+          "name": "条目",
+          "description": "操作条目列表。请提供此列表或原始 YAML，不能同时提供。"
+        },
+        "yaml": {
+          "name": "原始 YAML",
+          "description": "操作条目的 YAML 列表，检查重复键。"
+        },
+        "expected_revision": {
+          "name": "预期修订号",
+          "description": "来自先前查询的可选修订号。"
+        }
+      }
+    },
+    "delete": {
+      "name": "删除组件",
+      "description": "删除未被引用的定义。",
+      "fields": {
+        "request_id": {
+          "name": "请求 ID",
+          "description": "本次提交的唯一令牌。仅在重试完全相同的输入时重复使用。"
+        },
+        "items": {
+          "name": "条目",
+          "description": "操作条目列表。请提供此列表或原始 YAML，不能同时提供。"
+        },
+        "yaml": {
+          "name": "原始 YAML",
+          "description": "操作条目的 YAML 列表，检查重复键。"
+        },
+        "expected_revision": {
+          "name": "预期修订号",
+          "description": "来自先前查询的可选修订号。"
+        }
+      }
+    },
+    "query": {
+      "name": "查询组件",
+      "description": "获取筛选后的组件定义。",
+      "fields": {
+        "category": {
+          "name": "类别"
+        },
+        "type": {
+          "name": "类型"
+        },
+        "id": {
+          "name": "组件 ID"
+        },
+        "include_generic": {
+          "name": "包含通用定义"
+        }
+      }
+    },
+    "export": {
+      "name": "导出组件",
+      "description": "以 YAML 格式返回筛选后的定义。",
+      "fields": {
+        "category": {
+          "name": "类别"
+        },
+        "type": {
+          "name": "类型"
+        },
+        "id": {
+          "name": "组件 ID"
+        },
+        "include_generic": {
+          "name": "包含通用定义"
+        }
+      }
+    },
+    "export_unit": {
+      "name": "导出可移植设备单元",
+      "description": "以经过隐私过滤的 YAML 返回所选设备单元及其依赖项。",
+      "fields": {
+        "id": {
+          "name": "设备单元 ID"
+        }
+      }
+    },
+    "import_unit": {
+      "name": "导入可移植设备单元",
+      "description": "在单个事务中导入完整设备单元包并分配新 ID。导入前请检查社区内容。",
+      "fields": {
+        "request_id": {
+          "name": "请求 ID"
+        },
+        "yaml": {
+          "name": "可移植 YAML"
+        },
+        "items": {
+          "name": "可移植条目"
+        },
+        "expected_revision": {
+          "name": "预期修订号"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_request": {
+      "message": "注册表请求无效。请检查提供的配置。"
+    },
+    "registry_failure": {
+      "message": "无法完成注册表操作。请检查 Home Assistant 日志。"
+    },
+    "registry_a_unit_id_is_required": {
+      "message": "需要设备单元 ID"
+    },
+    "registry_a_type_filter_requires_a_category": {
+      "message": "类型筛选器需要类别"
+    },
+    "registry_array_reference_path_requires_wildcard": {
+      "message": "数组引用路径需要通配符"
+    },
+    "registry_at_least_one_occupied_position_is_required": {
+      "message": "至少需要一个已占用的位置"
+    },
+    "registry_border_width_and_padding_must_total_5_px_per_side": {
+      "message": "边框宽度和边距每侧合计必须为 5 px。"
+    },
+    "registry_built_in_ids_cannot_be_retyped": {
+      "message": "内置 ID 不能更改类型"
+    },
+    "registry_built_in_generic_definitions_are_immutable": {
+      "message": "内置通用定义不可修改"
+    },
+    "registry_built_in_generic_definitions_are_not_stored_as_custom_records": {
+      "message": "内置通用定义不作为自定义记录存储"
+    },
+    "registry_bundle_contains_unreferenced_definitions": {
+      "message": "包中包含未被引用的定义"
+    },
+    "registry_cannot_reuse_retired_numeric_identity_value": {
+      "message": "无法重复使用已停用的数字标识：{p1}"
+    },
+    "registry_changing_customized_screw_pairs_requires_confirm_destructive_true_or_replacement_screw_pairs": {
+      "message": "更改自定义螺钉对需要 confirm_destructive: true 或替换 screw_pairs"
+    },
+    "registry_cluster_layout_type_change_requires_confirm_destructive_true_removed_incompatible_port_data_will_be_deleted": {
+      "message": "更改端口组布局或类型需要 confirm_destructive: true；移除或不兼容的端口数据将被删除"
+    },
+    "registry_committed_request_receipts_cannot_be_modified_or_removed": {
+      "message": "已提交的请求回执不可修改或删除"
+    },
+    "registry_component_type_is_required": {
+      "message": "需要组件类型"
+    },
+    "registry_component_value_exceeds_panel_content_bounds": {
+      "message": "组件 {p1} 超出面板内容边界"
+    },
+    "registry_component_value_overlaps_another_component": {
+      "message": "组件 {p1} 与另一组件重叠"
+    },
+    "registry_configured_vlans_must_include_vlan_1": {
+      "message": "配置的 VLAN 必须包含 VLAN 1"
+    },
+    "registry_counter_cannot_decrease_value": {
+      "message": "计数器不能减少：{p1}"
+    },
+    "registry_create_item_requires_category_and_record_type_is_required_unless_a_category_default_exists": {
+      "message": "创建条目需要 category 和 record；除非类别有默认类型，否则需要 type"
+    },
+    "registry_d_ring_managers_require_two_hole_1u_or_four_hole_2u_ears": {
+      "message": "D 形环理线器需要 1U 双孔或 2U 四孔安装耳"
+    },
+    "registry_delete_accepts_only_id": {
+      "message": "删除仅接受 id"
+    },
+    "registry_description_contains_a_prohibited_control_or_nonprintable_character": {
+      "message": "描述包含禁止的控制字符或不可打印字符"
+    },
+    "registry_description_must_be_text": {
+      "message": "描述必须为文本"
+    },
+    "registry_description_must_not_exceed_value_characters": {
+      "message": "描述不得超过 {p1} 个字符"
+    },
+    "registry_description_must_not_start_or_end_with_whitespace": {
+      "message": "描述不得以空白字符开头或结尾"
+    },
+    "registry_destructive_confirmation_not_supported_by_this_category": {
+      "message": "此类别不支持破坏性操作确认"
+    },
+    "registry_duplicate_json_key_value": {
+      "message": "重复的 JSON 键：{p1}"
+    },
+    "registry_duplicate_vlan_id": {
+      "message": "重复的 VLAN ID"
+    },
+    "registry_duplicate_vlan_color": {
+      "message": "重复的 VLAN 颜色"
+    },
+    "registry_duplicate_yaml_key_value": {
+      "message": "重复的 YAML 键：{p1}"
+    },
+    "registry_duplicate_import_alias_value": {
+      "message": "重复的导入别名：{p1}"
+    },
+    "registry_duplicate_name_in_value_value": {
+      "message": "{p1} 中存在重复名称：{p2}"
+    },
+    "registry_edit_accepts_id_record_optional_type_and_confirm_destructive": {
+      "message": "编辑接受 id、record 及可选的 type 和 confirm_destructive"
+    },
+    "registry_edit_item_requires_id": {
+      "message": "编辑条目需要 id"
+    },
+    "registry_equipment_unit_border_and_padding_must_total_5_px_per_side": {
+      "message": "设备单元边框和边距每侧合计必须为 5 px"
+    },
+    "registry_every_portable_item_requires_category_type_alias_and_record": {
+      "message": "每个可移植条目都需要 category、type、alias 和 record"
+    },
+    "registry_generic_definitions_excluded": {
+      "message": "已排除通用定义"
+    },
+    "registry_ha_card_config_requires_type": {
+      "message": "HA 卡片配置需要 type"
+    },
+    "registry_id_must_be_text": {
+      "message": "ID 必须为文本"
+    },
+    "registry_id_number_exceeds_integer_conversion_limit": {
+      "message": "ID 数字超出整数转换限制"
+    },
+    "registry_id_number_must_be_a_nonnegative_integer": {
+      "message": "ID 数字必须为非负整数"
+    },
+    "registry_id_category_filter_mismatch": {
+      "message": "ID 与类别筛选器不匹配"
+    },
+    "registry_id_type_filter_mismatch": {
+      "message": "ID 与类型筛选器不匹配"
+    },
+    "registry_invalid_json_constant_value": {
+      "message": "无效的 JSON 常量：{p1}"
+    },
+    "registry_invalid_yaml_value": {
+      "message": "YAML 无效。请检查语法；详情请参阅 Home Assistant 日志。"
+    },
+    "registry_invalid_canonical_id": {
+      "message": "规范 ID 无效"
+    },
+    "registry_invalid_cluster_dimensions": {
+      "message": "端口组尺寸无效"
+    },
+    "registry_invalid_collection_value": {
+      "message": "无效集合：{p1}"
+    },
+    "registry_invalid_counter_for_value": {
+      "message": "{p1} 的计数器无效"
+    },
+    "registry_invalid_empty_positions": {
+      "message": "空位置无效"
+    },
+    "registry_invalid_import_alias": {
+      "message": "导入别名无效"
+    },
+    "registry_invalid_media_source": {
+      "message": "媒体源无效"
+    },
+    "registry_invalid_or_duplicate_bundle_alias": {
+      "message": "包别名无效或重复"
+    },
+    "registry_invalid_or_duplicate_numeric_identity_value": {
+      "message": "数字标识无效或重复：{p1}"
+    },
+    "registry_invalid_persistent_counter": {
+      "message": "持久计数器无效"
+    },
+    "registry_invalid_portable_dependency": {
+      "message": "可移植依赖项无效"
+    },
+    "registry_invalid_reference_path": {
+      "message": "引用路径无效"
+    },
+    "registry_invalid_registry_envelope": {
+      "message": "注册表封装结构无效"
+    },
+    "registry_invalid_request_digest": {
+      "message": "请求摘要无效"
+    },
+    "registry_invalid_request_ledger": {
+      "message": "请求账本无效"
+    },
+    "registry_invalid_request_ledger_entry": {
+      "message": "请求账本条目无效"
+    },
+    "registry_invalid_request_result": {
+      "message": "请求结果无效"
+    },
+    "registry_invalid_request_id": {
+      "message": "request_id 无效"
+    },
+    "registry_invalid_revision": {
+      "message": "修订号无效"
+    },
+    "registry_invalid_schema_implementation": {
+      "message": "架构实现无效"
+    },
+    "registry_invalid_table_binding_key_value": {
+      "message": "表格绑定键无效：{p1}"
+    },
+    "registry_invalid_value_categories": {
+      "message": "{p1} 类别无效"
+    },
+    "registry_invalid_value_placement_reference": {
+      "message": "{p1} 放置引用无效"
+    },
+    "registry_kvm_requires_1u_two_hole_ears": {
+      "message": "KVM 需要 1U 双孔安装耳"
+    },
+    "registry_maximum_columns_value": {
+      "message": "最大列数：{p1}"
+    },
+    "registry_media_extension_does_not_match_media_type": {
+      "message": "媒体文件扩展名与 media_type 不匹配"
+    },
+    "registry_media_source_must_be_an_absolute_ha_path_or_http_s_url": {
+      "message": "媒体源必须为绝对 HA 路径或 HTTP(S) URL"
+    },
+    "registry_missing_counter_for_value": {
+      "message": "缺少 {p1} 的计数器"
+    },
+    "registry_missing_value": {
+      "message": "缺少 {p1}"
+    },
+    "registry_mounting_ears_do_not_match_unit_size": {
+      "message": "安装耳与设备单元尺寸不匹配"
+    },
+    "registry_mutator_cannot_change_revision": {
+      "message": "修改器不能更改修订号"
+    },
+    "registry_name_already_exists_in_category_value": {
+      "message": "类别中已存在该名称：{p1}"
+    },
+    "registry_name_contains_a_prohibited_character": {
+      "message": "名称包含禁止字符"
+    },
+    "registry_name_must_be_text": {
+      "message": "名称必须为文本"
+    },
+    "registry_name_must_have_value_value_characters": {
+      "message": "名称长度必须为 {p1}–{p2} 个字符"
+    },
+    "registry_name_must_not_start_or_end_with_whitespace": {
+      "message": "名称不得以空白字符开头或结尾"
+    },
+    "registry_no_dashboard_view_for_this_component_category": {
+      "message": "此组件类别没有仪表板视图"
+    },
+    "registry_no_installed_component_schema_for_value": {
+      "message": "未安装 {p1} 的组件架构"
+    },
+    "registry_no_installed_schema_for_value_value": {
+      "message": "未安装 {p1}/{p2} 的架构"
+    },
+    "registry_noncanonical_name_value": {
+      "message": "名称不符合规范：{p1}"
+    },
+    "registry_overlapping_unit_placements_in_value": {
+      "message": "{p1} 中的设备单元位置重叠"
+    },
+    "registry_panel_type_change_requires_confirm_destructive_true": {
+      "message": "更改面板类型需要 confirm_destructive: true"
+    },
+    "registry_panel_type_change_requires_replacement_components": {
+      "message": "更改面板类型需要替换组件"
+    },
+    "registry_panel_vertical_offset_must_be_zero": {
+      "message": "面板垂直偏移必须为零"
+    },
+    "registry_port_data_outside_occupied_positions": {
+      "message": "端口数据位于已占用位置之外"
+    },
+    "registry_port_numbering_exceeds_999": {
+      "message": "端口编号超过 999"
+    },
+    "registry_portable_yaml_exceeds_1_mib": {
+      "message": "可移植 YAML 超过 1 MiB"
+    },
+    "registry_portable_bundle_contains_unsupported_category": {
+      "message": "可移植包包含不受支持的类别"
+    },
+    "registry_portable_bundle_must_contain_1_to_1000_items": {
+      "message": "可移植包必须包含 1 至 1000 个条目"
+    },
+    "registry_portable_bundle_must_contain_exactly_one_unit": {
+      "message": "可移植包必须恰好包含一个设备单元"
+    },
+    "registry_portable_dependencies_must_be_local_aliases_or_generic_ethernet_ports": {
+      "message": "可移植依赖项必须为本地别名或通用以太网端口"
+    },
+    "registry_portable_parent_ids_are_derived_from_unit_placements": {
+      "message": "可移植父级 ID 由设备单元位置推导"
+    },
+    "registry_portable_record_must_be_a_mapping": {
+      "message": "可移植记录必须为映射"
+    },
+    "registry_provide_a_unit_id": {
+      "message": "请提供设备单元 ID"
+    },
+    "registry_provide_request_id_and_exactly_one_of_items_or_yaml": {
+      "message": "请提供 request_id，以及 items 或 yaml 中的一个"
+    },
+    "registry_raw_yaml_must_be_a_list_of_operation_items": {
+      "message": "原始 YAML 必须为操作条目列表"
+    },
+    "registry_record_id_mismatch_value": {
+      "message": "记录 ID 不匹配：{p1}"
+    },
+    "registry_registry_revision_conflict": {
+      "message": "注册表修订冲突"
+    },
+    "registry_registry_was_published_but_directory_sync_failed_reread_before_retrying": {
+      "message": "注册表已发布，但目录同步失败；重试前请重新读取"
+    },
+    "registry_removing_rack_placements_requires_confirm_destructive_true": {
+      "message": "移除机架位置需要 confirm_destructive: true"
+    },
+    "registry_removing_unit_placements_requires_confirm_destructive_true": {
+      "message": "移除设备单元位置需要 confirm_destructive: true"
+    },
+    "registry_removing_panel_components_requires_confirm_destructive_true": {
+      "message": "移除面板组件需要 confirm_destructive: true"
+    },
+    "registry_request_exceeds_1_mib": {
+      "message": "请求超过 1 MiB"
+    },
+    "registry_request_receipt_refers_to_a_future_revision": {
+      "message": "请求回执引用未来修订号"
+    },
+    "registry_table_html_cannot_be_empty": {
+      "message": "表格 HTML 不能为空"
+    },
+    "registry_this_unit_type_requires_mounting_ears": {
+      "message": "此设备单元类型需要安装耳"
+    },
+    "registry_two_rows_require_step_1": {
+      "message": "两行需要步长为 1"
+    },
+    "registry_type_mismatch_value": {
+      "message": "类型不匹配：{p1}"
+    },
+    "registry_unexpected_generic_dependency": {
+      "message": "意外的通用依赖项"
+    },
+    "registry_unit_size_must_be_1_4u": {
+      "message": "设备单元尺寸必须为 1–4U"
+    },
+    "registry_unit_type_change_requires_confirm_destructive_true": {
+      "message": "更改设备单元类型需要 confirm_destructive: true"
+    },
+    "registry_unknown_id_category_prefix_value": {
+      "message": "未知 ID 类别前缀：{p1}"
+    },
+    "registry_unknown_component_id_value": {
+      "message": "未知组件 ID：{p1}"
+    },
+    "registry_unknown_component_category_value": {
+      "message": "未知组件类别：{p1}"
+    },
+    "registry_unknown_import_alias_value": {
+      "message": "未知导入别名：{p1}"
+    },
+    "registry_unknown_mutation": {
+      "message": "未知修改操作"
+    },
+    "registry_unknown_operation_field": {
+      "message": "未知操作字段"
+    },
+    "registry_unknown_query_export_field": {
+      "message": "未知查询/导出字段"
+    },
+    "registry_unknown_type_filter": {
+      "message": "未知类型筛选器"
+    },
+    "registry_unknown_type_value_value": {
+      "message": "未知类型：{p1}/{p2}"
+    },
+    "registry_unsupported_registry_format": {
+      "message": "不受支持的注册表格式"
+    },
+    "registry_unsupported_type_for_value_value": {
+      "message": "{p1} 的类型不受支持：{p2}"
+    },
+    "registry_wrong_category_for_value": {
+      "message": "{p1} 的类别错误"
+    },
+    "registry_yaml_aliases_are_not_supported_use_registry_aliases_in_reference_fields": {
+      "message": "不支持 YAML 别名；请在引用字段中使用注册表 @aliases"
+    },
+    "registry_yaml_input_must_be_text_of_at_most_1_mib": {
+      "message": "YAML 输入必须为不超过 1 MiB 的文本"
+    },
+    "registry_yaml_mapping_keys_must_be_strings": {
+      "message": "YAML 映射键必须为字符串"
+    },
+    "registry_zero_is_reserved_for_declared_generic_types": {
+      "message": "零保留给已声明的通用类型"
+    },
+    "registry_confirm_destructive_must_be_boolean": {
+      "message": "confirm_destructive 必须为布尔值"
+    },
+    "registry_expected_revision_must_be_a_nonnegative_integer": {
+      "message": "expected_revision 必须为非负整数"
+    },
+    "registry_include_generic_must_be_boolean": {
+      "message": "include_generic 必须为布尔值"
+    },
+    "registry_items_must_contain_1_to_1000_records": {
+      "message": "items 必须包含 1 至 1000 条记录"
+    },
+    "registry_parent_unit_id_must_match_authoritative_unit_placement": {
+      "message": "parent_unit_id 必须与权威设备单元位置匹配"
+    },
+    "registry_record_must_be_a_mapping": {
+      "message": "record 必须为映射"
+    },
+    "registry_request_id_already_used_for_different_input": {
+      "message": "request_id 已用于不同输入"
+    },
+    "registry_screw_pairs_length_must_match_mounting_ear_holes": {
+      "message": "screw_pairs 长度必须与安装耳孔数匹配"
+    },
+    "registry_value_already_belongs_to_a_unit": {
+      "message": "{p1} 已属于设备单元"
+    },
+    "registry_value_conflicts_with_type": {
+      "message": "{p1} 与类型冲突"
+    },
+    "registry_value_exceeds_value_capacity": {
+      "message": "{p1} 超出 {p2} 的容量"
+    },
+    "registry_value_exceeds_value_content_bounds": {
+      "message": "{p1} 超出 {p2} 的内容边界"
+    },
+    "registry_value_is_already_installed_in_a_rack": {
+      "message": "{p1} 已安装在机架中"
+    },
+    "registry_value_is_assigned_by_the_registry": {
+      "message": "{p1} 由注册表分配"
+    },
+    "registry_value_must_match_unit_u_size": {
+      "message": "{p1} 必须与设备单元的 U 尺寸匹配"
+    },
+    "registry_value_overlaps_another_component_in_value": {
+      "message": "{p1} 与 {p2} 中的另一组件重叠"
+    },
+    "registry_value_above_maximum": {
+      "message": "{p1}：高于最大值"
+    },
+    "registry_value_below_minimum": {
+      "message": "{p1}：低于最小值"
+    },
+    "registry_value_circular_reference": {
+      "message": "{p1}：循环引用"
+    },
+    "registry_value_duplicate_reference_to_value": {
+      "message": "{p1}：重复引用 {p2}"
+    },
+    "registry_value_expected_number": {
+      "message": "{p1}：需要数字"
+    },
+    "registry_value_expected_object": {
+      "message": "{p1}：需要对象"
+    },
+    "registry_value_expected_value": {
+      "message": "{p1}：需要 {p2}"
+    },
+    "registry_value_generic_reference_not_permitted": {
+      "message": "{p1}：不允许通用引用"
+    },
+    "registry_value_incompatible_ethernet_port_type": {
+      "message": "{p1}：以太网端口类型不兼容"
+    },
+    "registry_value_incompatible_reference_category_for_value": {
+      "message": "{p1}：{p2} 的引用类别不兼容"
+    },
+    "registry_value_incompatible_reference_type_for_value": {
+      "message": "{p1}：{p2} 的引用类型不兼容"
+    },
+    "registry_value_invalid_unicode_surrogate": {
+      "message": "{p1}：Unicode 代理项无效"
+    },
+    "registry_value_invalid_format": {
+      "message": "{p1}：格式无效"
+    },
+    "registry_value_missing_required_field_value": {
+      "message": "{p1}：缺少必填字段 {p2}"
+    },
+    "registry_value_no_length": {
+      "message": "{p1}：无长度"
+    },
+    "registry_value_not_a_json_value": {
+      "message": "{p1}：不是 JSON 值"
+    },
+    "registry_value_number_must_be_finite": {
+      "message": "{p1}：数字必须为有限值"
+    },
+    "registry_value_object_keys_must_be_strings": {
+      "message": "{p1}：对象键必须为字符串"
+    },
+    "registry_value_record_is_not_canonical": {
+      "message": "{p1}：记录不符合规范"
+    },
+    "registry_value_self_reference_not_permitted": {
+      "message": "{p1}：不允许自引用"
+    },
+    "registry_value_too_long": {
+      "message": "{p1}：过长"
+    },
+    "registry_value_too_short": {
+      "message": "{p1}：过短"
+    },
+    "registry_value_unknown_field_value": {
+      "message": "{p1}：未知字段 {p2}"
+    },
+    "registry_value_unknown_format_value": {
+      "message": "{p1}：未知格式 {p2}"
+    },
+    "registry_value_unknown_schema_type_value": {
+      "message": "{p1}：未知架构类型 {p2}"
+    },
+    "registry_value_value_not_in_allowed_enumeration": {
+      "message": "{p1}：值不在允许的枚举中"
+    }
+  },
+  "selector": {
+    "component_category": {
+      "options": {
+        "ethernet_ports": "以太网端口",
+        "clusters": "端口组",
+        "panels": "面板",
+        "units": "设备单元",
+        "racks": "机架"
+      }
+    }
+  }
+}
