@@ -1,5 +1,13 @@
 # Changelog
 
+## Registry 0.8.0 / Localization 2.0.0
+
+- Independent BCP 47 frontend and HA-native catalogs; automatic per-user helper precedence, nested-card inheritance and regional/English fallback.
+- Localize registry errors, native action labels and descriptions; preserve English diagnostics.
+- Remove unused manufacturer-specific polling, obsolete translation terms and outdated references.
+- Add GPLv3 software license, CC BY 4.0 artwork attribution and inactive funding configuration.
+- Correct resource versions and extend localization regression tests.
+
 ## Ethernet Port 2.3
 
 - Remove the obsolete registry WebSocket client and switch-ID subscription path; retain the current definition adapter, VLAN colors and optional palette.

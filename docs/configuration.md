@@ -14,7 +14,7 @@ Example dashboard card:
 ```yaml
 type: custom:rackcardstudio-cluster
 cluster_id: cid_swi_1
-language: en
+language: auto
 ```
 
 Use the ID returned when the cluster was created. Cluster appearance, position assignments, descriptions and passive connector properties belong to the cluster record. Active hardware associations belong to the Ethernet Port Definition, which is managed through YAML actions. Long-press an occupied cluster position to edit its configuration.
@@ -28,3 +28,5 @@ Use YAML actions to register full-height Table, Card and Media panels. Reference
 ## Units and Racks
 
 Use registry YAML actions to create Units and place them in Racks. The dashboard selects `type: custom:rackcardstudio-unit` with `unit_id`, or `type: custom:rackcardstudio-rack` with `rack_id`. See [Unit Cards](unit-card.md), [Rack Cards](rack-card.md), [registry example](../examples/unit-rack-registry.yaml) and [portable sharing](equipment-library.md).
+
+See [language preferences and translation contributions](translations.md) for automatic selection, optional user helpers and regional fallback.

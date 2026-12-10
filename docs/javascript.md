@@ -4,16 +4,16 @@ RackCardStudio JavaScript components and active/passive graphics configuration.
 
 | File | Version | Responsibility |
 |---|---|---|
-| `ethernet-port.js` | 2.3 | Active RJ45/SFP SVG renderer, runtime state model, CSS zones, speed/activity and PoE animation, Registry definition adapter and independent zone overrides. |
-| `ethernet-port-popup.js` | 1.6 | Port information dialogs, groups/tabs and shared popup rendering. |
-| `ethernet-port-translations.js` | 1.8 | Shared English and Spanish translation lookup. |
-| `ethernet-network-cluster.js` | 1.8 | Independent active and passive cluster layout, port rendering, numbering, descriptions and interactions. |
-| `rackcardstudio-cluster-config.js` | 0.3.0 | Shared compact Per Cluster and Per Port configuration popup. |
+| `ethernet-port.js` | 2.4 | Active RJ45/SFP SVG renderer, runtime state model, CSS zones, speed/activity and PoE animation, Registry definition adapter and independent zone overrides. |
+| `ethernet-port-popup.js` | 1.7 | Port information dialogs, groups/tabs and shared popup rendering. |
+| `rackcardstudio-translations.js` | 2.0.0 | Shared BCP 47 language resolution and translation catalogs. |
+| `ethernet-network-cluster.js` | 1.9 | Independent active and passive cluster layout, port rendering, numbering, descriptions and interactions. |
+| `rackcardstudio-cluster-config.js` | 0.4.0 | Shared compact Per Cluster and Per Port configuration popup. |
 | `rackcardstudio-registry.js` | 0.3.0 | Shared registry actions, scoped component views and revision subscriptions. |
 | `rackcardstudio-icons.js` | 0.4.0 | All 58 original and new SVGs, project-local rackcardstudio: lookup; full SVG markup preserves CSS variables. |
-| `rackcardstudio-panel.js` | 0.2.1 | Full-height table, HA card and media panels with fixed component rectangles and live registry updates. |
-| `rackcardstudio-unit.js` | 0.2.0 | Fixed equipment composition, ears, shelf, blank, cable, KVM and drawer graphics. |
-| `rackcardstudio-rack.js` | 0.2.0 | Rack frame, posts, placements, mounting hardware and inherited BG. |
+| `rackcardstudio-panel.js` | 0.3.0 | Full-height table, HA card and media panels with fixed component rectangles and live registry updates. |
+| `rackcardstudio-unit.js` | 0.3.0 | Fixed equipment composition, ears, shelf, blank, cable, KVM and drawer graphics. |
+| `rackcardstudio-rack.js` | 0.3.0 | Rack frame, posts, placements, mounting hardware and inherited BG. |
 
 See [Rack and Unit graphics](rack-graphics.md) for the physical graphics color mapping. Cluster and Panel backgrounds default to black; explicit transparency inherits the rack BG when mounted.
 
@@ -115,3 +115,5 @@ Tagged VLAN marker: `#003366`. In registry mode, connected copper PoE delivery u
 The full SVG markup in `rackcardstudio-icons.js` is looked up by the project-local `rackcardstudio:` namespace. The cluster renderer sets `--connector-outline` (default `#666666`) and `--connector-bg` (default `#FFFFFF`) independently. The configuration popup changes these properties and the optional plain-text information for each existing passive port, stored in its cluster registry record. USB-C uses the same symmetrical SVG for either orientation. The namespace is internal to RackCardStudio, not registered as a native HA icon provider.
 
 See [Ethernet Port Definitions](ethernet-port.md) and [zone overrides](ethernet-port-graphics.md) for the registry-based configuration API.
+
+See [language preferences and translation contributions](translations.md) for automatic selection, optional user helpers and regional fallback.

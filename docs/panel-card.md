@@ -167,13 +167,15 @@ Use the returned ID in dashboard YAML:
 ```yaml
 type: custom:rackcardstudio-panel
 panel_id: panel_table_1
-language: en
+language: auto
 ```
 
-`language` is optional (`en` or `es`) for built-in display messages. User-authored table text, embedded card configuration, and media descriptions are preserved. See [panel registry examples](../examples/panel-registry.yaml) for all three types and [panel dashboard examples](../examples/panel-cards.yaml) for standalone use. If using the example media panel, copy `examples/media/active-port-activity.gif` to `/config/www/rackcardstudio-example.gif`.
+`language` is optional (BCP 47 tag or `auto`) for built-in display messages. User-authored table text, embedded card configuration, and media descriptions are preserved. See [panel registry examples](../examples/panel-registry.yaml) for all three types and [panel dashboard examples](../examples/panel-cards.yaml) for standalone use. If using the example media panel, copy `examples/media/active-port-activity.gif` to `/config/www/rackcardstudio-example.gif`.
 
 Query and export using `category: panels`, optionally `type: table`, `card` or `media`, or an individual `id`. Use the existing `update`, `replace`, and `delete` actions. A supplied `components` list replaces the previous list. Removing components or changing panel type requires `confirm_destructive: true`. A type change must supply the replacement `components` list and retains the numeric part of the panel ID; update any external dashboard YAML references to the new ID. Invalid geometry or content causes the entire registry transaction to fail.
 
 Panels refresh when the registry revision changes; table bindings and embedded cards also update with HA state changes. The scoped view omits table entity bindings the requesting HA user cannot read. Literal table markup, embedded card configuration and media paths are display metadata accessible to authenticated viewers; they must not contain secrets. Embedded cards use the viewer's HA permissions for entity states and service actions. See [registry operations](registry/operations.md) and [catalog](registry/catalog.md).
 
 Panel backgrounds default to black. An explicitly transparent background inherits Rack BG when mounted; an explicit hex color remains unchanged. Default table text uses contrasting foreground colors; embedded HA cards retain their own styling.
+
+See [language preferences and translation contributions](translations.md) for automatic selection, optional user helpers and regional fallback.

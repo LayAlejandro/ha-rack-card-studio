@@ -1,6 +1,7 @@
 """Physical cluster constraints and destructive layout changes."""
 from copy import deepcopy
 from .validation import require
+from .messages import message
 
 CONNECTORS = ('rj45', 'sfp', 'db9', 'usb-a', 'usb-c', 'usb-mini-b', 'usb-micro-b')
 LIMITS = {'swi': 16, 'pp': 32, 'con': 2}
@@ -13,7 +14,7 @@ def coord(row, column):
 def grid(record):
     rows, cols = record['rows'], record['columns']
     require(type(rows) is int and 1 <= rows <= 2 and type(cols) is int and 1 <= cols <= 32,
-            'Invalid cluster dimensions')
+            message('registry_invalid_cluster_dimensions'))
     return [coord(r, c) for r in range(1, rows + 1) for c in range(1, cols + 1)]
 
 
@@ -36,17 +37,17 @@ def numbers(record):
 def normalize(record, type_code, common):
     medium = record['port_type']
     limit = 8 if type_code == 'swi' and medium == 'sfp' else LIMITS[type_code]
-    require(record['columns'] <= limit, f'Maximum columns: {limit}')
-    require(record['rows'] == 1 or record['step'] == 1, 'Two rows require step 1')
+    require(record['columns'] <= limit, message('registry_maximum_columns_value', p1=limit))
+    require(record['rows'] == 1 or record['step'] == 1, message('registry_two_rows_require_step_1'))
     keys = grid(record)
     empty = record.get('empty_positions', [])
-    require(len(empty) == len(set(empty)) and set(empty) <= set(keys), 'Invalid empty positions')
+    require(len(empty) == len(set(empty)) and set(empty) <= set(keys), message('registry_invalid_empty_positions'))
     occupied = positions(record)
-    require(bool(occupied), 'At least one occupied position is required')
-    require(max(numbers(record).values()) <= 999, 'Port numbering exceeds 999')
-    require(set(record['ports']) <= set(occupied), 'Port data outside occupied positions')
+    require(bool(occupied), message('registry_at_least_one_occupied_position_is_required'))
+    require(max(numbers(record).values()) <= 999, message('registry_port_numbering_exceeds_999'))
+    require(set(record['ports']) <= set(occupied), message('registry_port_data_outside_occupied_positions'))
     require(record['border_width'] + record['padding_inside'] + record['padding_outside'] == 5,
-            'Border width and padding must total 5 px per side.')
+            message('registry_border_width_and_padding_must_total_5_px_per_side'))
     record['border_color'] = record['border_color'].upper()
     if record['background_color'] != 'transparent':
         record['background_color'] = record['background_color'].upper()
@@ -56,7 +57,7 @@ def normalize(record, type_code, common):
         port = {'description': '', **supplied}
         if type_code == 'swi':
             identifier = port.setdefault('port_id', f'epc_{medium}_0')
-            require(identifier.startswith(f'epc_{medium}_'), f'{key}: incompatible Ethernet port type')
+            require(identifier.startswith(f'epc_{medium}_'), message('registry_value_incompatible_ethernet_port_type', p1=key))
         else:
             port = {'outline':'#666666', 'bg':'#FFFFFF', 'information':'', **port}
             for field in ('outline','bg'):
@@ -87,7 +88,7 @@ def prepare_edit(old, record, supplied, old_type, new_type, operation, confirmed
     occupied = set(positions(candidate))
     removed = set(old['ports']) - occupied
     destructive = changed or candidate['rows'] < old['rows'] or candidate['columns'] < old['columns'] or bool(removed)
-    require(not destructive or confirmed, 'Cluster layout/type change requires confirm_destructive: true; removed/incompatible port data will be deleted')
+    require(not destructive or confirmed, message('registry_cluster_layout_type_change_requires_confirm_destructive_true_removed_incompatible_port_data_will_be_deleted'))
     if operation == 'update' and 'ports' not in supplied:
         # Existing physical position data survives only while that position and its fields remain compatible.
         ports = {}

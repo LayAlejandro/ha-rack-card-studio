@@ -1,9 +1,10 @@
-// RackCardStudio Cluster Card v1.8. One independent physical cluster.
+import './rackcardstudio-translations.js?v=2.0.0';
+// RackCardStudio Cluster Card v1.9. One independent physical cluster.
 // Registry is authoritative; YAML supplies persistent cluster_id and language.
 import { RackCardStudioIcons } from "./rackcardstudio-icons.js?v=0.4.0";
 import { registryClient, contrastColor } from "./rackcardstudio-registry.js?v=0.3.0";
-import { ClusterConfiguration } from "./rackcardstudio-cluster-config.js?v=0.3.0";
-const tr=(s,l)=>globalThis.EthernetPortTranslations?.translate(s,l)??s;
+import { ClusterConfiguration } from "./rackcardstudio-cluster-config.js?v=0.4.0";
+const tr=(s,l)=>globalThis.RackCardStudioTranslations?.translate(s,l)??s;
 const pad=(n,d=2)=>String(n).padStart(d,'0');
 const coord=(r,c)=>`R${pad(r)}C${pad(c)}`;
 function occupied(c,r,col){return !(c.empty_positions??[]).includes(coord(r,col))&&(!c.staggering||c.staggering==='none'||(r+col)%2===(c.staggering==='staggered_use'?0:1));}
@@ -40,9 +41,11 @@ function portHold(node,open){
 }
 class EthernetNetworkCluster extends HTMLElement{
  constructor(){super();this.attachShadow({mode:'open'});this.content=document.createElement('div');this.shadowRoot.append(this.content);this.graphics=[];this.holds=[];this.generation=0;this.signature=null;}
- setConfig(config){if(!clusterId(config?.cluster_id))throw Error('A canonical cluster_id is required (cid_swi_N, cid_pp_N or cid_con_N).');if(config.language!==undefined&&!['en','es'].includes(config.language))throw Error('language must be en or es');this.config={...config};this.currentId=config.cluster_id;this.signature=null;this.stop?.();this.stop=null;this.client=null;this.editor?.close();this.connect();}
- set hass(h){this._hass=h;this.connect();for(const graphic of this.graphics)graphic.hass=h;}
- connectedCallback(){this.connect();}
+ setConfig(config){if(!clusterId(config?.cluster_id))throw Error('A canonical cluster_id is required (cid_swi_N, cid_pp_N or cid_con_N).');if(globalThis.RackCardStudioTranslations?.validate(config.language)===false)throw Error('Language must be a BCP 47 tag or auto.');this.config={...config};this.localeRequest=null;this.currentId=config.cluster_id;this.signature=null;this.stop?.();this.stop=null;this.client=null;this.editor?.close();this.updateLanguage();this.connect();}
+ set hass(h){this._hass=h;this.updateLanguage();this.connect();for(const graphic of this.graphics)graphic.hass=h;}
+ setInheritedLanguage(language){this.inheritedLanguage=language;this.updateLanguage();}
+ updateLanguage(){globalThis.RackCardStudioTranslations?.watch(this,this._hass,language=>{if(!this.isConnected)return;if(this.editor?.dialog?.open)this.editor.setLanguage(language);for(const entry of this.portPresentations??[]){const title=`${tr('Port',language)} ${entry.number}`;if(entry.passive)entry.graphic.setAttribute('aria-label',title);else entry.graphic.setLanguage(language,title);}if(this.passiveDialog?.open)this.passiveDialog.setLanguage(language,`${tr('Port',language)} ${this.passiveNumber}`);if(this.lastError?.node.isConnected)globalThis.RackCardStudioTranslations.showError(this.lastError.node,this.lastError.error,language,this._hass);});}
+ connectedCallback(){this.updateLanguage();this.connect();}
  disconnectedCallback(){this.generation++;this.stop?.();this.stop=null;this.client=null;this.editor?.close();this.passiveDialog?.close();this.holds.forEach(clear=>clear());this.holds=[];this.graphics=[];this.signature=null;this.content.replaceChildren();}
  getCardSize(){return this.cluster?.rows??1;}
  connect(){if(!this.isConnected||!this.config||!this._hass?.connection)return;const client=registryClient(this._hass);if(this.client===client)return;this.stop?.();this.client=client;this.stop=client.watch(()=>this.refresh());this.refresh();}
@@ -61,25 +64,25 @@ class EthernetNetworkCluster extends HTMLElement{
     this.snapshot={cluster,definitions,revision,unit};this.renderSnapshot(this.snapshot);return;
    }
    throw Error('Registry changed during loading. Reload the card.');
-  }catch(e){if(generation===this.generation&&this.isConnected)this.showError(e.message??String(e));}
+  }catch(e){if(generation===this.generation&&this.isConnected)this.showError(e);}
  }
- showError(message){this.signature=null;this.graphics=[];this.holds.forEach(clear=>clear());this.holds=[];const box=document.createElement('div');box.style.cssText='color:var(--error-color,#f00);font-size:12px;padding:4px;white-space:normal';box.setAttribute('role','alert');box.textContent=message;this.content.replaceChildren(box);}
+ showError(message){this.signature=null;this.graphics=[];this.holds.forEach(clear=>clear());this.holds=[];const box=document.createElement('div');box.style.cssText='color:var(--error-color,#f00);font-size:12px;padding:4px;white-space:normal';box.setAttribute('role','alert');globalThis.RackCardStudioTranslations.showError(box,message,this.localeLanguage,this._hass);this.lastError={node:box,error:message};this.content.replaceChildren(box);}
  openConfiguration(position=null){
   if(this._hass?.user?.is_admin!==true||!this.snapshot)return;
   if(this.editor?.dialog?.open)return;
-  this.editor=new ClusterConfiguration({host:this.shadowRoot,client:this.client,snapshot:this.snapshot,language:this.config.language??'en',position,onSaved:id=>{this.currentId=id;this.refresh();}});
+  this.editor=new ClusterConfiguration({host:this.shadowRoot,client:this.client,snapshot:this.snapshot,language:this.localeLanguage??'en',position,onSaved:id=>{this.currentId=id;this.refresh();}});
   this.editor.open();
  }
  renderSnapshot({cluster:c,definitions,unit}){
   const signature=JSON.stringify([c,definitions,unit,this.config]);if(signature===this.signature)return;
   const passive=c.cluster_type!=='swi',tag=c.port_type==='sfp'?'sfp-port-graphic':'rj45-port-graphic';
   if(!passive&&(!customElements.get(tag)||!globalThis.RackCardStudioEthernetPorts))throw Error('Ethernet port graphics module is not loaded.');
-  const language=this.config.language??'en',byId=new Map(definitions.map(p=>[p.port_id,p]));
+  const language=this.localeLanguage??'en',byId=new Map(definitions.map(p=>[p.port_id,p]));
   const style=document.createElement('style');style.textContent=`:host{display:block;width:100%;min-width:0;box-sizing:border-box}.viewport{max-width:100%;overflow-x:auto;box-sizing:border-box}.outer{width:max-content;margin-inline:auto;box-sizing:border-box}.cluster{width:max-content;box-sizing:border-box;display:grid;align-items:start;justify-items:stretch}.port-stack{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:52px;width:52px;justify-self:center;gap:1px;box-sizing:border-box}.label{font:inherit;font-size:9px;font-weight:bold;text-align:center;white-space:nowrap;line-height:9px;height:9px;flex:0 0 9px;width:52px;display:block;margin:0;padding:0;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}.port-stack:focus-visible{outline:2px solid var(--primary-color);outline-offset:1px}`;
   const viewport=document.createElement('div');viewport.className='viewport';const outer=document.createElement('div');outer.className='outer';outer.style.padding=`${c.padding_outside}px`;const dimensions=clusterDimensions(c,this.config.reserve_number_rows??[]);outer.style.width=`${dimensions.width}px`;outer.style.height=`${dimensions.height}px`;
   const grid=document.createElement('div');grid.className='cluster';grid.style.gridTemplateColumns=`repeat(${c.columns},52px)`;grid.style.gridTemplateRows=`${Array.from({length:c.rows},(_,i)=>`${rowHeight(c,c.cluster_type==='con'&&(this.config.reserve_number_rows??[]).includes(i+1))}px`).join(' ')}`;grid.style.gap=`${c.padding_between_ports}px`;grid.style.padding=`${c.padding_inside+(c.show_border?0:c.border_width)}px`;grid.style.border=c.show_border?`${c.border_width}px solid ${c.border_color}`:'none';grid.style.borderRadius=c.show_border?`${c.border_radius}px`:'0';grid.style.backgroundColor=(c.background_color??'#000000')==='transparent'?'var(--rcs-rack-bg, transparent)':(c.background_color??'#000000');grid.style.color=c.background_color==='transparent'?'var(--rcs-rack-text, inherit)':contrastColor(c.background_color??'#000000');
   this.passiveDialog?.close();this.holds.forEach(clear=>clear());this.holds=[];
-  const graphics=[];
+  const graphics=[],presentations=[];
   for(let r=1;r<=c.rows;r++)for(let col=1;col<=c.columns;col++){
    const key=coord(r,col);if(!occupied(c,r,col)){const blank=document.createElement('div');blank.style.cssText='width:52px;min-height:52px';blank.style.gridRow=String(r);blank.style.gridColumn=String(col);grid.append(blank);continue;}
    const port=c.ports[key];if(!port)throw Error(`Missing cluster position: ${key}`);
@@ -88,12 +91,13 @@ class EthernetNetworkCluster extends HTMLElement{
    let graphic;
    if(passive){
     graphic=passiveGraphic(c.cluster_type==='con'?port.connector:'rj45',orientation,port);
-    if(port.information){graphic.tabIndex=0;graphic.setAttribute('role','button');graphic.setAttribute('aria-label',`${tr('Port',language)} ${pad(number,c.port_number_digits)}`);graphic.style.cursor='pointer';const open=()=>{if(!this.passiveDialog?.open&&!this.editor?.dialog?.open)this.passiveDialog=infoPopup(this.shadowRoot,`${tr('Port',language)} ${pad(number,c.port_number_digits)}`,port.information,language);};graphic.onclick=open;graphic.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};}
+    if(port.information){graphic.tabIndex=0;graphic.setAttribute('role','button');graphic.setAttribute('aria-label',`${tr('Port',language)} ${pad(number,c.port_number_digits)}`);graphic.style.cursor='pointer';const open=()=>{if(!this.passiveDialog?.open&&!this.editor?.dialog?.open){const l=this.localeLanguage??'en';this.passiveNumber=pad(number,c.port_number_digits);this.passiveDialog=infoPopup(this.shadowRoot,`${tr('Port',l)} ${this.passiveNumber}`,port.information,l);}};graphic.onclick=open;graphic.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};}
    }else{
     const definition=byId.get(port.port_id)??genericDefinition(c.port_type);graphic=document.createElement(tag);
     const options=globalThis.RackCardStudioEthernetPorts.options(definition,{port:number,orientation,language,registry_switch:unit,popup:true,title:`${tr('Port',language)} ${pad(number,c.port_number_digits)}`});
     graphic.setConfig(options);graphic.hass=this._hass;graphics.push(graphic);
    }
+   if(!passive||port.information)presentations.push({graphic,passive,number:pad(number,c.port_number_digits)});
    if(this._hass?.user?.is_admin===true){stack.tabIndex=0;this.holds.push(portHold(stack,()=>this.openConfiguration(key)));}
    for(const element of (r===1?c.top_row_order:c.bottom_row_order)){
     if(element==='graphic'){stack.append(graphic);continue;}
@@ -104,7 +108,7 @@ class EthernetNetworkCluster extends HTMLElement{
    }
    grid.append(stack);
   }
-  outer.append(grid);viewport.append(outer);this.cluster=c;this.graphics=graphics;this.signature=signature;this.content.replaceChildren(style,viewport);
+  outer.append(grid);viewport.append(outer);this.cluster=c;this.graphics=graphics;this.portPresentations=presentations;this.lastError=null;this.signature=signature;this.content.replaceChildren(style,viewport);
  }
 }
 if(!customElements.get('rackcardstudio-cluster'))customElements.define('rackcardstudio-cluster',EthernetNetworkCluster);

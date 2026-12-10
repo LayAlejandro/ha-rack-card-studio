@@ -6,22 +6,22 @@ views:
     cards:
       - type: custom:rackcardstudio-rack
         rack_id: rack_bottom_1
-        language: en
+        language: auto
   - title: Unit examples
     path: unit-examples
     cards:
       - type: custom:rackcardstudio-unit
         unit_id: unit_equip_1
-        language: en
+        language: auto
       - type: custom:rackcardstudio-unit
         unit_id: unit_cable_2
-        language: en
+        language: auto
       - type: custom:rackcardstudio-unit
         unit_id: unit_blank_3
-        language: en
+        language: auto
       - type: custom:rackcardstudio-unit
         unit_id: unit_shelf_4
-        language: en
+        language: auto
       - type: custom:rackcardstudio-unit
         unit_id: unit_blank_5
-        language: en
+        language: auto

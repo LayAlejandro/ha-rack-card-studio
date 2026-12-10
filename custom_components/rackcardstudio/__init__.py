@@ -13,6 +13,7 @@ async def async_setup(hass, config):
     from homeassistant.auth.permissions.const import POLICY_READ
     from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
     from homeassistant.helpers.service import async_register_admin_service
+    from .registry.messages import message, error_details
     from .registry.storage import RegistryStore, StorageError, DurabilityError
     from .registry.operations import RegistryOperations
     from .registry.validation import ValidationError, require
@@ -33,15 +34,15 @@ async def async_setup(hass, config):
 
     def dispatch(operation, data):
         if operation == 'export_unit':
-            require(set(data) == {'id'}, 'Provide a Unit ID')
+            require(set(data) == {'id'}, message('registry_provide_a_unit_id'))
             return registry.export_unit(data['id'])
         if operation in ('query', 'export'):
-            require(set(data) <= {'category','type','id','include_generic'}, 'Unknown query/export field')
+            require(set(data) <= {'category','type','id','include_generic'}, message('registry_unknown_query_export_field'))
             filters = { {'type':'type_code','id':'identifier'}.get(k,k): v for k,v in data.items() }
             return getattr(registry, operation)(**filters)
-        require(set(data) <= {'request_id','items','yaml','expected_revision'}, 'Unknown operation field')
+        require(set(data) <= {'request_id','items','yaml','expected_revision'}, message('registry_unknown_operation_field'))
         require('request_id' in data and ('items' in data) != ('yaml' in data),
-                'Provide request_id and exactly one of items or yaml')
+                message('registry_provide_request_id_and_exactly_one_of_items_or_yaml'))
         items = data['items'] if 'items' in data else load_items(data['yaml'])
         return registry.execute(operation, request_id=data['request_id'], items=items,
                                 expected_revision=data.get('expected_revision'))
@@ -51,11 +52,14 @@ async def async_setup(hass, config):
             try:
                 result = await hass.async_add_executor_job(partial(dispatch, operation, dict(call.data)))
             except DurabilityError as exc:
-                raise HomeAssistantError(str(exc)) from exc
+                _LOGGER.error('Registry operation failed: %s', exc)
+                raise HomeAssistantError(**error_details(exc, 'registry_failure')) from exc
             except StorageError as exc:
-                raise HomeAssistantError(str(exc)) from exc
+                _LOGGER.error('Registry operation failed: %s', exc)
+                raise HomeAssistantError(**error_details(exc, 'registry_failure')) from exc
             except (ValidationError, ValueError, TypeError, RecursionError) as exc:
-                raise ServiceValidationError(str(exc)) from exc
+                _LOGGER.warning('Invalid registry request: %s', exc)
+                raise ServiceValidationError(**error_details(exc)) from exc
             if operation not in ('query','export','export_unit') and not result['replayed']:
                 hass.bus.async_fire('rackcardstudio_registry_changed', {'revision':result['revision']}, context=call.context)
             return result if call.return_response else None
@@ -74,7 +78,10 @@ async def async_setup(hass, config):
             result = component_view(state, registry.schemas, msg['component_id'],
                                     lambda entity: user.is_admin or user.permissions.check_entity(entity, POLICY_READ))
         except (StorageError, ValidationError, ValueError, TypeError) as exc:
-            connection.send_error(msg['id'], 'invalid_config', str(exc))
+            _LOGGER.warning('Registry view failed: %s', exc)
+            details = error_details(exc, 'registry_failure' if isinstance(exc, StorageError) else 'invalid_request')
+            safe_message = str(exc) if not isinstance(exc, StorageError) else 'Registry view unavailable'
+            connection.send_error(msg['id'], 'invalid_config', safe_message, **details)
             return
         connection.send_result(msg['id'], result)
 

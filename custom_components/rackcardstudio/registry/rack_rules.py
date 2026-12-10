@@ -2,6 +2,7 @@
 from copy import deepcopy
 from .catalog import lookup
 from .validation import require
+from .messages import message
 
 
 def normalize(record, type_code, common):
@@ -14,7 +15,7 @@ def prepare_edit(old, record, supplied, old_type, new_type, operation, confirmed
     if old_type != new_type and operation == 'update':
         record = {k:v for k,v in record.items() if k in rule['properties'] or k in supplied}
     if set(x['unit_id'] for x in old['units']) - set(x['unit_id'] for x in record.get('units', [])):
-        require(confirmed, 'Removing Rack placements requires confirm_destructive: true')
+        require(confirmed, message('registry_removing_rack_placements_requires_confirm_destructive_true'))
     # Starting U is the lowest numeric slot in either numbering direction.
     return record
 
@@ -27,12 +28,12 @@ def validate_layouts(state, schemas):
         occupied = set()
         for placement in rack['units']:
             unit = lookup(state, schemas.common, placement['unit_id'])
-            require(unit['unit_id'] not in owners, f"{unit['unit_id']} is already installed in a Rack")
+            require(unit['unit_id'] not in owners, message('registry_value_is_already_installed_in_a_rack', p1=unit['unit_id']))
             owners.add(unit['unit_id'])
             start = placement['start_u']
             slots = set(range(start, start + unit['unit_size']))
-            require(max(slots) <= rack['rack_size'], f"{unit['unit_id']} exceeds {rack_id} capacity")
-            require(not occupied.intersection(slots), f'Overlapping Unit placements in {rack_id}')
+            require(max(slots) <= rack['rack_size'], message('registry_value_exceeds_value_capacity', p1=unit['unit_id'], p2=rack_id))
+            require(not occupied.intersection(slots), message('registry_overlapping_unit_placements_in_value', p1=rack_id))
             occupied.update(slots)
 
 

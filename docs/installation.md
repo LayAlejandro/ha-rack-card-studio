@@ -1,5 +1,7 @@
 # Installation
 
+Requires Home Assistant 2026.12 or later.
+
 ## Registry
 
 1. Copy `custom_components/rackcardstudio/` into `/config/custom_components/rackcardstudio/`.
@@ -18,19 +20,21 @@ Copy these files into `/config/www/`. Add the following seven as JavaScript modu
 
 | Resource | Version |
 |---|---|
-| `/local/ethernet-port-translations.js?v=1.8` | 1.8 |
-| `/local/ethernet-port-popup.js?v=1.6` | 1.6 |
-| `/local/ethernet-port.js?v=2.3` | 2.3 |
-| `/local/ethernet-network-cluster.js?v=1.8` | 1.8 |
-| `/local/rackcardstudio-panel.js?v=0.2.1` | 0.2.1 |
-| `/local/rackcardstudio-unit.js?v=0.2.0` | 0.2.0 |
-| `/local/rackcardstudio-rack.js?v=0.2.0` | 0.2.0 |
+| `/local/rackcardstudio-translations.js?v=2.0.0` | 2.0.0 |
+| `/local/ethernet-port-popup.js?v=1.7` | 1.7 |
+| `/local/ethernet-port.js?v=2.4` | 2.4 |
+| `/local/ethernet-network-cluster.js?v=1.9` | 1.9 |
+| `/local/rackcardstudio-panel.js?v=0.3.0` | 0.3.0 |
+| `/local/rackcardstudio-unit.js?v=0.3.0` | 0.3.0 |
+| `/local/rackcardstudio-rack.js?v=0.3.0` | 0.3.0 |
 
 The cards import their required shared modules automatically; copy them alongside the resource files without adding separate resource entries:
 
 - `rackcardstudio-icons.js` (0.4.0)
 - `rackcardstudio-registry.js` (0.3.0)
-- `rackcardstudio-cluster-config.js` (0.3.0)
+- `rackcardstudio-cluster-config.js` (0.4.0)
+
+Copy the entire `www/translations/` directory into `/config/www/translations/` so the shared module can load its JSON catalogs. See [language preferences](translations.md).
 
 Copy `rackcardstudio-placeholder.svg` to `/config/www/` for portable media placeholders.
 

@@ -1,11 +1,12 @@
-// RackCardStudio Panel Card v0.2.1. YAML registry definitions only.
+import './rackcardstudio-translations.js?v=2.0.0';
+// RackCardStudio Panel Card v0.3.0. YAML registry definitions only.
 import { registryClient, contrastColor } from './rackcardstudio-registry.js?v=0.3.0';
 import { RackCardStudioIcons } from './rackcardstudio-icons.js?v=0.4.0';
 
 const panelId=id=>typeof id==='string'&&/^panel_(table|card|media)_[1-9][0-9]*$/.test(id);
 const panelDimensions=p=>({width:p.width,height:168*p.unit_size-10,contentWidth:p.width-10,contentHeight:168*p.unit_size-20});
 const mediaFit=fit=>fit==='stretch'?'fill':fit;
-const tr=(s,language)=>globalThis.EthernetPortTranslations?.translate(s,language)??s;
+const tr=(s,language)=>globalThis.RackCardStudioTranslations?.translate(s,language)??s;
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o??{},k);
 const pixel=n=>`${n}px`;
 const bindingPattern=/\{\{\s*([a-z][a-z0-9_]{0,63})\s*\}\}/g;
@@ -15,7 +16,7 @@ function readBinding(binding,hass,language){
  if(!binding)return tr('Unavailable',language);
  const index=binding.entity.indexOf(':'),entity=index<0?binding.entity:binding.entity.slice(0,index),attribute=index<0?null:binding.entity.slice(index+1);
  const state=own(hass?.states,entity)?hass.states[entity]:null;
- if(!state||state.state==='unavailable'||state.state==='unknown')return state?.state??tr('Unavailable',language);
+ if(!state||state.state==='unavailable'||state.state==='unknown')return tr(state?.state??'Unavailable',language);
  const value=attribute===null?state.state:own(state.attributes,attribute)?state.attributes[attribute]:undefined;
  if(value===null||value===undefined)return tr('Unavailable',language);
  return typeof value==='object'?JSON.stringify(value):String(value);
@@ -54,8 +55,8 @@ function tableContent(component,language){
   parent.append(node);if(tag!=='rcs-icon'&&tag!=='ha-icon')for(const child of source.childNodes)clone(child,node);
  }
  for(const child of template.content.childNodes)clone(child,root);
- const update=hass=>{
-  const values=new Map();const value=key=>{if(!values.has(key))values.set(key,readBinding(own(component.bindings,key)?component.bindings[key]:null,hass,language));return values.get(key);};
+ const update=(hass,currentLanguage=language)=>{
+  const values=new Map();const value=key=>{if(!values.has(key))values.set(key,readBinding(own(component.bindings,key)?component.bindings[key]:null,hass,currentLanguage));return values.get(key);};
   for(const entry of textBindings){const next=entry.value.replace(bindingPattern,(_,key)=>value(key));if(entry.node.textContent!==next)entry.node.textContent=next;}
   for(const {node,key,property} of colorBindings){const next=bindingColor(own(component.bindings,key)?component.bindings[key]:null,value(key));if(node.style.getPropertyValue(property)!==next)node.style.setProperty(property,next);}
  };
@@ -71,17 +72,19 @@ function mediaContent(component){
 }
 class RackCardStudioPanel extends HTMLElement{
  constructor(){super();this.attachShadow({mode:'open'});this.viewport=document.createElement('div');this.viewport.style.cssText='display:block;max-width:100%;overflow:auto';this.shadowRoot.append(this.viewport);this.generation=0;this.renderGeneration=0;this.childrenCards=[];this.tableUpdates=[];this.signature=null;}
- setConfig(config){if(!panelId(config?.panel_id))throw Error('A canonical panel_id is required (panel_table_N, panel_card_N or panel_media_N).');if(config.language!==undefined&&!['en','es'].includes(config.language))throw Error('language must be en or es');this.config={...config};this.stop?.();this.stop=null;this.client=null;this.generation++;this.clear();this.connect();}
- set hass(hass){this._hass=hass;this.connect();for(const card of this.childrenCards)card.hass=hass;for(const update of this.tableUpdates)update(hass);}
- connectedCallback(){this.connect();}
+ setConfig(config){if(!panelId(config?.panel_id))throw Error('A canonical panel_id is required (panel_table_N, panel_card_N or panel_media_N).');if(globalThis.RackCardStudioTranslations?.validate(config.language)===false)throw Error('Language must be a BCP 47 tag or auto.');this.config={...config};this.localeRequest=null;this.stop?.();this.stop=null;this.client=null;this.generation++;this.clear();this.updateLanguage();this.connect();}
+ set hass(hass){this._hass=hass;this.updateLanguage();this.connect();for(const card of this.childrenCards)card.hass=hass;for(const update of this.tableUpdates)update(hass,this.localeLanguage??'en');}
+ setInheritedLanguage(language){this.inheritedLanguage=language;this.updateLanguage();}
+ updateLanguage(){globalThis.RackCardStudioTranslations?.watch(this,this._hass,language=>{for(const update of this.tableUpdates)update(this._hass,language);if(this.errors)for(const [parent,error] of this.errors)if(parent.isConnected)this.error(parent,error);});}
+ connectedCallback(){this.updateLanguage();this.connect();}
  disconnectedCallback(){this.generation++;this.stop?.();this.stop=null;this.client=null;this.clear();}
  getCardSize(){return this.panel?.unit_size??1;}
  connect(){if(!this.isConnected||!this.config||!this._hass?.connection)return;const client=registryClient(this._hass);if(client===this.client)return;this.stop?.();this.client=client;this.clear();this.stop=client.watch(()=>this.refresh());this.refresh();}
  async refresh(){const client=this.client,generation=++this.generation;if(!client)return;try{const snapshot=await client.view(this.config.panel_id);if(generation!==this.generation||!this.isConnected)return;const panel=snapshot.panel;if(panel?.panel_id!==this.config.panel_id)throw Error('Invalid panel view');this.panel=panel;const signature=JSON.stringify(panel);if(signature!==this.signature){this.clear();this.signature=signature;await this.renderPanel(panel);}}catch(error){if(generation===this.generation&&this.isConnected){this.clear();this.error(this.viewport,error);}}}
- clear(){this.renderGeneration++;this.signature=null;this.panel=null;this.childrenCards=[];this.tableUpdates=[];this.viewport.replaceChildren();}
- error(parent,error){const node=document.createElement('div');node.setAttribute('role','alert');node.style.cssText='color:var(--error-color,#f00);font-size:11px;overflow-wrap:anywhere';node.textContent=`${tr('Panel Error',this.config?.language??'en')}: ${error?.message??String(error)}`;parent.replaceChildren(node);}
+ clear(){this.renderGeneration++;this.signature=null;this.panel=null;this.childrenCards=[];this.tableUpdates=[];this.errors=new Map();this.viewport.replaceChildren();}
+ error(parent,error){(this.errors??=new Map()).set(parent,error);const node=document.createElement('div');node.setAttribute('role','alert');node.style.cssText='color:var(--error-color,#f00);font-size:11px;overflow-wrap:anywhere';globalThis.RackCardStudioTranslations.showError(node,error,this.localeLanguage,this._hass,undefined,`${tr('Panel Error',this.localeLanguage??'en')}: `);parent.replaceChildren(node);}
  async renderPanel(panel){
-  this.panel=panel;const generation=++this.renderGeneration,language=this.config.language??'en',size=panelDimensions(panel);
+  this.panel=panel;const generation=++this.renderGeneration,language=this.localeLanguage??'en',size=panelDimensions(panel);
   const outer=document.createElement('div');outer.style.cssText=`width:${pixel(size.width)};height:${pixel(size.height)};padding:${pixel(panel.padding_outside)};box-sizing:border-box;flex:none`;
   const frame=document.createElement('div'),border=panel.show_border?panel.border_width:0,padding=panel.padding_inside+(panel.show_border?0:panel.border_width);
   frame.style.cssText=`width:100%;height:100%;box-sizing:border-box;border:${pixel(border)} solid ${panel.border_color};border-radius:${pixel(panel.border_radius)};padding:${pixel(padding)};overflow:hidden;background-color:${panel.background_color==='transparent'?'var(--rcs-rack-bg, transparent)':(panel.background_color??'#000000')}`;
@@ -92,7 +95,7 @@ class RackCardStudioPanel extends HTMLElement{
    const slot=document.createElement('div');slot.style.cssText=`position:absolute;left:${pixel(component.x)};top:${pixel(component.y)};width:${pixel(component.width)};height:${pixel(component.height)};overflow:hidden;box-sizing:border-box;contain:layout paint`;content.append(slot);
    try{
     if(panel.panel_type==='table'){const table=tableContent(component,language);slot.append(table.root);this.tableUpdates.push(table.update);table.update(this._hass);}
-    else if(panel.panel_type==='media'){const media=mediaContent(component);media.addEventListener('error',()=>{if(generation===this.renderGeneration)this.error(slot,tr('Media could not be loaded',language));});slot.append(media);}
+    else if(panel.panel_type==='media'){const media=mediaContent(component);media.addEventListener('error',()=>{if(generation===this.renderGeneration)this.error(slot,'Media could not be loaded');});slot.append(media);}
     else{const helpers=await globalThis.loadCardHelpers();if(generation!==this.renderGeneration||!this.isConnected)return;const card=await helpers.createCardElement(structuredClone(component.config));if(generation!==this.renderGeneration||!this.isConnected)return;card.hass=this._hass;card.style.display='block';card.style.width='100%';slot.append(card);this.childrenCards.push(card);}
    }catch(error){if(generation===this.renderGeneration&&this.isConnected)this.error(slot,error);}
   });await Promise.all(tasks);

@@ -1,11 +1,11 @@
-// RackCardStudio Unit Card v0.2.0. Fixed-size equipment composition.
+import './rackcardstudio-translations.js?v=2.0.0';
+// RackCardStudio Unit Card v0.3.0. Fixed-size equipment composition.
 import { registryClient, contrastColor } from './rackcardstudio-registry.js?v=0.3.0';
 import { RackCardStudioIcons } from './rackcardstudio-icons.js?v=0.4.0';
-import './ethernet-port-translations.js?v=1.8';
-import './ethernet-port-popup.js?v=1.6';
-import './ethernet-port.js?v=2.2';
-import './ethernet-network-cluster.js?v=1.8';
-import './rackcardstudio-panel.js?v=0.2.1';
+import './ethernet-port-popup.js?v=1.7';
+import './ethernet-port.js?v=2.4';
+import './ethernet-network-cluster.js?v=1.9';
+import './rackcardstudio-panel.js?v=0.3.0';
 
 const UNIT_WIDTH=1632, U_HEIGHT=168, POST_WIDTH=96, EAR_WIDTH=84, RACK_WIDTH=1824;
 const px=n=>`${n}px`;
@@ -57,7 +57,7 @@ function renderUnit(unit,{rack=null,hass,language='en'}={}){
   for(const [category,tag,key] of [['clusters','rackcardstudio-cluster','cluster_id'],['panels','rackcardstudio-panel','panel_id']]){
    for(const placement of unit[category]??[]){
     const node=document.createElement(tag);node.style.cssText=`display:block;position:absolute;left:${px(placement.horizontal_offset)};top:${px(placement.vertical_offset)};width:max-content;max-width:none;min-width:0;margin:0;`;
-    node.setConfig({[key]:placement[key],language});node.hass=hass;origin.append(node);childCards.push(node);
+    node.setConfig({[key]:placement[key]});node.setInheritedLanguage(language);node.hass=hass;origin.append(node);childCards.push(node);
    }
   }
  }else if(unit.unit_type==='blank'){
@@ -99,9 +99,11 @@ function renderUnit(unit,{rack=null,hass,language='en'}={}){
 
 class RegistryDisplay extends HTMLElement{
  constructor(){super();this.attachShadow({mode:'open'});this.viewport=document.createElement('div');this.viewport.style.cssText='display:block;max-width:100%;overflow-x:auto;box-sizing:border-box';this.shadowRoot.append(this.viewport);this.generation=0;this.signature=null;this.childCards=[];}
- configure(config,key,valid){if(!valid(config?.[key]))throw Error(`A canonical ${key} is required`);if(config.language!==undefined&&!['en','es'].includes(config.language))throw Error('language must be en or es');this.config={...config};this.key=key;this.stop?.();this.stop=null;this.client=null;this.generation++;this.clear();this.connect();}
- set hass(hass){this._hass=hass;this.connect();for(const child of this.childCards)child.hass=hass;}
- connectedCallback(){this.connect();}
+ configure(config,key,valid){if(!valid(config?.[key]))throw Error(`A canonical ${key} is required`);if(globalThis.RackCardStudioTranslations?.validate(config.language)===false)throw Error('Language must be a BCP 47 tag or auto.');this.config={...config};this.localeRequest=null;this.key=key;this.stop?.();this.stop=null;this.client=null;this.generation++;this.clear();this.updateLanguage();this.connect();}
+ set hass(hass){this._hass=hass;this.updateLanguage();this.connect();for(const child of this.childCards)child.hass=hass;}
+ setInheritedLanguage(language){this.inheritedLanguage=language;this.updateLanguage();}
+ updateLanguage(){globalThis.RackCardStudioTranslations?.watch(this,this._hass,language=>{for(const child of this.childCards)child.setInheritedLanguage(language);if(this.lastError&&this.lastError.node.isConnected)this.showError(this.lastError.error);});}
+ connectedCallback(){this.updateLanguage();this.connect();}
  disconnectedCallback(){this.generation++;this.stop?.();this.stop=null;this.client=null;this.clear();}
  clear(){this.signature=null;this.childCards=[];this.viewport.replaceChildren();}
  connect(){if(!this.isConnected||!this.config||!this._hass?.connection)return;const client=registryClient(this._hass);if(this.client===client)return;this.stop?.();this.client=client;this.stop=client.watch(()=>this.refresh());this.refresh();}
@@ -109,13 +111,14 @@ class RegistryDisplay extends HTMLElement{
    const snapshot=await client.view(this.config[this.key]);if(!this.isConnected||generation!==this.generation)return;
    const signature=JSON.stringify(this.signatureData(snapshot));if(signature===this.signature)return;
    const rendered=this.render(snapshot);this.signature=signature;this.childCards=rendered.childCards;this.viewport.replaceChildren(rendered.root);
-  }catch(error){if(this.isConnected&&generation===this.generation){this.clear();const alert=document.createElement('div');alert.setAttribute('role','alert');alert.style.color='var(--error-color,#f00)';const label=globalThis.EthernetPortTranslations?.translate(this.errorLabel,this.config?.language??'en')??this.errorLabel;alert.textContent=`${label}: ${error?.message??String(error)}`;this.viewport.append(alert);}}}
+  }catch(error){if(this.isConnected&&generation===this.generation){this.clear();this.showError(error);}}}
+ showError(error){const alert=document.createElement('div');alert.setAttribute('role','alert');alert.style.color='var(--error-color,#f00)';const label=globalThis.RackCardStudioTranslations?.translate(this.errorLabel,this.localeLanguage??'en')??this.errorLabel;globalThis.RackCardStudioTranslations.showError(alert,error,this.localeLanguage,this._hass,undefined,`${label}: `);this.viewport.replaceChildren(alert);this.lastError={node:alert,error};}
 }
 class RackCardStudioUnit extends RegistryDisplay{
  get errorLabel(){return 'Unit Error';}
  setConfig(config){this.configure(config,'unit_id',unitId);}
  signatureData(snapshot){return snapshot.unit;}
- render(snapshot){this.unit=snapshot.unit;return renderUnit(this.unit,{hass:this._hass,language:this.config.language??'en'});}
+ render(snapshot){this.unit=snapshot.unit;return renderUnit(this.unit,{hass:this._hass,language:this.localeLanguage??'en'});}
  getCardSize(){return this.unit?.unit_size??1;}
 }
 if(!customElements.get('rackcardstudio-unit'))customElements.define('rackcardstudio-unit',RackCardStudioUnit);

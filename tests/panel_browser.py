@@ -7,7 +7,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULES = ['rackcardstudio-registry.js', 'rackcardstudio-icons.js', 'ethernet-port-translations.js', 'rackcardstudio-panel.js']
+from browser_resources import serve
 
 
 def main():
@@ -15,7 +15,7 @@ def main():
         executable = os.environ.get('CHROMIUM_PATH') or shutil.which('chromium') or shutil.which('chromium-browser')
         browser = playwright.chromium.launch(executable_path=executable, headless=True, args=['--no-sandbox', '--disable-dev-shm-usage'])
         page = browser.new_page(viewport={'width': 900, 'height': 900})
-        page.set_content('<html><head><base href="https://ha.example/"></head><body style="margin:0;font-family:Arial"><div id="test"></div></body></html>')
+        serve(page,'<html><head><base href="https://ha.example/"></head><body style="margin:0;font-family:Arial"><div id="test"></div></body></html>')
         # One-pixel GIF and optional tiny locally generated video fixtures.
         gif=base64.b64decode('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7')
         page.route('https://ha.example/local/test.gif', lambda route: route.fulfill(status=200,content_type='image/gif',body=gif))
@@ -29,10 +29,7 @@ def main():
                     body=fixture.read_bytes()
                     page.route(f'https://ha.example/local/test.{ext}',lambda route,request,body=body,mime=mime:route.fulfill(status=200,content_type=mime,body=body))
                 page.evaluate('window.videoFixtures=true')
-        for module in MODULES:
-            code = (ROOT/'www'/module).read_text()
-            code = re.sub(r'^\s*(?:import|export) .*;\s*$', '', code, flags=re.M)
-            page.add_script_tag(content=code)
+        page.evaluate("async()=>{Object.assign(window,await import(moduleUrl('rackcardstudio-panel.js')));}")
         result = page.evaluate(r'''async () => {
           const results=[];
           const check=(condition,label)=>{if(!condition)throw Error(label);results.push(label);};

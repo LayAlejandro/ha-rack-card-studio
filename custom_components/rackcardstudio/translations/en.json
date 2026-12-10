@@ -1,0 +1,718 @@
+{
+  "services": {
+    "create": {
+      "name": "Create components",
+      "description": "Create new definitions.",
+      "fields": {
+        "request_id": {
+          "name": "Request ID",
+          "description": "Unique token for this submission. Reuse only to retry identical input."
+        },
+        "items": {
+          "name": "Items",
+          "description": "List of operation items. Supply this or raw YAML, not both."
+        },
+        "yaml": {
+          "name": "Raw YAML",
+          "description": "YAML list of operation items, with duplicate-key checking."
+        },
+        "expected_revision": {
+          "name": "Expected revision",
+          "description": "Optional revision from a prior query."
+        }
+      }
+    },
+    "import": {
+      "name": "Import components",
+      "description": "Create new definitions in one atomic batch.",
+      "fields": {
+        "request_id": {
+          "name": "Request ID",
+          "description": "Unique token for this submission. Reuse only to retry identical input."
+        },
+        "items": {
+          "name": "Items",
+          "description": "List of operation items. Supply this or raw YAML, not both."
+        },
+        "yaml": {
+          "name": "Raw YAML",
+          "description": "YAML list of operation items, with duplicate-key checking."
+        },
+        "expected_revision": {
+          "name": "Expected revision",
+          "description": "Optional revision from a prior query."
+        }
+      }
+    },
+    "update": {
+      "name": "Update components",
+      "description": "Update supplied properties of existing definitions.",
+      "fields": {
+        "request_id": {
+          "name": "Request ID",
+          "description": "Unique token for this submission. Reuse only to retry identical input."
+        },
+        "items": {
+          "name": "Items",
+          "description": "List of operation items. Supply this or raw YAML, not both."
+        },
+        "yaml": {
+          "name": "Raw YAML",
+          "description": "YAML list of operation items, with duplicate-key checking."
+        },
+        "expected_revision": {
+          "name": "Expected revision",
+          "description": "Optional revision from a prior query."
+        }
+      }
+    },
+    "replace": {
+      "name": "Replace components",
+      "description": "Replace existing definitions.",
+      "fields": {
+        "request_id": {
+          "name": "Request ID",
+          "description": "Unique token for this submission. Reuse only to retry identical input."
+        },
+        "items": {
+          "name": "Items",
+          "description": "List of operation items. Supply this or raw YAML, not both."
+        },
+        "yaml": {
+          "name": "Raw YAML",
+          "description": "YAML list of operation items, with duplicate-key checking."
+        },
+        "expected_revision": {
+          "name": "Expected revision",
+          "description": "Optional revision from a prior query."
+        }
+      }
+    },
+    "delete": {
+      "name": "Delete components",
+      "description": "Delete unreferenced definitions.",
+      "fields": {
+        "request_id": {
+          "name": "Request ID",
+          "description": "Unique token for this submission. Reuse only to retry identical input."
+        },
+        "items": {
+          "name": "Items",
+          "description": "List of operation items. Supply this or raw YAML, not both."
+        },
+        "yaml": {
+          "name": "Raw YAML",
+          "description": "YAML list of operation items, with duplicate-key checking."
+        },
+        "expected_revision": {
+          "name": "Expected revision",
+          "description": "Optional revision from a prior query."
+        }
+      }
+    },
+    "query": {
+      "name": "Query components",
+      "description": "Retrieve filtered component definitions.",
+      "fields": {
+        "category": {
+          "name": "Category"
+        },
+        "type": {
+          "name": "Type"
+        },
+        "id": {
+          "name": "Component ID"
+        },
+        "include_generic": {
+          "name": "Include generic definitions"
+        }
+      }
+    },
+    "export": {
+      "name": "Export components",
+      "description": "Return filtered definitions as YAML.",
+      "fields": {
+        "category": {
+          "name": "Category"
+        },
+        "type": {
+          "name": "Type"
+        },
+        "id": {
+          "name": "Component ID"
+        },
+        "include_generic": {
+          "name": "Include generic definitions"
+        }
+      }
+    },
+    "export_unit": {
+      "name": "Export portable Unit",
+      "description": "Return the selected Unit and its dependencies as privacy-filtered YAML.",
+      "fields": {
+        "id": {
+          "name": "Unit ID"
+        }
+      }
+    },
+    "import_unit": {
+      "name": "Import portable Unit",
+      "description": "Import a complete Unit bundle with new IDs in a single transaction. Review community content before importing.",
+      "fields": {
+        "request_id": {
+          "name": "Request ID"
+        },
+        "yaml": {
+          "name": "Portable YAML"
+        },
+        "items": {
+          "name": "Portable items"
+        },
+        "expected_revision": {
+          "name": "Expected revision"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_request": {
+      "message": "The registry request is invalid. Check the supplied configuration."
+    },
+    "registry_failure": {
+      "message": "The registry operation could not be completed. Check the Home Assistant logs."
+    },
+    "registry_a_unit_id_is_required": {
+      "message": "A Unit ID is required"
+    },
+    "registry_a_type_filter_requires_a_category": {
+      "message": "A type filter requires a category"
+    },
+    "registry_array_reference_path_requires_wildcard": {
+      "message": "Array reference path requires wildcard"
+    },
+    "registry_at_least_one_occupied_position_is_required": {
+      "message": "At least one occupied position is required"
+    },
+    "registry_border_width_and_padding_must_total_5_px_per_side": {
+      "message": "Border width and padding must total 5 px per side."
+    },
+    "registry_built_in_ids_cannot_be_retyped": {
+      "message": "Built-in IDs cannot be retyped"
+    },
+    "registry_built_in_generic_definitions_are_immutable": {
+      "message": "Built-in generic definitions are immutable"
+    },
+    "registry_built_in_generic_definitions_are_not_stored_as_custom_records": {
+      "message": "Built-in generic definitions are not stored as custom records"
+    },
+    "registry_bundle_contains_unreferenced_definitions": {
+      "message": "Bundle contains unreferenced definitions"
+    },
+    "registry_cannot_reuse_retired_numeric_identity_value": {
+      "message": "Cannot reuse retired numeric identity: {p1}"
+    },
+    "registry_changing_customized_screw_pairs_requires_confirm_destructive_true_or_replacement_screw_pairs": {
+      "message": "Changing customized screw pairs requires confirm_destructive: true or replacement screw_pairs"
+    },
+    "registry_cluster_layout_type_change_requires_confirm_destructive_true_removed_incompatible_port_data_will_be_deleted": {
+      "message": "Cluster layout/type change requires confirm_destructive: true; removed/incompatible port data will be deleted"
+    },
+    "registry_committed_request_receipts_cannot_be_modified_or_removed": {
+      "message": "Committed request receipts cannot be modified or removed"
+    },
+    "registry_component_type_is_required": {
+      "message": "Component type is required"
+    },
+    "registry_component_value_exceeds_panel_content_bounds": {
+      "message": "Component {p1} exceeds panel content bounds"
+    },
+    "registry_component_value_overlaps_another_component": {
+      "message": "Component {p1} overlaps another component"
+    },
+    "registry_configured_vlans_must_include_vlan_1": {
+      "message": "Configured VLANs must include VLAN 1"
+    },
+    "registry_counter_cannot_decrease_value": {
+      "message": "Counter cannot decrease: {p1}"
+    },
+    "registry_create_item_requires_category_and_record_type_is_required_unless_a_category_default_exists": {
+      "message": "Create item requires category and record; type is required unless a category default exists"
+    },
+    "registry_d_ring_managers_require_two_hole_1u_or_four_hole_2u_ears": {
+      "message": "D-Ring managers require two-hole 1U or four-hole 2U ears"
+    },
+    "registry_delete_accepts_only_id": {
+      "message": "Delete accepts only id"
+    },
+    "registry_description_contains_a_prohibited_control_or_nonprintable_character": {
+      "message": "Description contains a prohibited control or nonprintable character"
+    },
+    "registry_description_must_be_text": {
+      "message": "Description must be text"
+    },
+    "registry_description_must_not_exceed_value_characters": {
+      "message": "Description must not exceed {p1} characters"
+    },
+    "registry_description_must_not_start_or_end_with_whitespace": {
+      "message": "Description must not start or end with whitespace"
+    },
+    "registry_destructive_confirmation_not_supported_by_this_category": {
+      "message": "Destructive confirmation not supported by this category"
+    },
+    "registry_duplicate_json_key_value": {
+      "message": "Duplicate JSON key: {p1}"
+    },
+    "registry_duplicate_vlan_id": {
+      "message": "Duplicate VLAN ID"
+    },
+    "registry_duplicate_vlan_color": {
+      "message": "Duplicate VLAN color"
+    },
+    "registry_duplicate_yaml_key_value": {
+      "message": "Duplicate YAML key: {p1}"
+    },
+    "registry_duplicate_import_alias_value": {
+      "message": "Duplicate import alias: {p1}"
+    },
+    "registry_duplicate_name_in_value_value": {
+      "message": "Duplicate name in {p1}: {p2}"
+    },
+    "registry_edit_accepts_id_record_optional_type_and_confirm_destructive": {
+      "message": "Edit accepts id, record, optional type and confirm_destructive"
+    },
+    "registry_edit_item_requires_id": {
+      "message": "Edit item requires id"
+    },
+    "registry_equipment_unit_border_and_padding_must_total_5_px_per_side": {
+      "message": "Equipment Unit border and padding must total 5 px per side"
+    },
+    "registry_every_portable_item_requires_category_type_alias_and_record": {
+      "message": "Every portable item requires category, type, alias and record"
+    },
+    "registry_generic_definitions_excluded": {
+      "message": "Generic definitions excluded"
+    },
+    "registry_ha_card_config_requires_type": {
+      "message": "HA card config requires type"
+    },
+    "registry_id_must_be_text": {
+      "message": "ID must be text"
+    },
+    "registry_id_number_exceeds_integer_conversion_limit": {
+      "message": "ID number exceeds integer conversion limit"
+    },
+    "registry_id_number_must_be_a_nonnegative_integer": {
+      "message": "ID number must be a nonnegative integer"
+    },
+    "registry_id_category_filter_mismatch": {
+      "message": "ID/category filter mismatch"
+    },
+    "registry_id_type_filter_mismatch": {
+      "message": "ID/type filter mismatch"
+    },
+    "registry_invalid_json_constant_value": {
+      "message": "Invalid JSON constant: {p1}"
+    },
+    "registry_invalid_yaml_value": {
+      "message": "Invalid YAML. Check the syntax; see the Home Assistant logs for details."
+    },
+    "registry_invalid_canonical_id": {
+      "message": "Invalid canonical ID"
+    },
+    "registry_invalid_cluster_dimensions": {
+      "message": "Invalid cluster dimensions"
+    },
+    "registry_invalid_collection_value": {
+      "message": "Invalid collection: {p1}"
+    },
+    "registry_invalid_counter_for_value": {
+      "message": "Invalid counter for {p1}"
+    },
+    "registry_invalid_empty_positions": {
+      "message": "Invalid empty positions"
+    },
+    "registry_invalid_import_alias": {
+      "message": "Invalid import alias"
+    },
+    "registry_invalid_media_source": {
+      "message": "Invalid media source"
+    },
+    "registry_invalid_or_duplicate_bundle_alias": {
+      "message": "Invalid or duplicate bundle alias"
+    },
+    "registry_invalid_or_duplicate_numeric_identity_value": {
+      "message": "Invalid or duplicate numeric identity: {p1}"
+    },
+    "registry_invalid_persistent_counter": {
+      "message": "Invalid persistent counter"
+    },
+    "registry_invalid_portable_dependency": {
+      "message": "Invalid portable dependency"
+    },
+    "registry_invalid_reference_path": {
+      "message": "Invalid reference path"
+    },
+    "registry_invalid_registry_envelope": {
+      "message": "Invalid registry envelope"
+    },
+    "registry_invalid_request_digest": {
+      "message": "Invalid request digest"
+    },
+    "registry_invalid_request_ledger": {
+      "message": "Invalid request ledger"
+    },
+    "registry_invalid_request_ledger_entry": {
+      "message": "Invalid request ledger entry"
+    },
+    "registry_invalid_request_result": {
+      "message": "Invalid request result"
+    },
+    "registry_invalid_request_id": {
+      "message": "Invalid request_id"
+    },
+    "registry_invalid_revision": {
+      "message": "Invalid revision"
+    },
+    "registry_invalid_schema_implementation": {
+      "message": "Invalid schema implementation"
+    },
+    "registry_invalid_table_binding_key_value": {
+      "message": "Invalid table binding key: {p1}"
+    },
+    "registry_invalid_value_categories": {
+      "message": "Invalid {p1} categories"
+    },
+    "registry_invalid_value_placement_reference": {
+      "message": "Invalid {p1} placement reference"
+    },
+    "registry_kvm_requires_1u_two_hole_ears": {
+      "message": "KVM requires 1U two-hole ears"
+    },
+    "registry_maximum_columns_value": {
+      "message": "Maximum columns: {p1}"
+    },
+    "registry_media_extension_does_not_match_media_type": {
+      "message": "Media extension does not match media_type"
+    },
+    "registry_media_source_must_be_an_absolute_ha_path_or_http_s_url": {
+      "message": "Media source must be an absolute HA path or HTTP(S) URL"
+    },
+    "registry_missing_counter_for_value": {
+      "message": "Missing counter for {p1}"
+    },
+    "registry_missing_value": {
+      "message": "Missing {p1}"
+    },
+    "registry_mounting_ears_do_not_match_unit_size": {
+      "message": "Mounting ears do not match Unit size"
+    },
+    "registry_mutator_cannot_change_revision": {
+      "message": "Mutator cannot change revision"
+    },
+    "registry_name_already_exists_in_category_value": {
+      "message": "Name already exists in category: {p1}"
+    },
+    "registry_name_contains_a_prohibited_character": {
+      "message": "Name contains a prohibited character"
+    },
+    "registry_name_must_be_text": {
+      "message": "Name must be text"
+    },
+    "registry_name_must_have_value_value_characters": {
+      "message": "Name must have {p1}–{p2} characters"
+    },
+    "registry_name_must_not_start_or_end_with_whitespace": {
+      "message": "Name must not start or end with whitespace"
+    },
+    "registry_no_dashboard_view_for_this_component_category": {
+      "message": "No dashboard view for this component category"
+    },
+    "registry_no_installed_component_schema_for_value": {
+      "message": "No installed component schema for {p1}"
+    },
+    "registry_no_installed_schema_for_value_value": {
+      "message": "No installed schema for {p1}/{p2}"
+    },
+    "registry_noncanonical_name_value": {
+      "message": "Noncanonical name: {p1}"
+    },
+    "registry_overlapping_unit_placements_in_value": {
+      "message": "Overlapping Unit placements in {p1}"
+    },
+    "registry_panel_type_change_requires_confirm_destructive_true": {
+      "message": "Panel type change requires confirm_destructive: true"
+    },
+    "registry_panel_type_change_requires_replacement_components": {
+      "message": "Panel type change requires replacement components"
+    },
+    "registry_panel_vertical_offset_must_be_zero": {
+      "message": "Panel vertical offset must be zero"
+    },
+    "registry_port_data_outside_occupied_positions": {
+      "message": "Port data outside occupied positions"
+    },
+    "registry_port_numbering_exceeds_999": {
+      "message": "Port numbering exceeds 999"
+    },
+    "registry_portable_yaml_exceeds_1_mib": {
+      "message": "Portable YAML exceeds 1 MiB"
+    },
+    "registry_portable_bundle_contains_unsupported_category": {
+      "message": "Portable bundle contains unsupported category"
+    },
+    "registry_portable_bundle_must_contain_1_to_1000_items": {
+      "message": "Portable bundle must contain 1 to 1000 items"
+    },
+    "registry_portable_bundle_must_contain_exactly_one_unit": {
+      "message": "Portable bundle must contain exactly one Unit"
+    },
+    "registry_portable_dependencies_must_be_local_aliases_or_generic_ethernet_ports": {
+      "message": "Portable dependencies must be local aliases or generic Ethernet ports"
+    },
+    "registry_portable_parent_ids_are_derived_from_unit_placements": {
+      "message": "Portable parent IDs are derived from Unit placements"
+    },
+    "registry_portable_record_must_be_a_mapping": {
+      "message": "Portable record must be a mapping"
+    },
+    "registry_provide_a_unit_id": {
+      "message": "Provide a Unit ID"
+    },
+    "registry_provide_request_id_and_exactly_one_of_items_or_yaml": {
+      "message": "Provide request_id and exactly one of items or yaml"
+    },
+    "registry_raw_yaml_must_be_a_list_of_operation_items": {
+      "message": "Raw YAML must be a list of operation items"
+    },
+    "registry_record_id_mismatch_value": {
+      "message": "Record ID mismatch: {p1}"
+    },
+    "registry_registry_revision_conflict": {
+      "message": "Registry revision conflict"
+    },
+    "registry_registry_was_published_but_directory_sync_failed_reread_before_retrying": {
+      "message": "Registry was published, but directory sync failed; reread before retrying"
+    },
+    "registry_removing_rack_placements_requires_confirm_destructive_true": {
+      "message": "Removing Rack placements requires confirm_destructive: true"
+    },
+    "registry_removing_unit_placements_requires_confirm_destructive_true": {
+      "message": "Removing Unit placements requires confirm_destructive: true"
+    },
+    "registry_removing_panel_components_requires_confirm_destructive_true": {
+      "message": "Removing panel components requires confirm_destructive: true"
+    },
+    "registry_request_exceeds_1_mib": {
+      "message": "Request exceeds 1 MiB"
+    },
+    "registry_request_receipt_refers_to_a_future_revision": {
+      "message": "Request receipt refers to a future revision"
+    },
+    "registry_table_html_cannot_be_empty": {
+      "message": "Table HTML cannot be empty"
+    },
+    "registry_this_unit_type_requires_mounting_ears": {
+      "message": "This Unit type requires mounting ears"
+    },
+    "registry_two_rows_require_step_1": {
+      "message": "Two rows require step 1"
+    },
+    "registry_type_mismatch_value": {
+      "message": "Type mismatch: {p1}"
+    },
+    "registry_unexpected_generic_dependency": {
+      "message": "Unexpected generic dependency"
+    },
+    "registry_unit_size_must_be_1_4u": {
+      "message": "Unit size must be 1–4U"
+    },
+    "registry_unit_type_change_requires_confirm_destructive_true": {
+      "message": "Unit type change requires confirm_destructive: true"
+    },
+    "registry_unknown_id_category_prefix_value": {
+      "message": "Unknown ID category prefix: {p1}"
+    },
+    "registry_unknown_component_id_value": {
+      "message": "Unknown component ID: {p1}"
+    },
+    "registry_unknown_component_category_value": {
+      "message": "Unknown component category: {p1}"
+    },
+    "registry_unknown_import_alias_value": {
+      "message": "Unknown import alias: {p1}"
+    },
+    "registry_unknown_mutation": {
+      "message": "Unknown mutation"
+    },
+    "registry_unknown_operation_field": {
+      "message": "Unknown operation field"
+    },
+    "registry_unknown_query_export_field": {
+      "message": "Unknown query/export field"
+    },
+    "registry_unknown_type_filter": {
+      "message": "Unknown type filter"
+    },
+    "registry_unknown_type_value_value": {
+      "message": "Unknown type: {p1}/{p2}"
+    },
+    "registry_unsupported_registry_format": {
+      "message": "Unsupported registry format"
+    },
+    "registry_unsupported_type_for_value_value": {
+      "message": "Unsupported type for {p1}: {p2}"
+    },
+    "registry_wrong_category_for_value": {
+      "message": "Wrong category for {p1}"
+    },
+    "registry_yaml_aliases_are_not_supported_use_registry_aliases_in_reference_fields": {
+      "message": "YAML aliases are not supported; use registry @aliases in reference fields"
+    },
+    "registry_yaml_input_must_be_text_of_at_most_1_mib": {
+      "message": "YAML input must be text of at most 1 MiB"
+    },
+    "registry_yaml_mapping_keys_must_be_strings": {
+      "message": "YAML mapping keys must be strings"
+    },
+    "registry_zero_is_reserved_for_declared_generic_types": {
+      "message": "Zero is reserved for declared generic types"
+    },
+    "registry_confirm_destructive_must_be_boolean": {
+      "message": "confirm_destructive must be boolean"
+    },
+    "registry_expected_revision_must_be_a_nonnegative_integer": {
+      "message": "expected_revision must be a nonnegative integer"
+    },
+    "registry_include_generic_must_be_boolean": {
+      "message": "include_generic must be boolean"
+    },
+    "registry_items_must_contain_1_to_1000_records": {
+      "message": "items must contain 1 to 1000 records"
+    },
+    "registry_parent_unit_id_must_match_authoritative_unit_placement": {
+      "message": "parent_unit_id must match authoritative Unit placement"
+    },
+    "registry_record_must_be_a_mapping": {
+      "message": "record must be a mapping"
+    },
+    "registry_request_id_already_used_for_different_input": {
+      "message": "request_id already used for different input"
+    },
+    "registry_screw_pairs_length_must_match_mounting_ear_holes": {
+      "message": "screw_pairs length must match mounting ear holes"
+    },
+    "registry_value_already_belongs_to_a_unit": {
+      "message": "{p1} already belongs to a Unit"
+    },
+    "registry_value_conflicts_with_type": {
+      "message": "{p1} conflicts with type"
+    },
+    "registry_value_exceeds_value_capacity": {
+      "message": "{p1} exceeds {p2} capacity"
+    },
+    "registry_value_exceeds_value_content_bounds": {
+      "message": "{p1} exceeds {p2} content bounds"
+    },
+    "registry_value_is_already_installed_in_a_rack": {
+      "message": "{p1} is already installed in a Rack"
+    },
+    "registry_value_is_assigned_by_the_registry": {
+      "message": "{p1} is assigned by the registry"
+    },
+    "registry_value_must_match_unit_u_size": {
+      "message": "{p1} must match Unit U size"
+    },
+    "registry_value_overlaps_another_component_in_value": {
+      "message": "{p1} overlaps another component in {p2}"
+    },
+    "registry_value_above_maximum": {
+      "message": "{p1}: above maximum"
+    },
+    "registry_value_below_minimum": {
+      "message": "{p1}: below minimum"
+    },
+    "registry_value_circular_reference": {
+      "message": "{p1}: circular reference"
+    },
+    "registry_value_duplicate_reference_to_value": {
+      "message": "{p1}: duplicate reference to {p2}"
+    },
+    "registry_value_expected_number": {
+      "message": "{p1}: expected number"
+    },
+    "registry_value_expected_object": {
+      "message": "{p1}: expected object"
+    },
+    "registry_value_expected_value": {
+      "message": "{p1}: expected {p2}"
+    },
+    "registry_value_generic_reference_not_permitted": {
+      "message": "{p1}: generic reference not permitted"
+    },
+    "registry_value_incompatible_ethernet_port_type": {
+      "message": "{p1}: incompatible Ethernet port type"
+    },
+    "registry_value_incompatible_reference_category_for_value": {
+      "message": "{p1}: incompatible reference category for {p2}"
+    },
+    "registry_value_incompatible_reference_type_for_value": {
+      "message": "{p1}: incompatible reference type for {p2}"
+    },
+    "registry_value_invalid_unicode_surrogate": {
+      "message": "{p1}: invalid Unicode surrogate"
+    },
+    "registry_value_invalid_format": {
+      "message": "{p1}: invalid format"
+    },
+    "registry_value_missing_required_field_value": {
+      "message": "{p1}: missing required field {p2}"
+    },
+    "registry_value_no_length": {
+      "message": "{p1}: no length"
+    },
+    "registry_value_not_a_json_value": {
+      "message": "{p1}: not a JSON value"
+    },
+    "registry_value_number_must_be_finite": {
+      "message": "{p1}: number must be finite"
+    },
+    "registry_value_object_keys_must_be_strings": {
+      "message": "{p1}: object keys must be strings"
+    },
+    "registry_value_record_is_not_canonical": {
+      "message": "{p1}: record is not canonical"
+    },
+    "registry_value_self_reference_not_permitted": {
+      "message": "{p1}: self-reference not permitted"
+    },
+    "registry_value_too_long": {
+      "message": "{p1}: too long"
+    },
+    "registry_value_too_short": {
+      "message": "{p1}: too short"
+    },
+    "registry_value_unknown_field_value": {
+      "message": "{p1}: unknown field {p2}"
+    },
+    "registry_value_unknown_format_value": {
+      "message": "{p1}: unknown format {p2}"
+    },
+    "registry_value_unknown_schema_type_value": {
+      "message": "{p1}: unknown schema type {p2}"
+    },
+    "registry_value_value_not_in_allowed_enumeration": {
+      "message": "{p1}: value not in allowed enumeration"
+    }
+  },
+  "selector": {
+    "component_category": {
+      "options": {
+        "ethernet_ports": "Ethernet Ports",
+        "clusters": "Clusters",
+        "panels": "Panels",
+        "units": "Units",
+        "racks": "Racks"
+      }
+    }
+  }
+}

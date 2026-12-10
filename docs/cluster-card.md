@@ -14,7 +14,7 @@ data:
     - category: clusters
       type: swi
       record:
-        cluster_name: Left RJ45 for Garage Switch
+        cluster_name: Left RJ45 for Example Switch
         port_type: rj45
         rows: 2
         columns: 6
@@ -26,14 +26,14 @@ The registry generates `cluster_id` and returns it in `results`. Use the returne
 ```yaml
 type: custom:rackcardstudio-cluster
 cluster_id: cid_swi_1
-language: en
+language: auto
 ```
 
 | Dashboard key | Default | Accepted values |
 |---|---|---|
 | `type` | Required | `custom:rackcardstudio-cluster` (the `custom:ethernet-network-cluster` tag is also registered for this renderer) |
 | `cluster_id` | Required | Existing canonical cluster ID: `cid_swi_N`, `cid_pp_N`, `cid_con_N`, where `N` is a positive integer without leading zeros. |
-| `language` | `en` | `en`, `es` |
+| `language` | `auto` | Any BCP 47 language tag or `auto` |
 | `reserve_number_rows` | `[]` | Console only: list containing `1`, `2`, or both, to reserve empty number-label space for visual alignment while `show_port_numbers` is `false`. |
 
 The card uses the registry definition, not a separate persistent YAML file. Dashboard YAML only selects the definition and presentation language. See [registry operations](registry/operations.md) for create, import, update, replace, delete, query and export.
@@ -199,3 +199,5 @@ A type change retains the numeric identity, generates the new prefix and updates
 - [Full-width Cluster Examples dashboard](../examples/cluster-cards.yaml): displays the four imported definitions. Use the actual IDs returned by the import.
 
 The default background is black, with automatic contrasting label text. Explicit colors remain unchanged in a Rack; transparent backgrounds inherit the Rack BG. Parent ownership is derived from Unit placements.
+
+See [language preferences and translation contributions](translations.md) for automatic selection, optional user helpers and regional fallback.

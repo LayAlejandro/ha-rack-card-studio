@@ -42,20 +42,8 @@ def build_fixture(extra=True):
 
 def setup_page(browser,fixture,viewport=None):
     page=browser.new_page(viewport=viewport or {'width':900,'height':900}, device_scale_factor=1)
-    page.set_content('<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;font:14px Arial,sans-serif}rackcardstudio-unit,rackcardstudio-rack{display:block}</style></head><body><main id="test"></main></body></html>')
-    # Local sources are loaded as real ES modules using in-memory URLs. This
-    # avoids requiring any browser network navigation or HA web server.
-    modules={file.name:file.read_text() for file in (ROOT/'www').glob('*.js')}
-    page.evaluate(r'''sources=>{
-        const urls=new Map();
-        function moduleUrl(name){
-            if(urls.has(name))return urls.get(name);
-            if(!sources[name])throw Error('Missing local module '+name);
-            const code=sources[name].replace(/(from\s+|import\s+)(["'])\.\/([^"'?]+)(?:\?[^"']*)?\2/g,(_,prefix,quote,dep)=>prefix+quote+moduleUrl(dep)+quote);
-            const url=URL.createObjectURL(new Blob([code],{type:'application/javascript'}));urls.set(name,url);return url;
-        }
-        window.moduleUrl=moduleUrl;
-    }''',modules)
+    from browser_resources import serve
+    serve(page,'<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;font:14px Arial,sans-serif}rackcardstudio-unit,rackcardstudio-rack{display:block}</style></head><body><main id="test"></main></body></html>')
     page.evaluate('''async fixture=>{
         window.fixture=fixture;window.callbacks=new Set();window.requests=[];
         const connection={subscribeMessage:async callback=>{window.callbacks.add(callback);return ()=>window.callbacks.delete(callback);}};

@@ -53,12 +53,12 @@ Example action syntax for creating an Ethernet Port using its component schema:
 ```yaml
 action: rackcardstudio.create
 data:
-  request_id: create-garage-port-01
+  request_id: create-example-port-01
   items:
     - category: ethernet_ports
       type: rj45
       record:
-        port_name: Garage Port 01
+        port_name: Example Port 01
 ```
 
 A bulk `import` uses the same `items` format. The engine first allocates all IDs, then resolves `@alias` references in schema-declared reference fields. This permits a definition to reference another definition created later in the same batch. Alias names are local to the request; only canonical IDs are stored. Quote values beginning with `@` in YAML. Ordinary names, descriptions and sensor values are never treated as aliases.
@@ -77,21 +77,21 @@ A bulk `import` uses the same `items` format. The engine first allocates all IDs
 ```yaml
 action: rackcardstudio.update
 data:
-  request_id: rename-garage-port-01
+  request_id: rename-example-port-01
   items:
     - id: epc_rj45_1
       record:
-        port_name: Garage Router Port
+        port_name: Example Router Port
 ```
 
 ```yaml
 action: rackcardstudio.replace
 data:
-  request_id: replace-garage-port-01
+  request_id: replace-example-port-01
   items:
     - id: epc_rj45_1
       record:
-        port_name: Garage Router Port
+        port_name: Example Router Port
 ```
 
 IDs above are examples; use IDs returned by the registry. A type change retains the numeric identity, reconstructs the full ID and updates all schema-declared references atomically. Incompatible definitions or references cause rejection. For clusters, a confirmed structural `update` removes incompatible inherited port data and deleted positions automatically when `ports` is omitted. A full `replace` applies the supplied definition. See [Cluster Card](../cluster-card.md#changing-dimensions-and-types). For panels, changing type requires explicit replacement components; removing components or changing type requires confirmation. See [Panel Cards](../panel-card.md). External dashboard YAML references must be updated separately.
@@ -103,7 +103,7 @@ Each item contains only `id`, an existing custom component ID. Built-in generic 
 ```yaml
 action: rackcardstudio.delete
 data:
-  request_id: delete-garage-port-01
+  request_id: delete-example-port-01
   items:
     - id: epc_rj45_1
 ```

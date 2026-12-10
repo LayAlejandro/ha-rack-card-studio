@@ -11,6 +11,7 @@ from .catalog import lookup
 from .identifiers import parse_id
 from .references import slots
 from .validation import require, validate_name
+from .messages import message
 
 PREFIXES = {'ethernet_ports':'port', 'clusters':'cluster', 'panels':'panel', 'units':'unit'}
 LABELS = {'ethernet_ports':'Port', 'clusters':'Cluster', 'panels':'Panel', 'units':'Unit'}
@@ -28,7 +29,7 @@ MEDIA_FIELDS = {'fit','horizontal_alignment','vertical_alignment','autoplay','lo
 
 def export_unit(state, schemas, identifier):
     root = parse_id(schemas.common, identifier)
-    require(root.category == 'units' and root.number > 0, 'A Unit ID is required')
+    require(root.category == 'units' and root.number > 0, message('registry_a_unit_id_is_required'))
     aliases = {}
     items = []
     counts = {cat:0 for cat in PREFIXES}
@@ -37,7 +38,7 @@ def export_unit(state, schemas, identifier):
         parsed = parse_id(schemas.common, ident)
         cat, tc = parsed.category, parsed.type_code
         if parsed.number == 0:
-            require(cat == 'ethernet_ports', 'Unexpected generic dependency')
+            require(cat == 'ethernet_ports', message('registry_unexpected_generic_dependency'))
             return ident
         if ident in aliases:
             return '@' + aliases[ident]
@@ -81,41 +82,41 @@ def export_unit(state, schemas, identifier):
     visit(identifier)
     validate_bundle(items, schemas)
     text = yaml.safe_dump(items,sort_keys=False,allow_unicode=True)
-    require(len(text.encode('utf-8')) <= 1024*1024, 'Portable YAML exceeds 1 MiB')
+    require(len(text.encode('utf-8')) <= 1024*1024, message('registry_portable_yaml_exceeds_1_mib'))
     return {'revision':state['revision'], 'yaml':text}
 
 
 def validate_bundle(items, schemas):
-    require(type(items) is list and 1 <= len(items) <= 1000, 'Portable bundle must contain 1 to 1000 items')
+    require(type(items) is list and 1 <= len(items) <= 1000, message('registry_portable_bundle_must_contain_1_to_1000_items'))
     aliases = {}
     for item in items:
-        require(type(item) is dict and set(item) == {'category','type','alias','record'}, 'Every portable item requires category, type, alias and record')
+        require(type(item) is dict and set(item) == {'category','type','alias','record'}, message('registry_every_portable_item_requires_category_type_alias_and_record'))
         cat, tc, alias = item['category'], item['type'], item['alias']
-        require(type(cat) is str and cat in PREFIXES, 'Portable bundle contains unsupported category')
-        require(type(alias) is str and re.fullmatch(r'[a-z][a-z0-9_]{0,63}',alias) and alias not in aliases, 'Invalid or duplicate bundle alias')
-        require(type(item['record']) is dict, 'Portable record must be a mapping')
+        require(type(cat) is str and cat in PREFIXES, message('registry_portable_bundle_contains_unsupported_category'))
+        require(type(alias) is str and re.fullmatch(r'[a-z][a-z0-9_]{0,63}',alias) and alias not in aliases, message('registry_invalid_or_duplicate_bundle_alias'))
+        require(type(item['record']) is dict, message('registry_portable_record_must_be_a_mapping'))
         schemas.rule(cat, tc)
         aliases[alias] = item
     roots = [a for a,i in aliases.items() if i['category']=='units']
-    require(len(roots)==1, 'Portable bundle must contain exactly one Unit')
+    require(len(roots)==1, message('registry_portable_bundle_must_contain_exactly_one_unit'))
     reachable = set()
     def walk(alias):
         if alias in reachable:return
         reachable.add(alias)
         item = aliases[alias]
         record = item['record']
-        require(record.get('parent_unit_id') is None, 'Portable parent IDs are derived from Unit placements')
+        require(record.get('parent_unit_id') is None, message('registry_portable_parent_ids_are_derived_from_unit_placements'))
         for ref, container, key in slots(record, schemas.rule(item['category'],item['type'])):
             target = container[key]
             if target is None and ref.get('nullable'):continue
             if type(target) is str and target.startswith('@'):
                 a = target[1:]
-                require(a in aliases and aliases[a]['category']==ref['category'], 'Invalid portable dependency')
+                require(a in aliases and aliases[a]['category']==ref['category'], message('registry_invalid_portable_dependency'))
                 walk(a)
             else:
-                require(ref.get('allow_generic') and target in ('epc_rj45_0','epc_sfp_0'), 'Portable dependencies must be local aliases or generic Ethernet ports')
+                require(ref.get('allow_generic') and target in ('epc_rj45_0','epc_sfp_0'), message('registry_portable_dependencies_must_be_local_aliases_or_generic_ethernet_ports'))
     walk(roots[0])
-    require(reachable == set(aliases), 'Bundle contains unreferenced definitions')
+    require(reachable == set(aliases), message('registry_bundle_contains_unreferenced_definitions'))
 
 
 def unique_import_name(record, category, identifier, state, common):

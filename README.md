@@ -12,7 +12,7 @@ Modular, hardware-independent visualization, monitoring and management of physic
 
 - Active RJ45 and SFP port graphics and configurable status colors.
 - Independent Cluster Cards for active RJ45 and SFP switch ports, patch panels and console connectors.
-- Per-cluster and per-port configuration popups, passive connector colors and information, and bilingual labels.
+- Per-cluster and per-port configuration popups, passive connector colors and information, and localized labels.
 - Registry-managed Ethernet Port Definitions and YAML action examples.
 - Full-height Table, Card and Media Panels with independently positioned components.
 - Equipment, Shelf, Blank, Cable Management, KVM and Storage Drawer Units with configurable mounting ears.
@@ -58,7 +58,9 @@ The animation demonstrates independently blinking status indicators for RJ45 and
 
 ## Getting started
 
-See [installation](docs/installation.md) and [configuration](docs/configuration.md).
+Requires Home Assistant 2026.12 or later. See [installation](docs/installation.md) and [configuration](docs/configuration.md).
+
+See [language preferences and contributing translations](docs/translations.md).
 
 ### Registry and Ethernet Ports
 
@@ -96,3 +98,9 @@ Define 1U–4U panels with fixed total widths, HTML/CSS tables with live HA valu
 - [Mounting, hardware and panel graphics](docs/rack-graphics.md)
 - [Unit and Rack registry example](examples/unit-rack-registry.yaml) and [dashboard example](examples/unit-rack-cards.yaml)
 - [Portable equipment sharing](docs/equipment-library.md) and [community contributions](CONTRIBUTING.md)
+
+## License and funding
+
+Software: [GNU GPLv3](LICENSE). Original SVG artwork: [CC BY 4.0](icons/LICENSE.md), including embedded copies. Contributions must be compatible with these licenses.
+
+RackCardStudio is free software. Voluntary donations are welcome in principle; a funding link will be published when a funding account is available. There are no paid features or mandatory fees.

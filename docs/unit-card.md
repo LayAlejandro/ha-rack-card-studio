@@ -109,9 +109,11 @@ Use the returned ID:
 ```yaml
 type: custom:rackcardstudio-unit
 unit_id: unit_blank_1
-language: en
+language: auto
 ```
 
 Language is optional (`en` or `es`). See the [complete registry example](../examples/unit-rack-registry.yaml), [dashboard example](../examples/unit-rack-cards.yaml), [dimensions](dimensions.md), [rack reference](rack-card.md) and [portable equipment sharing](equipment-library.md). Registry updates, replacements and type changes revalidate all affected layouts; detaching existing placements or changing Unit type requires destructive confirmation where applicable. No automatic cascade deletion.
 
 See [KVM, drawer and D-Ring registry examples](../examples/special-unit-registry.yaml) for an additional batch.
+
+See [language preferences and translation contributions](translations.md) for automatic selection, optional user helpers and regional fallback.

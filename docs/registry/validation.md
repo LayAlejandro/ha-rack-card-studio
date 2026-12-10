@@ -17,7 +17,7 @@ All component categories use the same validation rules. Component-specific schem
 | Other punctuation, line breaks, control characters | Rejected |
 | Uniqueness | Within the entire category, independent of type; NFC + Unicode casefold |
 
-`José` and `Jose` followed by combining acute accent normalize to the same name. `Garage Port 47` and `garage port 47` collide. `Patch Panel #2` and `Audio & Video` are valid. Quotation marks, apostrophes, angle brackets, backticks, backslashes and a standalone acute accent are not permitted in names. `Generic RJ45` and `Generic SFP` are reserved Ethernet port names, case-insensitively.
+`José` and `Jose` followed by combining acute accent normalize to the same name. `Example Port 47` and `example port 47` collide. `Patch Panel #2` and `Audio & Video` are valid. Quotation marks, apostrophes, angle brackets, backticks, backslashes and a standalone acute accent are not permitted in names. `Generic RJ45` and `Generic SFP` are reserved Ethernet port names, case-insensitively.
 
 ## Multiline descriptions
 

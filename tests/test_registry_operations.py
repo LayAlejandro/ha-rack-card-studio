@@ -132,7 +132,9 @@ class Adapter(unittest.IsolatedAsyncioTestCase):
         tmp=tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup)
         async def executor(fn): return fn()
         def register(hass,domain,name,handler,**kw): registrations[name]=(handler,kw)
-        class Error(Exception): pass
+        class Error(Exception):
+            def __init__(self,*args,**kwargs):
+                super().__init__(*args); self.translation=kwargs
         modules={
             'probatio':types.SimpleNamespace(Schema=lambda *a,**k:object(),ALLOW_EXTRA=object(),Required=lambda x:x),
             'homeassistant.components':types.SimpleNamespace(websocket_api=types.SimpleNamespace(websocket_command=lambda schema:lambda f:f,async_response=lambda f:f,async_register_command=lambda hass,fn:websocket_commands.append(fn))),

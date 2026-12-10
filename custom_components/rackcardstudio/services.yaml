@@ -1,159 +1,101 @@
 create:
-  name: Create components
-  description: Create new definitions.
   fields:
     request_id:
-      name: Request ID
-      description: Unique token for this submission. Reuse only to retry identical
-        input.
       required: true
       selector:
         text: {}
     items:
-      name: Items
-      description: List of operation items. Supply this or raw YAML, not both.
       selector:
         object: {}
     yaml:
-      name: Raw YAML
-      description: YAML list of operation items, with duplicate-key checking.
       selector:
         text:
           multiline: true
     expected_revision:
-      name: Expected revision
-      description: Optional revision from a prior query.
       selector:
         number:
           min: 0
           mode: box
           step: 1
 import:
-  name: Import components
-  description: Create new definitions in one atomic batch.
   fields:
     request_id:
-      name: Request ID
-      description: Unique token for this submission. Reuse only to retry identical
-        input.
       required: true
       selector:
         text: {}
     items:
-      name: Items
-      description: List of operation items. Supply this or raw YAML, not both.
       selector:
         object: {}
     yaml:
-      name: Raw YAML
-      description: YAML list of operation items, with duplicate-key checking.
       selector:
         text:
           multiline: true
     expected_revision:
-      name: Expected revision
-      description: Optional revision from a prior query.
       selector:
         number:
           min: 0
           mode: box
           step: 1
 update:
-  name: Update components
-  description: Update supplied properties of existing definitions.
   fields:
     request_id:
-      name: Request ID
-      description: Unique token for this submission. Reuse only to retry identical
-        input.
       required: true
       selector:
         text: {}
     items:
-      name: Items
-      description: List of operation items. Supply this or raw YAML, not both.
       selector:
         object: {}
     yaml:
-      name: Raw YAML
-      description: YAML list of operation items, with duplicate-key checking.
       selector:
         text:
           multiline: true
     expected_revision:
-      name: Expected revision
-      description: Optional revision from a prior query.
       selector:
         number:
           min: 0
           mode: box
           step: 1
 replace:
-  name: Replace components
-  description: Replace existing definitions.
   fields:
     request_id:
-      name: Request ID
-      description: Unique token for this submission. Reuse only to retry identical
-        input.
       required: true
       selector:
         text: {}
     items:
-      name: Items
-      description: List of operation items. Supply this or raw YAML, not both.
       selector:
         object: {}
     yaml:
-      name: Raw YAML
-      description: YAML list of operation items, with duplicate-key checking.
       selector:
         text:
           multiline: true
     expected_revision:
-      name: Expected revision
-      description: Optional revision from a prior query.
       selector:
         number:
           min: 0
           mode: box
           step: 1
 delete:
-  name: Delete components
-  description: Delete unreferenced definitions.
   fields:
     request_id:
-      name: Request ID
-      description: Unique token for this submission. Reuse only to retry identical
-        input.
       required: true
       selector:
         text: {}
     items:
-      name: Items
-      description: List of operation items. Supply this or raw YAML, not both.
       selector:
         object: {}
     yaml:
-      name: Raw YAML
-      description: YAML list of operation items, with duplicate-key checking.
       selector:
         text:
           multiline: true
     expected_revision:
-      name: Expected revision
-      description: Optional revision from a prior query.
       selector:
         number:
           min: 0
           mode: box
           step: 1
 query:
-  name: Query components
-  description: Retrieve filtered component definitions.
   fields:
     category:
-      name: Category
       selector:
         select:
           options:
@@ -162,24 +104,19 @@ query:
           - panels
           - units
           - racks
+          translation_key: component_category
     type:
-      name: Type
       selector:
         text: {}
     id:
-      name: Component ID
       selector:
         text: {}
     include_generic:
-      name: Include generic definitions
       selector:
         boolean: {}
 export:
-  name: Export components
-  description: Return filtered definitions as YAML.
   fields:
     category:
-      name: Category
       selector:
         select:
           options:
@@ -188,48 +125,36 @@ export:
           - panels
           - units
           - racks
+          translation_key: component_category
     type:
-      name: Type
       selector:
         text: {}
     id:
-      name: Component ID
       selector:
         text: {}
     include_generic:
-      name: Include generic definitions
       selector:
         boolean: {}
-
 export_unit:
-  name: Export portable Unit
-  description: Return the selected Unit and its dependencies as privacy-filtered YAML.
   fields:
     id:
-      name: Unit ID
       required: true
       selector:
         text: {}
 import_unit:
-  name: Import portable Unit
-  description: Import a complete Unit bundle with new IDs in a single transaction. Review community content before importing.
   fields:
     request_id:
-      name: Request ID
       required: true
       selector:
         text: {}
     yaml:
-      name: Portable YAML
       selector:
         text:
           multiline: true
     items:
-      name: Portable items
       selector:
         object: {}
     expected_revision:
-      name: Expected revision
       selector:
         number:
           min: 0

@@ -9,6 +9,7 @@ from .identifiers import allocate_id, parse_id, retype_id, category_rules
 from .references import resolve_aliases, rewrite, validate_references
 from .schemas import ComponentSchemas
 from .validation import require, validate_json_value
+from .messages import message
 
 _MUTATIONS = {'create', 'import', 'import_unit', 'update', 'replace', 'delete'}
 _TOKEN = re.compile(r'[A-Za-z0-9_-]{1,128}', re.ASCII)
@@ -34,24 +35,24 @@ class RegistryOperations:
         return export_unit(self.store.read(), self.schemas, identifier)
 
     def execute(self, operation, *, request_id, items, expected_revision=None):
-        require(operation in _MUTATIONS, 'Unknown mutation')
-        require(type(request_id) is str and _TOKEN.fullmatch(request_id) is not None, 'Invalid request_id')
-        require(type(items) is list and 1 <= len(items) <= 1000, 'items must contain 1 to 1000 records')
+        require(operation in _MUTATIONS, message('registry_unknown_mutation'))
+        require(type(request_id) is str and _TOKEN.fullmatch(request_id) is not None, message('registry_invalid_request_id'))
+        require(type(items) is list and 1 <= len(items) <= 1000, message('registry_items_must_contain_1_to_1000_records'))
         require(expected_revision is None or (type(expected_revision) is int and expected_revision >= 0),
-                'expected_revision must be a nonnegative integer')
+                message('registry_expected_revision_must_be_a_nonnegative_integer'))
         validate_json_value(items)
         items = deepcopy(items)
         encoded = json.dumps({'operation':operation, 'items':items, 'expected_revision':expected_revision},
                              ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False).encode('utf-8')
-        require(len(encoded) <= 1024*1024, 'Request exceeds 1 MiB')
+        require(len(encoded) <= 1024*1024, message('registry_request_exceeds_1_mib'))
         digest = hashlib.sha256(encoded).hexdigest()
         def mutate(state):
             ledger = state.setdefault('requests', {})
             if request_id in ledger:
                 receipt = ledger[request_id]
-                require(receipt['digest'] == digest, 'request_id already used for different input')
+                require(receipt['digest'] == digest, message('registry_request_id_already_used_for_different_input'))
                 return {**receipt['result'], 'replayed': True}
-            require(expected_revision is None or expected_revision == state['revision'], 'Registry revision conflict')
+            require(expected_revision is None or expected_revision == state['revision'], message('registry_registry_revision_conflict'))
             if operation == 'import_unit':
                 from .portable import validate_bundle
                 validate_bundle(items, self.schemas)
@@ -78,7 +79,7 @@ class RegistryOperations:
                     payload = {k: v for k, v in record.items() if k != id_field}
                     normalized = self.schemas.normalize(state, category, identity.type_code,
                                                         identifier, payload, exclude_id=identifier)
-                    require(normalized == record, f'{identifier}: record is not canonical')
+                    require(normalized == record, message('registry_value_record_is_not_canonical', p1=identifier))
             result = {'revision': state['revision'] + 1, 'results': results}
             ledger[request_id] = {'digest': digest, 'result': deepcopy(result)}
             return {**result, 'replayed': False}
@@ -89,22 +90,22 @@ class RegistryOperations:
         allocated, aliases = [], {}
         for item in items:
             require(type(item) is dict and set(item) <= {'category','type','record','alias'}
-                    and {'category','record'} <= set(item), 'Create item requires category and record; type is required unless a category default exists')
+                    and {'category','record'} <= set(item), message('registry_create_item_requires_category_and_record_type_is_required_unless_a_category_default_exists'))
             cat = item['category']
             rules = category_rules(self.schema, cat)
             tc = item.get('type', rules.get('default_type'))
-            require(tc is not None, 'Component type is required')
+            require(tc is not None, message('registry_component_type_is_required'))
             self.schemas.rule(cat, tc)
             ident = allocate_id(self.schema, state['counters'], cat, tc)
             alias = item.get('alias')
             if 'alias' in item:
-                require(type(alias) is str and _ALIAS.fullmatch(alias) is not None, 'Invalid import alias')
-                require(alias not in aliases, f'Duplicate import alias: {alias}')
+                require(type(alias) is str and _ALIAS.fullmatch(alias) is not None, message('registry_invalid_import_alias'))
+                require(alias not in aliases, message('registry_duplicate_import_alias_value', p1=alias))
                 aliases[alias] = ident
             allocated.append((cat, tc, ident, deepcopy(item['record']), alias))
         results = []
         for cat, tc, ident, record, alias in allocated:
-            require(type(record) is dict, 'record must be a mapping')
+            require(type(record) is dict, message('registry_record_must_be_a_mapping'))
             resolve_aliases(record, self.schemas.rule(cat, tc), aliases)
             if portable:
                 from .portable import unique_import_name
@@ -114,19 +115,19 @@ class RegistryOperations:
         return results
 
     def _edit(self, state, operation, item):
-        require(type(item) is dict and 'id' in item, 'Edit item requires id')
+        require(type(item) is dict and 'id' in item, message('registry_edit_item_requires_id'))
         old_id = item['id']
         ident = parse_id(self.schema, old_id)
-        require(ident.number != 0, 'Built-in generic definitions are immutable')
+        require(ident.number != 0, message('registry_built_in_generic_definitions_are_immutable'))
         cat = ident.category
         records = state['components'][cat]
-        require(old_id in records, f'Unknown component ID: {old_id}')
+        require(old_id in records, message('registry_unknown_component_id_value', p1=old_id))
         if operation == 'delete':
-            require(set(item) == {'id'}, 'Delete accepts only id')
+            require(set(item) == {'id'}, message('registry_delete_accepts_only_id'))
             del records[old_id]
             return {'id': old_id, 'deleted': True}
-        require(set(item) <= {'id','type','record','confirm_destructive'} and 'record' in item, 'Edit accepts id, record, optional type and confirm_destructive')
-        require(type(item['record']) is dict, 'record must be a mapping')
+        require(set(item) <= {'id','type','record','confirm_destructive'} and 'record' in item, message('registry_edit_accepts_id_record_optional_type_and_confirm_destructive'))
+        require(type(item['record']) is dict, message('registry_record_must_be_a_mapping'))
         tc = item.get('type', ident.type_code)
         new_id = retype_id(self.schema, old_id, tc)
         common = category_rules(self.schema, cat)

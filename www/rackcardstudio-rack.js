@@ -1,5 +1,6 @@
-// RackCardStudio Rack Card v0.2.0. Actual rack graphics and fixed slot geometry.
-import { RegistryDisplay,renderUnit,graphic,boxAt,RACK_WIDTH,U_HEIGHT,POST_WIDTH } from './rackcardstudio-unit.js?v=0.2.0';
+import './rackcardstudio-translations.js?v=2.0.0';
+// RackCardStudio Rack Card v0.3.0. Actual rack graphics and fixed slot geometry.
+import { RegistryDisplay,renderUnit,graphic,boxAt,RACK_WIDTH,U_HEIGHT,POST_WIDTH } from './rackcardstudio-unit.js?v=0.3.0';
 import { contrastColor } from './rackcardstudio-registry.js?v=0.3.0';
 const rackId=id=>typeof id==='string'&&/^rack_(open|bottom|both|wall|wheels|feet)_[1-9][0-9]*$/.test(id);
 const rackGeometry=rack=>{const type=rack.rack_type,top=['both','wall','wheels','feet'].includes(type)?96:0,bottom=['bottom','both'].includes(type)?192:['wall','wheels','feet'].includes(type)?96:0,support=['wheels','feet'].includes(type)?96:0,opening=rack.rack_size*U_HEIGHT;return {width:RACK_WIDTH,top,bottom,support,opening,height:top+opening+bottom+support};};
@@ -34,7 +35,7 @@ class RackCardStudioRack extends RegistryDisplay{
  get errorLabel(){return 'Rack Error';}
  setConfig(config){this.configure(config,'rack_id',rackId);}
  signatureData(snapshot){return [snapshot.rack,snapshot.units];}
- render(snapshot){this.rack=snapshot.rack;return renderRack(snapshot.rack,snapshot.units,this._hass,this.config.language??'en');}
+ render(snapshot){this.rack=snapshot.rack;return renderRack(snapshot.rack,snapshot.units,this._hass,this.localeLanguage??'en');}
  getCardSize(){return this.rack?.rack_size??6;}
 }
 if(!customElements.get('rackcardstudio-rack'))customElements.define('rackcardstudio-rack',RackCardStudioRack);
