@@ -38,6 +38,8 @@ All colors are opaque six-digit hex; transparency is not a Rack or Unit color op
 
 ## Placement
 
+When enabled, U numbers appear on both posts, vertically centered within every 168 px U. The bold 16 px numbers occupy the unobstructed outer portion of the 84 px ear area, mirrored left/right, with automatic black/white contrast against the ear metal (or rack frame for an empty slot or a Unit without ears). They do not add to the rack width or cover holes and screws.
+
 Each `units` entry contains `unit_id` and `start_u`. `start_u` is the lowest numeric slot occupied, independent of visual numbering direction. A 2U Unit with `start_u: 2` occupies slots 2 and 3; top-to-bottom places slot 2 above 3, bottom-to-top places 3 above 2. Screws follow the physical top-to-bottom pair order of the Unit, not the numbering direction. Occupancy is derived from Unit size and prevents overlaps or overflow. One Unit definition can be installed in at most one Rack. Removing a placement does not delete the Unit.
 
 ```yaml

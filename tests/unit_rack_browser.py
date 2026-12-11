@@ -100,7 +100,7 @@ def main():
             check(style(shelf.querySelector('.rcs-unit-body'),'backgroundColor')==='rgb(173, 185, 193)','Shelf exposed background inherits Rack BG');
             const vent=root.querySelector('[data-unit-type=blank] .rcs-unit-body');check(size(vent)==='1632x336'&&vent.style.backgroundSize==='96px 168px'&&vent.style.backgroundRepeat==='repeat'&&decodeURIComponent(vent.style.backgroundImage).includes('#ADB9C1'),'2U vent repeats actual 1U tile with Rack BG holes');
             check(size(root.querySelector('.rcs-cable-face'))==='1632x168'&&decoded(root.querySelector('.rcs-cable-face')).includes('brushOpening1'),'Cable face uses supplied full-height SVG');
-            check([...root.querySelectorAll('.rcs-u-number')].map(x=>x.textContent).join(',')==='1,2,3,4,5,6','Top-to-bottom U numbering');
+            check([...root.querySelectorAll('.rcs-u-number[data-side=left]')].map(x=>x.textContent).join(',')==='1,2,3,4,5,6','Top-to-bottom U numbering');
             const stand=await mountCard('unit','unit_equip_1');const sr=stand.shadowRoot.querySelector('.rcs-unit');
             check(size(sr)==='1800x168'&&sr.querySelectorAll('.rcs-ear').length===2&&!sr.querySelector('.rcs-screw'),'Standalone Unit with ears but no screws or posts');
             check(decoded(sr.querySelector('.rcs-ear')).includes('#E7E8E3')&&style(sr,'backgroundColor')==='rgb(231, 232, 227)','Standalone Unit uses its own opaque BG');
@@ -117,7 +117,7 @@ def main():
                 if(type==='wheels'||type==='feet')check(drawing.querySelectorAll('.rcs-support').length===2&&drawing.querySelector('.rcs-support').style.height==='96px'&&decoded(drawing.querySelector('.rcs-support')).includes('#BFC5CA'),`${type} supports use common steel at native size`);
             }
             const bottom={...fixtureRack,numbering_direction:'bottom_to_top'};const reversed=rackModule.renderRack(bottom,fixture.views.rack_bottom_1.units,mockHass).root;
-            check(reversed.querySelector('[data-unit-type=equip]').style.top==='840px'&&[...reversed.querySelectorAll('.rcs-u-number')].map(x=>x.textContent).join(',')==='6,5,4,3,2,1','Bottom-to-top slot mapping');
+            check(reversed.querySelector('[data-unit-type=equip]').style.top==='840px'&&[...reversed.querySelectorAll('.rcs-u-number[data-side=left]')].map(x=>x.textContent).join(',')==='6,5,4,3,2,1','Bottom-to-top slot mapping');
             const allImages=[...root.querySelectorAll('img'),...sr.querySelectorAll('img')];await Promise.all(allImages.map(img=>img.decode()));check(allImages.every(img=>img.naturalWidth>0),'All assembled SVG source images decode');
             const snapshotRoot=rackCard.shadowRoot.querySelector('.rcs-rack');for(const cb of callbacks)cb();await new Promise(r=>setTimeout(r,100));check(rackCard.shadowRoot.querySelector('.rcs-rack')===snapshotRoot,'Unchanged registry notifications do not rebuild Rack');
             stand.remove();rackCard.remove();await waitFor(()=>callbacks.size===0);check(callbacks.size===0,'Shared subscription released after nested components disconnect');

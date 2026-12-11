@@ -15,7 +15,7 @@ def flatten(node,path=()):
     else: yield path,node
 class LocalizationTests(unittest.TestCase):
     def test_catalogs(self):
-        frontend=ROOT/'www/translations'
+        frontend=ROOT/'custom_components/rackcardstudio/frontend/translations'
         native=ROOT/'custom_components/rackcardstudio/translations'
         for directory in [frontend,native]:
             en=dict(flatten(read(directory/'en.json')))

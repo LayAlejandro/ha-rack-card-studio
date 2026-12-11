@@ -1,4 +1,7 @@
-# RackCardStudio for Home Assistant
+# RackCardStudio
+
+![RackCardStudio](custom_components/rackcardstudio/brand/logo.png#gh-light-mode-only)
+![RackCardStudio](custom_components/rackcardstudio/brand/dark_logo.png#gh-dark-mode-only)
 
 Interactive rack and equipment visualization for Home Assistant.
 
@@ -21,7 +24,7 @@ Modular, hardware-independent visualization, monitoring and management of physic
 
 ## Icons
 
-All 58 SVG sources belong in `icons/`. `www/rackcardstudio-icons.js` provides the project-local `rackcardstudio:` namespace and full SVG markup. The cluster and passive preview use this bundle directly, preserving independent outline and background colors without the external Custom Icon integration. Active ports retain their existing embedded graphics. USB-C uses one symmetrical asset. This is not a native `ha-icon` provider. See [icon notes](docs/icons.md).
+All 58 SVG sources belong in `icons/`. `custom_components/rackcardstudio/frontend/rackcardstudio-icons.js` provides the project-local `rackcardstudio:` namespace and full SVG markup. The cluster and passive preview use this bundle directly, preserving independent outline and background colors without the external Custom Icon integration. Active ports retain their existing embedded graphics. USB-C uses one symmetrical asset. This is not a native `ha-icon` provider. See [icon notes](docs/icons.md).
 
 ## JavaScript and color configuration
 
@@ -104,3 +107,5 @@ Define 1U–4U panels with fixed total widths, HTML/CSS tables with live HA valu
 Software: [GNU GPLv3](LICENSE). Original SVG artwork: [CC BY 4.0](icons/LICENSE.md), including embedded copies. Contributions must be compatible with these licenses.
 
 RackCardStudio is free software. Voluntary donations are welcome in principle; a funding link will be published when a funding account is available. There are no paid features or mandatory fees.
+
+**Privacy:** Do not store credentials, passwords, tokens or other secrets in Card configurations, descriptions or embedded content. Such content can be visible to authenticated dashboard users; inclusion is at your own risk.

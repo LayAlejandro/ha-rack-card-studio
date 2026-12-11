@@ -127,7 +127,7 @@ class Operations(unittest.TestCase):
 class Adapter(unittest.IsolatedAsyncioTestCase):
     async def test_registration_and_query_dispatch(self):
         # Test the adapter contract with mock HA interfaces. No live HA runtime.
-        from custom_components.rackcardstudio import async_setup
+        from custom_components.rackcardstudio import async_setup, async_setup_entry, async_unload_entry
         registrations={}; events=[]; websocket_commands=[]
         tmp=tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup)
         async def executor(fn): return fn()
@@ -140,15 +140,33 @@ class Adapter(unittest.IsolatedAsyncioTestCase):
             'homeassistant.components':types.SimpleNamespace(websocket_api=types.SimpleNamespace(websocket_command=lambda schema:lambda f:f,async_response=lambda f:f,async_register_command=lambda hass,fn:websocket_commands.append(fn))),
             'homeassistant.auth.permissions.const':types.SimpleNamespace(POLICY_READ='read'),
             'homeassistant.core':types.SimpleNamespace(SupportsResponse=types.SimpleNamespace(ONLY='only',OPTIONAL='optional'),callback=lambda f:f),
-            'homeassistant.exceptions':types.SimpleNamespace(HomeAssistantError=Error,ServiceValidationError=Error),
+            'homeassistant.exceptions':types.SimpleNamespace(HomeAssistantError=Error,ServiceValidationError=Error,ConfigEntryNotReady=Error),
+            'homeassistant.components.http':types.SimpleNamespace(StaticPathConfig=lambda *args: args),
+            'homeassistant.components.lovelace':types.SimpleNamespace(LOVELACE_DATA='lovelace',MODE_STORAGE='storage'),
             'homeassistant.helpers.service':types.SimpleNamespace(async_register_admin_service=register),
         }
         hass=types.SimpleNamespace(config=types.SimpleNamespace(path=lambda filename: str(Path(tmp.name)/filename)),data={},async_add_executor_job=executor,bus=types.SimpleNamespace(async_fire=lambda *a,**kw:events.append(a)))
-        with patch.dict(sys.modules,modules): self.assertTrue(await async_setup(hass,{}))
+        async def static(paths): self.assertEqual(len(paths),4)
+        hass.http=types.SimpleNamespace(async_register_static_paths=static)
+        hass.services=types.SimpleNamespace(async_remove=lambda domain,name: registrations.pop(name,None))
+        entry=types.SimpleNamespace()
+        with patch.dict(sys.modules,modules):
+            self.assertTrue(await async_setup(hass,{}))
+            self.assertEqual(registrations,{})
+            self.assertTrue(await async_setup_entry(hass,entry))
         self.assertEqual(set(registrations),{'create','import','update','replace','delete','query','export','export_unit','import_unit'})
         handler,kw=registrations['query']; self.assertEqual(kw['supports_response'],'only')
         result=await handler(types.SimpleNamespace(data={'category':'ethernet_ports','type':'sfp'},return_response=True,context=None))
         self.assertEqual(result['components']['ethernet_ports'][0]['port_id'],'epc_sfp_0')
         with self.assertRaises(Error): await handler(types.SimpleNamespace(data={'unknown':1},return_response=True,context=None))
         self.assertEqual(events,[])
+        create, _ = registrations['create']
+        await create(types.SimpleNamespace(data={'request_id':'lifecycle-test','items':[port('Lifecycle example')]},return_response=True,context=None))
+        before = (Path(tmp.name)/'rackcardstudio_registry.json').read_bytes()
         self.assertEqual([f.__name__ for f in websocket_commands],['ws_view','ws_subscribe'])
+        self.assertTrue(await async_unload_entry(hass,entry)); self.assertEqual(registrations,{})
+        self.assertIsNone(hass.data['rackcardstudio']['registry'])
+        with patch.dict(sys.modules,modules): self.assertTrue(await async_setup_entry(hass,entry))
+        self.assertEqual(len(registrations),9)
+        self.assertEqual(len(websocket_commands),2)
+        self.assertEqual((Path(tmp.name)/'rackcardstudio_registry.json').read_bytes(),before)

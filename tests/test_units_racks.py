@@ -170,7 +170,7 @@ class UnitRackTests(unittest.TestCase):
         self.op('import',*items);original=self.file.read_bytes();text=self.ops.export_unit('unit_equip_1')['yaml']
         for value in (secret,entity,'Private Unit','Private Port','Private Cluster','Private Table','Private Card','Private Media','epc_rj45_1','custom:secret','https://example.test','pill_labels','status_maps','fault_rules','vlans','color_entity','bindings','parent_unit_id'):
             self.assertNotIn(value,text)
-        self.assertIn('#112233',text);self.assertIn('/local/rackcardstudio-placeholder.svg',text);self.assertEqual(self.file.read_bytes(),original)
+        self.assertIn('#112233',text);self.assertIn('/rackcardstudio/assets/rackcardstudio-placeholder.svg',text);self.assertEqual(self.file.read_bytes(),original)
         bundle=yaml.safe_load(text);first=self.op('import_unit',*bundle);second=self.op('import_unit',*bundle)
         self.assertNotEqual(first['results'][-1]['id'],second['results'][-1]['id']);self.assertEqual(self.get('unit_equip_2')['description'],'');self.assertEqual(self.get('epc_rj45_2')['entities'],{})
         self.assertEqual(self.get('cid_swi_2')['ports']['R01C01']['port_id'],'epc_rj45_2')

@@ -58,7 +58,7 @@ data:
         components:
           - width: 170
             height: 148
-            source: /local/rackcardstudio-example.gif
+            source: /rackcardstudio/assets/rackcardstudio-example.gif
             media_type: image
             alt: Animated port activity
             fit: contain

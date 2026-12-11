@@ -4,8 +4,8 @@ import json
 ROOT=Path(__file__).resolve().parents[1]
 def serve(page,html):
     page.set_content(html)
-    sources={p.name:p.read_text() for p in (ROOT/'www').glob('*.js')}
-    catalogs={p.name:json.loads(p.read_text()) for p in (ROOT/'www/translations').glob('*.json')}
+    sources={p.name:p.read_text() for p in (ROOT/'custom_components/rackcardstudio/frontend').glob('*.js')}
+    catalogs={p.name:json.loads(p.read_text()) for p in (ROOT/'custom_components/rackcardstudio/frontend/translations').glob('*.json')}
     page.evaluate(r'''({sources,catalogs})=>{
       const originalFetch=window.fetch.bind(window);
       window.fetch=async (url,options)=>{const u=new URL(url,document.baseURI);if(u.origin==='https://rcs-catalog.example'){const value=catalogs[u.pathname.split('/').at(-1)];return new Response(value?JSON.stringify(value):'',{status:value?200:404,headers:{'Content-Type':'application/json'}});}return originalFetch(url,options);};

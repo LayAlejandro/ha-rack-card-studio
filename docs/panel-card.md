@@ -121,7 +121,7 @@ The HA card helper creates the card, and the Panel supplies the current `hass` o
 | `muted` | No | `true` | Video: mute audio initially |
 | `controls` | No | `false` | Video: show native controls |
 
-Image formats: PNG, JPG/JPEG, GIF, SVG and WebP (including browser-supported animated formats). Video formats: MP4 and WebM. The source path must have a corresponding file extension; query strings and fragments are permitted. Use `media_type: video` for a video source. File contents and codecs must be supported by the browser; browser autoplay, mixed-content, authorization and remote-host policies still apply. Prefer local media in `/config/www/` (served as `/local/`). Never include credentials, private access tokens or other secrets in panel content. Remote media is requested directly by the viewing browser.
+Image formats: PNG, JPG/JPEG, GIF, SVG and WebP (including browser-supported animated formats). Video formats: MP4 and WebM. The source path must have a corresponding file extension; query strings and fragments are permitted. Use `media_type: video` for a video source. File contents and codecs must be supported by the browser; browser autoplay, mixed-content, authorization and remote-host policies still apply. Prefer local media in `/config/custom_components/rackcardstudio/frontend/` (served as `/local/`). Never include credentials, private access tokens or other secrets in panel content. Remote media is requested directly by the viewing browser.
 
 - `contain`: keep proportions, show the whole image or video, and leave unused space if necessary.
 - `cover`: keep proportions and fill the allocated rectangle, cropping as necessary.
@@ -170,7 +170,7 @@ panel_id: panel_table_1
 language: auto
 ```
 
-`language` is optional (BCP 47 tag or `auto`) for built-in display messages. User-authored table text, embedded card configuration, and media descriptions are preserved. See [panel registry examples](../examples/panel-registry.yaml) for all three types and [panel dashboard examples](../examples/panel-cards.yaml) for standalone use. If using the example media panel, copy `examples/media/active-port-activity.gif` to `/config/www/rackcardstudio-example.gif`.
+`language` is optional (BCP 47 tag or `auto`) for built-in display messages. User-authored table text, embedded card configuration, and media descriptions are preserved. See [panel registry examples](../examples/panel-registry.yaml) for all three types and [panel dashboard examples](../examples/panel-cards.yaml) for standalone use. If using the example media panel, copy `examples/media/active-port-activity.gif` to `/config/custom_components/rackcardstudio/frontend/rackcardstudio-example.gif`.
 
 Query and export using `category: panels`, optionally `type: table`, `card` or `media`, or an individual `id`. Use the existing `update`, `replace`, and `delete` actions. A supplied `components` list replaces the previous list. Removing components or changing panel type requires `confirm_destructive: true`. A type change must supply the replacement `components` list and retains the numeric part of the panel ID; update any external dashboard YAML references to the new ID. Invalid geometry or content causes the entire registry transaction to fail.
 

@@ -1,44 +1,40 @@
 # Installation
 
-Requires Home Assistant 2026.12 or later.
+Requires Home Assistant 2026.12 or later. RackCardStudio is one integration; no separate dashboard plugin, icon integration or translation installation is needed.
 
-## Registry
+## Install and activate
 
-1. Copy `custom_components/rackcardstudio/` into `/config/custom_components/rackcardstudio/`.
-2. Add the following top-level entry to the existing `/config/configuration.yaml`:
+After public release, install RackCardStudio through **Settings → Marketplace**. For a public repository not yet in the catalog, use **Add from link** with the repository URL. Restart if HA requests it, then add **RackCardStudio** under **Settings → Devices & services → Add integration**. Confirm the setup form. One instance per HA installation is supported; no credentials, external account or language setting is needed.
 
-   ```yaml
-   rackcardstudio:
-   ```
-
-3. Restart Home Assistant to register the integration's actions. The persistent registry is `/config/rackcardstudio_registry.json`.
-4. Open **Tools → Actions**. Use `rackcardstudio.create` or `rackcardstudio.import` to create Ethernet Port Definitions, clusters, panels, Units and Racks. See [registry operations](registry/operations.md).
+For private testing, copy the supplied `custom_components/rackcardstudio/` folder into `/config/custom_components/`, restart HA, and add the integration as described above. Do not add `rackcardstudio:` to `configuration.yaml`.
 
 ## Dashboard resources
 
-Copy these files into `/config/www/`. Add the following seven as JavaScript module resources:
+With storage-managed resources (the default), RackCardStudio automatically registers its versioned JavaScript module. YAML dashboards can also use storage-managed resources. Do not add duplicate module entries.
 
-| Resource | Version |
-|---|---|
-| `/local/rackcardstudio-translations.js?v=2.0.0` | 2.0.0 |
-| `/local/ethernet-port-popup.js?v=1.7` | 1.7 |
-| `/local/ethernet-port.js?v=2.4` | 2.4 |
-| `/local/ethernet-network-cluster.js?v=1.9` | 1.9 |
-| `/local/rackcardstudio-panel.js?v=0.3.0` | 0.3.0 |
-| `/local/rackcardstudio-unit.js?v=0.3.0` | 0.3.0 |
-| `/local/rackcardstudio-rack.js?v=0.3.0` | 0.3.0 |
+If you explicitly set `lovelace.resource_mode: yaml`, add the following single entry to your existing `lovelace.resources` list (merge with your other resources; do not replace them):
 
-The cards import their required shared modules automatically; copy them alongside the resource files without adding separate resource entries:
+```yaml
+lovelace:
+  resource_mode: yaml
+  resources:
+    - url: /rackcardstudio/loader.js
+      type: module
+```
 
-- `rackcardstudio-icons.js` (0.4.0)
-- `rackcardstudio-registry.js` (0.3.0)
-- `rackcardstudio-cluster-config.js` (0.4.0)
+Reload dashboard resources and refresh the dashboard. The stable loader points to the current versioned module directory. YAML resources are never rewritten by the integration. The integration serves only its shipped frontend assets, not your registry or configuration directory. All modules and catalogs are installed together.
 
-Copy the entire `www/translations/` directory into `/config/www/translations/` so the shared module can load its JSON catalogs. See [language preferences](translations.md).
+## Updates and removal
 
-Copy `rackcardstudio-placeholder.svg` to `/config/www/` for portable media placeholders.
+Update the integration through Marketplace once published (or replace its whole integration directory for private testing), restart HA, and refresh the browser or Companion App. The versioned resource URL changes on release; YAML-managed installations retain their stable loader URL. The registry remains at `/config/rackcardstudio_registry.json`, outside the integration directory. Back it up with your HA configuration.
 
-Refresh the browser after adding or changing JavaScript resource URLs. Generic active and passive ports do not require hardware integrations. The SVG bundle supplies the project's `rackcardstudio:` namespace internally; no separate Custom Icon integration is needed.
+Removing the config entry deactivates registry actions and removes RackCardStudio's storage-managed dashboard resource; YAML-managed installations must remove the resource entry manually. A restart clears previously registered static routes and loaded browser modules. User equipment definitions are retained. Removing the software does not delete your registry.
+
+## Privacy and display
+
+Do not put passwords, API tokens, credentials or other secrets in equipment names, descriptions, table markup, embedded cards, media URLs or other configurations. Such metadata can be visible to authenticated dashboard users; any inclusion is at your own risk. Use HA's permission and secret-management mechanisms instead. Ordinary registry exports are not sanitized; review portable exports before sharing.
+
+RackCardStudio uses fixed equipment dimensions. The dashboard scrolls horizontally when needed and vertically for tall racks. This also applies in the HA Companion App; no automatic graphic scaling is performed. Embedded custom HA cards still need their own installed resources. See [language preferences](translations.md) and [registry operations](registry/operations.md).
 
 ## First cluster
 
@@ -48,7 +44,7 @@ Registry actions and configuration changes require HA administrator access. Auth
 
 ## First panel
 
-Import the [three panel definitions](../examples/panel-registry.yaml) through **Tools → Actions**. Use the returned `panel_id` values in the [dashboard example](../examples/panel-cards.yaml). Copy the existing `examples/media/active-port-activity.gif` to `/config/www/rackcardstudio-example.gif` if using the example media source. For custom HA cards, install their own dashboard resources as usual. See [Panel Cards](panel-card.md) for content and geometry.
+Import the [three panel definitions](../examples/panel-registry.yaml) through **Tools → Actions**. Use the returned `panel_id` values in the [dashboard example](../examples/panel-cards.yaml). The example media is bundled and served automatically. For custom HA cards, install their own dashboard resources as usual. See [Panel Cards](panel-card.md) for content and geometry.
 
 ## First Unit and Rack
 
