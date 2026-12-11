@@ -8,6 +8,16 @@ _LOGGER = logging.getLogger(__name__)
 OPERATIONS = ('create','import','update','replace','delete','query','export','export_unit','import_unit')
 
 
+def _validate_config(config):
+    """Use Home Assistant's config-entry-only schema when validating YAML."""
+    from homeassistant.helpers import config_validation as cv
+
+    return cv.config_entry_only_config_schema(DOMAIN)(config)
+
+
+CONFIG_SCHEMA = _validate_config
+
+
 async def async_setup(hass, config):
     """Register the static routes and WebSocket commands once per HA process."""
     if DOMAIN in hass.data:
