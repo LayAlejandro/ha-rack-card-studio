@@ -714,5 +714,12 @@
         "racks": "机架"
       }
     }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "RackCardStudio"
+      }
+    }
   }
 }

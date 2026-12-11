@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0
+
+- Package the frontend, translation catalogs, branding and runtime media within the integration; use a single versioned entry point and stable YAML resource loader.
+- Add single-entry setup, storage-managed resource registration and removal, and persistent registry lifecycle handling.
+- Standardize release versions, correct native regional language filenames and retry transient connection/catalog failures.
+- Render both-side, high-contrast 16 px U numbers within the mounting area without changing rack width.
+- Add Marketplace metadata, validation workflows, privacy guidance and installation instructions for HA 2026.12 and later.
+
 ## Registry 0.8.0 / Localization 2.0.0
 
 - Add German, French, Dutch, Italian, Polish, Portuguese, Russian, Simplified Chinese and regional Mexican/Spain Spanish catalogs; retain the original English and Spanish catalogs. Validate new catalog keys and placeholders.

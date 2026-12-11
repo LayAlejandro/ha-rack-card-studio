@@ -714,5 +714,12 @@
         "racks": "Стойки"
       }
     }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "RackCardStudio"
+      }
+    }
   }
 }

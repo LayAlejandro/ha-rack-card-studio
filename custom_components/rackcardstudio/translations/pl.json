@@ -714,5 +714,12 @@
         "racks": "Szafy"
       }
     }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "RackCardStudio"
+      }
+    }
   }
 }

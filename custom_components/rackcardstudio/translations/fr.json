@@ -714,5 +714,12 @@
         "racks": "Baies"
       }
     }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "RackCardStudio"
+      }
+    }
   }
 }

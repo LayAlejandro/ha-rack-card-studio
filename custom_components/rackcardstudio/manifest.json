@@ -1,13 +1,20 @@
 {
   "domain": "rackcardstudio",
   "name": "RackCardStudio",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "documentation": "https://github.com/LayAlejandro/ha-rack-card-studio",
-  "codeowners": [],
-  "iot_class": "local_push",
+  "codeowners": [
+    "@LayAlejandro"
+  ],
+  "iot_class": "calculated",
   "integration_type": "service",
   "requirements": [],
   "dependencies": [
+    "http",
+    "lovelace",
     "websocket_api"
-  ]
+  ],
+  "config_flow": true,
+  "single_config_entry": true,
+  "issue_tracker": "https://github.com/LayAlejandro/ha-rack-card-studio/issues"
 }

@@ -69,7 +69,7 @@ def export_unit(state, schemas, identifier):
                     component['config'] = {'type':'markdown','content':' '}
                 else:
                     component.update({k:deepcopy(v) for k,v in old.items() if k in MEDIA_FIELDS})
-                    component.update(source='/local/rackcardstudio-placeholder.svg', media_type='image')
+                    component.update(source='/rackcardstudio/assets/rackcardstudio-placeholder.svg', media_type='image')
                 record['components'].append(component)
         elif cat == 'units':
             for group, field in [('clusters','cluster_id'),('panels','panel_id')]:

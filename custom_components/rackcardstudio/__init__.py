@@ -1,12 +1,17 @@
 """Home Assistant adapter for the RackCardStudio registry."""
 from functools import partial
+from .frontend_resources import release_version, register_static, ensure_resource, remove_resource
 import logging
 
 DOMAIN = 'rackcardstudio'
 _LOGGER = logging.getLogger(__name__)
+OPERATIONS = ('create','import','update','replace','delete','query','export','export_unit','import_unit')
+
 
 async def async_setup(hass, config):
-    """Register administrator-only registry actions and initialize the catalog."""
+    """Register the static routes and WebSocket commands once per HA process."""
+    if DOMAIN in hass.data:
+        return True
     import probatio
     from homeassistant.core import SupportsResponse, callback
     from homeassistant.components import websocket_api
@@ -14,25 +19,16 @@ async def async_setup(hass, config):
     from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
     from homeassistant.helpers.service import async_register_admin_service
     from .registry.messages import message, error_details
-    from .registry.storage import RegistryStore, StorageError, DurabilityError
-    from .registry.operations import RegistryOperations
+    from .registry.storage import StorageError, DurabilityError
     from .registry.validation import ValidationError, require
     from .registry.yaml_input import load_items
     from .registry.views import component_view
 
-    def initialize():
-        store = RegistryStore(hass.config.path('rackcardstudio_registry.json'))
-        store.read()
-        return RegistryOperations(store)
+    version = await hass.async_add_executor_job(release_version)
+    await register_static(hass, version)
+    hass.data[DOMAIN] = {'version': version, 'registry': None}
 
-    try:
-        registry = await hass.async_add_executor_job(initialize)
-    except (StorageError, ValueError, OSError) as exc:
-        _LOGGER.error('Cannot initialize RackCardStudio registry: %s', exc)
-        return False
-    hass.data[DOMAIN] = registry
-
-    def dispatch(operation, data):
+    def dispatch(registry, operation, data):
         if operation == 'export_unit':
             require(set(data) == {'id'}, message('registry_provide_a_unit_id'))
             return registry.export_unit(data['id'])
@@ -49,8 +45,11 @@ async def async_setup(hass, config):
 
     def handler_for(operation):
         async def handler(call):
+            registry = hass.data[DOMAIN]['registry']
+            if registry is None:
+                raise HomeAssistantError('RackCardStudio is not configured or is unloaded')
             try:
-                result = await hass.async_add_executor_job(partial(dispatch, operation, dict(call.data)))
+                result = await hass.async_add_executor_job(partial(dispatch, registry, operation, dict(call.data)))
             except DurabilityError as exc:
                 _LOGGER.error('Registry operation failed: %s', exc)
                 raise HomeAssistantError(**error_details(exc, 'registry_failure')) from exc
@@ -65,13 +64,20 @@ async def async_setup(hass, config):
             return result if call.return_response else None
         return handler
 
-    action_schema = probatio.Schema({}, extra=probatio.ALLOW_EXTRA)
-    for operation in ('create','import','update','replace','delete','query','export','export_unit','import_unit'):
-        async_register_admin_service(hass, DOMAIN, operation, handler_for(operation), schema=action_schema,
-            supports_response=SupportsResponse.ONLY if operation in ('query','export','export_unit') else SupportsResponse.OPTIONAL)
+    def register_actions():
+        action_schema = probatio.Schema({}, extra=probatio.ALLOW_EXTRA)
+        for operation in OPERATIONS:
+            async_register_admin_service(hass, DOMAIN, operation, handler_for(operation), schema=action_schema,
+                supports_response=SupportsResponse.ONLY if operation in ('query','export','export_unit') else SupportsResponse.OPTIONAL)
+    hass.data[DOMAIN]['register_actions'] = register_actions
+
     @websocket_api.websocket_command({probatio.Required('type'): DOMAIN + '/view', probatio.Required('component_id'): str})
     @websocket_api.async_response
     async def ws_view(hass, connection, msg):
+        registry = hass.data[DOMAIN]['registry']
+        if registry is None:
+            connection.send_error(msg['id'], 'not_loaded', 'RackCardStudio is not configured or is unloaded')
+            return
         try:
             state = await hass.async_add_executor_job(registry.store.read)
             user = connection.user
@@ -83,17 +89,72 @@ async def async_setup(hass, config):
             safe_message = str(exc) if not isinstance(exc, StorageError) else 'Registry view unavailable'
             connection.send_error(msg['id'], 'invalid_config', safe_message, **details)
             return
+        if registry is not hass.data[DOMAIN]['registry']:
+            connection.send_error(msg['id'], 'not_loaded', 'RackCardStudio is not configured or is unloaded')
+            return
         connection.send_result(msg['id'], result)
 
     @websocket_api.websocket_command({probatio.Required('type'): DOMAIN + '/subscribe'})
     @callback
     def ws_subscribe(hass, connection, msg):
+        if hass.data[DOMAIN]['registry'] is None:
+            connection.send_error(msg['id'], 'not_loaded', 'RackCardStudio is not configured or is unloaded')
+            return
         @callback
         def changed(event):
-            connection.send_event(msg['id'], {'revision': event.data['revision']})
+            if hass.data[DOMAIN]['registry'] is not None:
+                connection.send_event(msg['id'], {'revision': event.data['revision']})
         connection.subscriptions[msg['id']] = hass.bus.async_listen('rackcardstudio_registry_changed', changed)
         connection.send_result(msg['id'])
 
     websocket_api.async_register_command(hass, ws_view)
     websocket_api.async_register_command(hass, ws_subscribe)
     return True
+
+
+async def async_setup_entry(hass, entry):
+    """Activate the single config entry and register its services and resource."""
+    from homeassistant.exceptions import ConfigEntryNotReady
+    from .registry.storage import RegistryStore, StorageError
+    from .registry.operations import RegistryOperations
+
+    def initialize():
+        store = RegistryStore(hass.config.path('rackcardstudio_registry.json'))
+        state = store.read()
+        return RegistryOperations(store), state['revision']
+
+    state = hass.data[DOMAIN]
+    try:
+        registry, revision = await hass.async_add_executor_job(initialize)
+    except (StorageError, ValueError, OSError) as exc:
+        _LOGGER.error('Cannot initialize RackCardStudio registry: %s', exc)
+        raise ConfigEntryNotReady('Cannot initialize RackCardStudio registry') from exc
+    state['registry'] = registry
+    try:
+        await ensure_resource(hass, state['version'])
+        state['register_actions']()
+    except Exception as exc:
+        state['registry'] = None
+        for operation in OPERATIONS:
+            hass.services.async_remove(DOMAIN, operation)
+        _LOGGER.exception('Cannot activate RackCardStudio')
+        raise ConfigEntryNotReady('Cannot activate RackCardStudio') from exc
+    entry.runtime_data = registry
+    # Existing dashboard subscriptions may still be active after a reload.
+    if state.get('activated'):
+        hass.bus.async_fire('rackcardstudio_registry_changed', {'revision': revision})
+    state['activated'] = True
+    return True
+
+
+async def async_unload_entry(hass, entry):
+    """Deactivate services; keep persistent registry and static routes intact."""
+    hass.data[DOMAIN]['registry'] = None
+    for operation in OPERATIONS:
+        hass.services.async_remove(DOMAIN, operation)
+    return True
+
+
+async def async_remove_entry(hass, entry):
+    """Remove our dashboard resource only; never remove user registry data."""
+    await remove_resource(hass)
