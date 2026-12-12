@@ -2,6 +2,7 @@
 
 RackCardStudio stores component definitions in one persistent registry. Use YAML actions in Home Assistant **Tools → Actions** to create, query, update, replace, delete, import or export definitions. Dashboard YAML references their generated IDs.
 
+- [Using your own Home Assistant entities — step-by-step guide](entity-associations.md)
 - [Registry operations](registry/operations.md)
 - [Ethernet Port Definitions](ethernet-port.md)
 - [Cluster Card parameters and configuration](cluster-card.md)

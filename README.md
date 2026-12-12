@@ -12,6 +12,20 @@ RackCardStudio is intended for home users and homelab operators. It focuses on s
 
 Modular, hardware-independent visualization, monitoring and management of physical equipment. A central registry stores component definitions; YAML actions create and manage component definitions.
 
+## Using your own Home Assistant entities
+
+**Use the entities you already have in Home Assistant.** RackCardStudio is hardware-independent and integration-independent: the graphical layout of your equipment is separate from the source of its live information. No manufacturer-specific RackCardStudio integration is required.
+
+- Associate your own entities and attributes with active Ethernet ports to show connection status, speed, PoE, VLANs, traffic and other available readings.
+- Display live values from servers, NAS devices, UPS units, routers and other equipment in Table Panels, with configurable formatting and colors.
+- Embed native Home Assistant cards or already-installed custom cards in Card Panels, including their normal interactive controls.
+- Use template entities and helpers for calculated or normalized readings.
+- Import a shared equipment layout and associate it with your own local entities.
+
+All live associations are optional. Build static equipment representations first and add live readings whenever you have them. RackCardStudio does not independently discover equipment or collect hardware telemetry; it uses the information and controls provided by Home Assistant. Units and Racks assemble the configured Clusters and Panels without duplicating their entity associations.
+
+**[Using your own Home Assistant entities — step-by-step guide](docs/entity-associations.md)**: find your entity IDs, connect active ports, create live Table and Card Panels, and restore local associations after importing shared equipment.
+
 ## Components
 
 - Active RJ45 and SFP port graphics and configurable status colors.

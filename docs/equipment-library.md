@@ -34,7 +34,7 @@ data:
         blank_style: vented
 ```
 
-See [portable equipment example](../examples/portable-unit.yaml) for a complete dependency bundle. The registry requires a closed bundle with one Unit and only its dependencies; aliases are resolved and new local IDs allocated in one transaction. Names are made unique automatically when imported again. A new request ID creates a new instance; an identical retry with the same ID returns the original receipt. No rack is created or modified. Review community YAML before import, particularly manually added HA card configs and media URLs; administrator import is not an execution sandbox for third-party HA cards. Restore your local entity bindings, descriptions and custom panel content afterward.
+See [portable equipment example](../examples/portable-unit.yaml) for a complete dependency bundle. The registry requires a closed bundle with one Unit and only its dependencies; aliases are resolved and new local IDs allocated in one transaction. Names are made unique automatically when imported again. A new request ID creates a new instance; an identical retry with the same ID returns the original receipt. No rack is created or modified. Review community YAML before import, particularly manually added HA card configs and media URLs; administrator import is not an execution sandbox for third-party HA cards. Restore your local entity bindings, descriptions and custom panel content afterward. Follow [associating your entities with imported equipment](entity-associations.md#6-associate-your-entities-with-imported-equipment) for the workflow, including querying the new local IDs, updating Ethernet Port Definitions and restoring Panel content.
 
 ## Community submission
 
