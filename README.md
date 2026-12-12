@@ -109,7 +109,9 @@ Define 1U–4U panels with fixed total widths, HTML/CSS tables with live HA valu
 
 ### Unit and Rack Cards
 
-![Example rack](examples/media/rack-example.png)
+This 16U preview illustrates what can be created using some of the existing RackCardStudio components once the integration is installed and configured. The displayed entity readings are simulated.
+
+![Example 16U rack](examples/media/rack-example.png)
 
 - [Unit Card reference](docs/unit-card.md)
 - [Rack Card reference](docs/rack-card.md)
