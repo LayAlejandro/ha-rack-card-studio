@@ -4,13 +4,9 @@
 
 **v0.9.1 (Rocío) — preview release**
 
-Interactive rack and equipment visualization for Home Assistant.
+RackCardStudio provides modular, hardware-independent visualization, monitoring and interaction with physical equipment in standard 19-inch racks for home users and homelab operators.
 
-## Project scope
-
-RackCardStudio is intended for home users and homelab operators. It focuses on standard 19-inch racks up to 42U and equipment from 1U to 4U. These limits are intentional: the project is a visual and interactive Home Assistant dashboard, not enterprise DCIM, IP address management, asset inventory or cable tracing.
-
-Modular, hardware-independent visualization, monitoring and management of physical equipment. A central registry stores component definitions; YAML actions create and manage component definitions.
+Create equipment representations with Ethernet Port graphics, Cluster Cards, Panel Cards and Unit Cards, then arrange them in a Rack Card. A central registry stores component definitions, and YAML actions create and manage them. Existing Home Assistant entities supply live information and interactive controls.
 
 ## Using your own Home Assistant entities
 
@@ -22,7 +18,7 @@ Modular, hardware-independent visualization, monitoring and management of physic
 - Use template entities and helpers for calculated or normalized readings.
 - Import a shared equipment layout and associate it with your own local entities.
 
-All live associations are optional. Build static equipment representations first and add live readings whenever you have them. RackCardStudio does not independently discover equipment or collect hardware telemetry; it uses the information and controls provided by Home Assistant. Units and Racks assemble the configured Clusters and Panels without duplicating their entity associations.
+All live associations are optional. Build static equipment representations first and add live readings whenever you have them. Units and Racks assemble the configured Clusters and Panels without duplicating their entity associations.
 
 **[Using your own Home Assistant entities — step-by-step guide](docs/entity-associations.md)**: find your entity IDs, connect active ports, create live Table and Card Panels, and restore local associations after importing shared equipment.
 
@@ -109,7 +105,7 @@ Define 1U–4U panels with fixed total widths, HTML/CSS tables with live HA valu
 
 ### Unit and Rack Cards
 
-This 16U preview illustrates what can be created using some of the existing RackCardStudio components once the integration is installed and configured. The displayed entity readings are simulated.
+This 16U preview illustrates what you can create with some of the existing RackCardStudio components once the integration is installed and configured. The entity readings and embedded Home Assistant card are simulated.
 
 ![Example 16U rack](examples/media/rack-example.png)
 
@@ -118,6 +114,12 @@ This 16U preview illustrates what can be created using some of the existing Rack
 - [Mounting, hardware and panel graphics](docs/rack-graphics.md)
 - [Unit and Rack registry example](examples/unit-rack-registry.yaml) and [dashboard example](examples/unit-rack-cards.yaml)
 - [Portable equipment sharing](docs/equipment-library.md) and [community contributions](CONTRIBUTING.md)
+
+## Scope and limitations
+
+- Racks support 1–42U; equipment Units support 1–4U, subject to the limits of each [Unit type](docs/unit-card.md).
+- RackCardStudio uses information and controls supplied by Home Assistant; it does not independently discover equipment or collect hardware telemetry.
+- RackCardStudio is not a Data Center Infrastructure Management (DCIM), IP address management, asset inventory or cable tracing system.
 
 ## License and funding
 

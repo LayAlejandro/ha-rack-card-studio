@@ -4,11 +4,11 @@ Requires Home Assistant 2026.12 or later. RackCardStudio is one integration; no 
 
 ## Install and activate
 
-After public release, install RackCardStudio through **Settings → Marketplace**. For a public repository not yet in the catalog, use **Add from link** with the repository URL. Restart if HA requests it, then add **RackCardStudio** under **Settings → Devices & services → Add integration**. Confirm the setup form. One instance per HA installation is supported; no credentials, external account or language setting is needed.
+Install RackCardStudio through **Settings → Marketplace**. If RackCardStudio is not listed in the catalog, use **Add from link** with `https://github.com/LayAlejandro/ha-rack-card-studio` while the repository is public. Restart if HA requests it, then add **RackCardStudio** under **Settings → Devices & services → Add integration**. Confirm the setup form. One instance per HA installation is supported; no credentials, external account or language setting is needed.
 
 For preview releases, enable the disabled **Pre-release** entity on RackCardStudio's Marketplace device page under **Settings → Devices & services → Marketplace**, then turn on its switch. Without an eligible regular release, Marketplace may show a commit identifier instead of a version. Select the published tag using **Install another version** if needed. The integration's packaged light and dark brand images are available after installation; the pre-installation catalog icon depends on catalog inclusion.
 
-For private testing, copy the supplied `custom_components/rackcardstudio/` folder into `/config/custom_components/`, restart HA, and add the integration as described above. Do not add `rackcardstudio:` to `configuration.yaml`.
+For manual installation, copy the supplied `custom_components/rackcardstudio/` folder into `/config/custom_components/`, restart HA, and add the integration as described above. Do not add `rackcardstudio:` to `configuration.yaml`.
 
 ## Dashboard resources
 
@@ -28,7 +28,7 @@ Reload dashboard resources and refresh the dashboard. The stable loader points t
 
 ## Updates and removal
 
-Update the integration through Marketplace once published (or replace its whole integration directory for private testing), restart HA, and refresh the browser or Companion App. The versioned resource URL changes on release; YAML-managed installations retain their stable loader URL. The registry remains at `/config/rackcardstudio_registry.json`, outside the integration directory. Back it up with your HA configuration.
+Update the integration through Marketplace (or replace its whole integration directory for a manual installation), restart HA, and refresh the browser or Companion App. The versioned resource URL changes on release; YAML-managed installations retain their stable loader URL. The registry remains at `/config/rackcardstudio_registry.json`, outside the integration directory. Back it up with your HA configuration.
 
 Removing the config entry deactivates registry actions and removes RackCardStudio's storage-managed dashboard resource; YAML-managed installations must remove the resource entry manually. A restart clears previously registered static routes and loaded browser modules. User equipment definitions are retained. Removing the software does not delete your registry.
 

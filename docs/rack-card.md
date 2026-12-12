@@ -67,6 +67,8 @@ language: auto
 
 Use a panel dashboard view to maximize available width; the fixed-size card scrolls horizontally when needed, and the dashboard scrolls vertically. See [complete example](../examples/unit-rack-registry.yaml), [dashboard](../examples/unit-rack-cards.yaml), [Unit Cards](unit-card.md), and [graphics](rack-graphics.md).
 
+The 16U preview illustrates a configuration separate from the linked 6U registry example. Entity readings and the embedded Home Assistant card are simulated.
+
 ![Example 16U rack](../examples/media/rack-example.png)
 
 See [language preferences and translation contributions](translations.md) for automatic selection, optional user helpers and regional fallback.

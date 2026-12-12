@@ -51,7 +51,7 @@ The perimeter allocation is exactly 5 px per side, including border and padding.
 
 ## Shelves
 
-Shelves have no border or padding. `shelf_thickness` defaults to 5 px and accepts integers 3–20. The shelf extends across the body and any ears, uses `ear_color` (default `#000000`) and is measured upward from the actual bottom. The exposed background is `bg_color`. The usable content width is 1632 px and height is 168U minus the shelf thickness.
+A Shelf Unit represents the shelf itself. It can contain Clusters and Panels, but cannot contain a separate Unit Card or a nested equipment Unit. Shelves have no border or padding. `shelf_thickness` defaults to 5 px and accepts integers 3–20. The shelf extends across the body and any ears, uses `ear_color` (default `#000000`) and is measured upward from the actual bottom. The exposed background is `bg_color`. The usable content width is 1632 px and height is 168U minus the shelf thickness.
 
 ## Component placement (equipment and shelf)
 
@@ -112,7 +112,7 @@ unit_id: unit_blank_1
 language: auto
 ```
 
-Language is optional (`en` or `es`). See the [complete registry example](../examples/unit-rack-registry.yaml), [dashboard example](../examples/unit-rack-cards.yaml), [dimensions](dimensions.md), [rack reference](rack-card.md) and [portable equipment sharing](equipment-library.md). Registry updates, replacements and type changes revalidate all affected layouts; detaching existing placements or changing Unit type requires destructive confirmation where applicable. No automatic cascade deletion.
+Language is optional (a BCP 47 language tag or `auto`). See the [complete registry example](../examples/unit-rack-registry.yaml), [dashboard example](../examples/unit-rack-cards.yaml), [dimensions](dimensions.md), [rack reference](rack-card.md) and [portable equipment sharing](equipment-library.md). Registry updates, replacements and type changes revalidate all affected layouts; detaching existing placements or changing Unit type requires destructive confirmation where applicable. No automatic cascade deletion.
 
 See [KVM, drawer and D-Ring registry examples](../examples/special-unit-registry.yaml) for an additional batch.
 

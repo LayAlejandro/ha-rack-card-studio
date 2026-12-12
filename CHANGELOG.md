@@ -2,10 +2,10 @@
 
 ## 0.9.1 (Rocío)
 
-- Display one compact, theme-independent README logo in GitHub and Marketplace.
-- Identify the Rocío preview release and enable voluntary Buy Me a Coffee funding.
-- Document pre-release selection and local integration branding.
-- Synchronize the manifest and versioned frontend loader with this release; no functional changes.
+- Corrected README logo presentation for GitHub and Marketplace and enabled voluntary Buy Me a Coffee funding.
+- Documented Marketplace pre-release selection, local integration branding and entity association workflows.
+- Reorganized the README introduction and scope, and replaced the rack preview with a 16U demonstration.
+- Clarified Shelf Unit placement and corrected language, local media, bundled media, installation and icon documentation.
 
 ## 0.9.0
 
