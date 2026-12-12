@@ -1,4 +1,4 @@
-// Shared RackCardStudio registry transport v0.9.0.
+// Shared RackCardStudio registry transport v0.9.1.
 const clients=new WeakMap();
 const requestToken=()=>Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
 const response=reply=>reply?.response??reply;

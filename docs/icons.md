@@ -1,6 +1,6 @@
 # Icon assets
 
-All 58 individual SVG files belong directly in `icons/`. These files are the authoritative artwork. `custom_components/rackcardstudio/frontend/rackcardstudio-icons.js` v0.9.0 embeds their complete original markup under the project-local `rackcardstudio:` namespace.
+All 58 individual SVG files belong directly in `icons/`. These files are the authoritative artwork. `custom_components/rackcardstudio/frontend/rackcardstudio-icons.js` v0.9.1 embeds their complete original markup under the project-local `rackcardstudio:` namespace.
 
 - Active RJ45 and SFP: four SVGs, above/below.
 - Passive RJ45, SFP, DB9, USB-A, USB Mini-B and USB Micro-B: twelve SVGs, above/below.

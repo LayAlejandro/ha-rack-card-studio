@@ -1,5 +1,5 @@
 import './rackcardstudio-translations.js';
-// RackCardStudio Cluster Card v0.9.0. One independent physical cluster.
+// RackCardStudio Cluster Card v0.9.1. One independent physical cluster.
 // Registry is authoritative; YAML supplies persistent cluster_id and language.
 import { RackCardStudioIcons } from "./rackcardstudio-icons.js";
 import { registryClient, contrastColor } from "./rackcardstudio-registry.js";

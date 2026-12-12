@@ -1,5 +1,5 @@
 import './rackcardstudio-translations.js';
-// RackCardStudio Rack Card v0.9.0. Actual rack graphics and fixed slot geometry.
+// RackCardStudio Rack Card v0.9.1. Actual rack graphics and fixed slot geometry.
 import { RegistryDisplay,renderUnit,graphic,boxAt,RACK_WIDTH,U_HEIGHT,POST_WIDTH,effectiveEars,earMetalColor } from './rackcardstudio-unit.js';
 import { contrastColor } from './rackcardstudio-registry.js';
 const rackId=id=>typeof id==='string'&&/^rack_(open|bottom|both|wall|wheels|feet)_[1-9][0-9]*$/.test(id);

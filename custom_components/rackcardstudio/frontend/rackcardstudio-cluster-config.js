@@ -1,5 +1,5 @@
 import './rackcardstudio-translations.js';
-// Shared Cluster Configuration v0.9.0; uses the established Ethernet popup.
+// Shared Cluster Configuration v0.9.1; uses the established Ethernet popup.
 import { requestToken } from './rackcardstudio-registry.js';
 const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const copy=value=>JSON.parse(JSON.stringify(value));

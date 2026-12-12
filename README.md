@@ -1,7 +1,8 @@
 # RackCardStudio
 
-![RackCardStudio](custom_components/rackcardstudio/brand/logo.png#gh-light-mode-only)
-![RackCardStudio](custom_components/rackcardstudio/brand/dark_logo.png#gh-dark-mode-only)
+![RackCardStudio](docs/branding/readme-logo.png)
+
+**v0.9.1 (Rocío) — preview release**
 
 Interactive rack and equipment visualization for Home Assistant.
 
@@ -106,6 +107,6 @@ Define 1U–4U panels with fixed total widths, HTML/CSS tables with live HA valu
 
 Software: [GNU GPLv3](LICENSE). Original SVG artwork: [CC BY 4.0](icons/LICENSE.md), including embedded copies. Contributions must be compatible with these licenses.
 
-RackCardStudio is free software. Voluntary donations are welcome in principle; a funding link will be published when a funding account is available. There are no paid features or mandatory fees.
+RackCardStudio is free software. If you would like to support development, [Buy Me a Coffee](https://buymeacoffee.com/thebigogre). Donations are entirely voluntary. There are no paid features or mandatory fees.
 
 **Privacy:** Do not store credentials, passwords, tokens or other secrets in Card configurations, descriptions or embedded content. Such content can be visible to authenticated dashboard users; inclusion is at your own risk.

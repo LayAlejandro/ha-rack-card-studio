@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.1 (Rocío)
+
+- Display one compact, theme-independent README logo in GitHub and Marketplace.
+- Identify the Rocío preview release and enable voluntary Buy Me a Coffee funding.
+- Document pre-release selection and local integration branding.
+- Synchronize the manifest and versioned frontend loader with this release; no functional changes.
+
 ## 0.9.0
 
 - Package the frontend, translation catalogs, branding and runtime media within the integration; use a single versioned entry point and stable YAML resource loader.

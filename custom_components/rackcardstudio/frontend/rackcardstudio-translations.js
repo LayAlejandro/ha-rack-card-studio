@@ -1,4 +1,4 @@
-// RackCardStudio shared localization v0.9.0. Catalogs are independent UTF-8 JSON files.
+// RackCardStudio shared localization v0.9.1. Catalogs are independent UTF-8 JSON files.
 const catalogs=new Map(), pending=new Map();
 const catalogRoot=new URL('./translations/',import.meta.url);
 function normalize(value){

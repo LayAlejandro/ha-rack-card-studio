@@ -1,5 +1,5 @@
 import './rackcardstudio-translations.js';
-// Ethernet port popup v0.9.0: explicit registry bindings, optional fields and nested tabs.
+// Ethernet port popup v0.9.1: explicit registry bindings, optional fields and nested tabs.
 const i18n=()=>globalThis.RackCardStudioTranslations;
 const tr=(s,l='en')=>i18n()?.translate(s,l)??s;
 const entityFor=(c,k)=>c.entities?.[k]??(c.entity_patterns?.[k]??c.entity_pattern??'').replaceAll('{port}',String(c.port)).replaceAll('{field}',k);
