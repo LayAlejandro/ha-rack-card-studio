@@ -37,13 +37,14 @@ def normalize(record, type_code, common):
         if field in record:
             record[field] = record[field].upper()
     ears = ear_type(record)
-    require(ears == 'none' or ears in EARS[record['unit_size']], message('registry_mounting_ears_do_not_match_unit_size'))
+    require(ears in ('none', 'invisible') or ears in EARS[record['unit_size']], message('registry_mounting_ears_do_not_match_unit_size'))
+    require(ears != 'invisible' or type_code == 'equip', message('registry_invisible_ears_equipment_only'))
     require(type_code not in ('blank', 'cable', 'kvm', 'drawer') or ears != 'none', message('registry_this_unit_type_requires_mounting_ears'))
     if type_code == 'kvm':
         require(record['unit_size'] == 1 and ears == '1u-2hole', message('registry_kvm_requires_1u_two_hole_ears'))
     if type_code == 'cable' and record['cable_manager_style'].startswith('dring_'):
         require(ears == EARS[record['unit_size']][0], message('registry_d_ring_managers_require_two_hole_1u_or_four_hole_2u_ears'))
-    count = 0 if ears == 'none' else int(ears.split('-')[1].removesuffix('hole'))
+    count = 0 if ears in ('none', 'invisible') else int(ears.split('-')[1].removesuffix('hole'))
     if not record['screw_pairs']:
         record['screw_pairs'] = [True] * count
     require(len(record['screw_pairs']) == count, message('registry_screw_pairs_length_must_match_mounting_ear_holes'))

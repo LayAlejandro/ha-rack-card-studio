@@ -702,6 +702,12 @@
     },
     "registry_value_value_not_in_allowed_enumeration": {
       "message": "{p1}: waarde niet in toegestane opsomming"
+    },
+    "registry_invisible_ears_equipment_only": {
+      "message": "Onzichtbare montageoren zijn alleen beschikbaar voor apparaateenheden."
+    },
+    "registry_rack_placement_requires_ears": {
+      "message": "Eenheid {p1} vereist zichtbare of onzichtbare montageoren voor plaatsing in een rack."
     }
   },
   "selector": {
@@ -718,7 +724,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "RackCardStudio"
+        "title": "RackCardStudio",
+        "description": "RackCardStudio maakt grafische weergaven van apparatuur en racks met je Home Assistant-entiteiten. Selecteer Verzenden om de integratie te activeren. Er is geen verdere configuratie nodig."
       }
     }
   }

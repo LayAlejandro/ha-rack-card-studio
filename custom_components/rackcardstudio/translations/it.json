@@ -702,6 +702,12 @@
     },
     "registry_value_value_not_in_allowed_enumeration": {
       "message": "{p1}: valore non presente nell'enumerazione consentita"
+    },
+    "registry_invisible_ears_equipment_only": {
+      "message": "Le staffe di montaggio invisibili sono disponibili solo per le unità di apparecchiatura."
+    },
+    "registry_rack_placement_requires_ears": {
+      "message": "L’unità {p1} richiede staffe visibili o invisibili per il montaggio in un rack."
     }
   },
   "selector": {
@@ -718,7 +724,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "RackCardStudio"
+        "title": "RackCardStudio",
+        "description": "RackCardStudio consente di creare rappresentazioni grafiche di apparecchiature e rack con le entità di Home Assistant. Seleziona Invia per attivare l’integrazione. Non è necessaria alcuna configurazione aggiuntiva."
       }
     }
   }

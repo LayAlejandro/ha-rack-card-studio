@@ -20,10 +20,10 @@ A Unit is a front-facing physical representation, not an inventory record. Creat
 | `description` | Empty | 0–2048 characters; LF preserved |
 | `unit_size` | 1 | Integer U count, by type |
 | `bg_color` | `#E7E8E3` | Opaque six-digit hex; exposed background, holes and ridges |
-| `rack_ears` | `auto` | `auto`, compatible ear pair or `none` where permitted |
+| `rack_ears` | `auto` | `auto`, compatible visible ear pair, `none` where permitted, or `invisible` for Equipment Units |
 | `screw_pairs` | All enabled | Boolean array matching the selected ear pair |
 
-`unit_id` is allocated by the registry. The equipment body is 1632 px wide and 168 px per U. Mounting ears add 84 px on each side when displayed standalone; installed Units align within the 1824 px rack width. No screws are drawn on a standalone Unit. A rack supplies the installed background, screw type and steel color.
+`unit_id` is allocated by the registry. The equipment body is 1632 px wide and 168 px per U. Visible mounting ears add 84 px on each side when displayed standalone; installed Units align within the 1824 px rack width. No screws are drawn on a standalone Unit. A rack supplies the installed background, screw type and steel color.
 
 | Size | Ear options | Default | Screw pairs |
 |---|---|---|---|
@@ -32,7 +32,9 @@ A Unit is a front-facing physical representation, not an inventory record. Creat
 | 3U | `3u-6hole` | `3u-6hole` | 6 |
 | 4U | `4u-8hole` | `4u-8hole` | 8 |
 
-`none` is allowed for equipment and shelves only. Screw pairs run top to bottom, irrespective of rack numbering. Each true value draws a screw on both ears when mounted. An omitted or empty array defaults to all pairs enabled for the selected ears; `none` has no screw pairs.
+`none` is allowed for Equipment and Shelf Units displayed independently, but does not permit rack placement. `invisible` is available only for Equipment Units and permits rack placement without drawing ears, mounting holes or screws on the equipment. The rack posts and their unused mounting holes remain visible. Suitable physical support must be provided underneath the equipment. RackCardStudio does not validate the presence or suitability of this support; equipment placement remains the user's responsibility.
+
+Screw pairs run top to bottom, irrespective of rack numbering. Each true value draws a screw on both visible ears when mounted. An omitted or empty array defaults to all pairs enabled for visible ears; `none` and `invisible` have no screw pairs.
 
 ## Equipment
 
@@ -47,7 +49,7 @@ A Unit is a front-facing physical representation, not an inventory record. Creat
 | `padding_inside` | 2 | 0–5 px |
 | `padding_outside` | 2 | 0–5 px |
 
-The perimeter allocation is exactly 5 px per side, including border and padding. The usable body is 1622 × (168U − 10) px. A hidden border retains its allocated space.
+The perimeter allocation is exactly 5 px per side, including border and padding. The usable body is 1622 × (168U − 10) px. A hidden border retains its allocated space. With visible mounting ears, the equipment face extends to the side edges and omits the side borders so the ears appear attached. Without visible ears, the configured side borders and padding remain visible. The content area is unchanged.
 
 ## Shelves
 

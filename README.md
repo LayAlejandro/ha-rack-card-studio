@@ -2,7 +2,7 @@
 
 ![RackCardStudio](docs/branding/readme-logo.png)
 
-**v0.9.1 (Rocío) — preview release**
+**v0.9.2 (Rocío) — preview release**
 
 RackCardStudio provides modular, hardware-independent visualization, monitoring and interaction with physical equipment in standard 19-inch racks for home users and homelab operators.
 
@@ -115,6 +115,10 @@ This 16U preview illustrates what you can create with some of the existing RackC
 - [Unit and Rack registry example](examples/unit-rack-registry.yaml) and [dashboard example](examples/unit-rack-cards.yaml)
 - [Portable equipment sharing](docs/equipment-library.md) and [community contributions](CONTRIBUTING.md)
 
+## Roadmap
+
+See the [Project Roadmap](docs/roadmap.md) for planned functionality and community feature recommendations.
+
 ## Scope and limitations
 
 - Racks support 1–42U; equipment Units support 1–4U, subject to the limits of each [Unit type](docs/unit-card.md).
@@ -128,3 +132,5 @@ Software: [GNU GPLv3](LICENSE). Original SVG artwork: [CC BY 4.0](icons/LICENSE.
 RackCardStudio is free software. If you would like to support development, [Buy Me a Coffee](https://buymeacoffee.com/thebigogre). Donations are entirely voluntary. There are no paid features or mandatory fees.
 
 **Privacy:** Do not store credentials, passwords, tokens or other secrets in Card configurations, descriptions or embedded content. Such content can be visible to authenticated dashboard users; inclusion is at your own risk.
+
+<sub>This integration is being developed with AI assistance.</sub>

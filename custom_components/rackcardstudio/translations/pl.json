@@ -702,6 +702,12 @@
     },
     "registry_value_value_not_in_allowed_enumeration": {
       "message": "{p1}: wartość spoza dozwolonego wyliczenia"
+    },
+    "registry_invisible_ears_equipment_only": {
+      "message": "Niewidoczne uchwyty montażowe są dostępne tylko dla jednostek sprzętowych."
+    },
+    "registry_rack_placement_requires_ears": {
+      "message": "Jednostka {p1} wymaga widocznych lub niewidocznych uchwytów do montażu w szafie rack."
     }
   },
   "selector": {
@@ -718,7 +724,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "RackCardStudio"
+        "title": "RackCardStudio",
+        "description": "RackCardStudio umożliwia tworzenie graficznych widoków urządzeń i szaf rack za pomocą encji Home Assistant. Wybierz Zatwierdź, aby aktywować integrację. Dodatkowa konfiguracja nie jest wymagana."
       }
     }
   }

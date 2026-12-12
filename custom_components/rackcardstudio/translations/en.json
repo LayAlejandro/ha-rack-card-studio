@@ -702,6 +702,12 @@
     },
     "registry_value_value_not_in_allowed_enumeration": {
       "message": "{p1}: value not in allowed enumeration"
+    },
+    "registry_invisible_ears_equipment_only": {
+      "message": "Invisible rack ears are available only for Equipment Units."
+    },
+    "registry_rack_placement_requires_ears": {
+      "message": "Unit {p1} requires visible or invisible rack ears for rack placement."
     }
   },
   "selector": {
@@ -718,7 +724,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "RackCardStudio"
+        "title": "RackCardStudio",
+        "description": "RackCardStudio creates graphical equipment and rack layouts using your Home Assistant entities. Select Submit to activate the integration. No additional configuration is required."
       }
     }
   }

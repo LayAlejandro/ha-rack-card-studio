@@ -3,6 +3,7 @@ from copy import deepcopy
 from .catalog import lookup
 from .validation import require
 from .messages import message
+from .unit_rules import ear_type
 
 
 def normalize(record, type_code, common):
@@ -29,6 +30,7 @@ def validate_layouts(state, schemas):
         for placement in rack['units']:
             unit = lookup(state, schemas.common, placement['unit_id'])
             require(unit['unit_id'] not in owners, message('registry_value_is_already_installed_in_a_rack', p1=unit['unit_id']))
+            require(ear_type(unit) != 'none', message('registry_rack_placement_requires_ears', p1=unit['unit_id']))
             owners.add(unit['unit_id'])
             start = placement['start_u']
             slots = set(range(start, start + unit['unit_size']))

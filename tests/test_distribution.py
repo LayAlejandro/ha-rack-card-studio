@@ -79,10 +79,11 @@ class Distribution(unittest.IsolatedAsyncioTestCase):
             self.assertFalse(cache)
             self.assertTrue(Path(path).exists())
     def test_resource_ownership_exact(self):
-        for url in [LOADER_URL,resource_url('0.9.0'),resource_url('0.9.1')+'?a=2']:self.assertTrue(owned_resource(url))
+        for url in [LOADER_URL,resource_url('0.9.0'),resource_url('0.9.1'), '/rackcardstudio/0.9.1/rackcardstudio.js']:self.assertTrue(owned_resource(url))
         for url in ['/local/ethernet-port.js','https://example.com/rackcardstudio/loader.js','/rackcardstudio/other.js',None]:self.assertFalse(owned_resource(url))
     def test_manifest_and_entrypoint(self):
         version=release_version(); self.assertRegex(version,r'^\d+\.\d+\.\d+$')
+        self.assertEqual(resource_url(version),f'/rackcardstudio/{version}/rackcardstudio.js?v={version}')
         self.assertIn(resource_url(version),(FRONTEND/'loader.js').read_text())
         self.assertIn("import './rackcardstudio-rack.js'",(FRONTEND/'rackcardstudio.js').read_text())
         manifest=json.loads((FRONTEND.parent/'manifest.json').read_text())
@@ -91,7 +92,8 @@ class Distribution(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(json.loads((ROOT/'hacs.json').read_text())['homeassistant'],'2026.12.0')
         self.assertFalse((ROOT/'www').exists())
         for path in FRONTEND.glob('*.js'):
-            self.assertNotRegex(path.read_text(),r'\.js\?v=\d')
+            if path.name != 'loader.js':
+                self.assertNotRegex(path.read_text(),r'\.js\?v=\d')
             for dep in re.findall(r'(?:from\s+|import\s+)[\"\']\./([^\"\']+\.js)[\"\']',path.read_text()):
                 self.assertTrue((FRONTEND/dep).is_file(),dep)
     def test_native_canonical_names(self):
@@ -106,6 +108,9 @@ class Distribution(unittest.IsolatedAsyncioTestCase):
                 cls.domain=domain
             def async_show_form(self, **kwargs): return {'type':'form',**kwargs}
             def async_create_entry(self, **kwargs): return {'type':'create_entry',**kwargs}
+        for catalog in (FRONTEND.parent/'translations').glob('*.json'):
+            description=json.loads(catalog.read_text())['config']['step']['user']['description']
+            self.assertTrue(description.strip(),catalog.name)
         mock=types.SimpleNamespace(config_entries=types.SimpleNamespace(ConfigFlow=Flow))
         name='custom_components.rackcardstudio.config_flow'
         with patch.dict(sys.modules,{'homeassistant':mock}):

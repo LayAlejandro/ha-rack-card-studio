@@ -6,13 +6,13 @@ Requires Home Assistant 2026.12 or later. RackCardStudio is one integration; no 
 
 Install RackCardStudio through **Settings → Marketplace**. If RackCardStudio is not listed in the catalog, use **Add from link** with `https://github.com/LayAlejandro/ha-rack-card-studio` while the repository is public. Restart if HA requests it, then add **RackCardStudio** under **Settings → Devices & services → Add integration**. Confirm the setup form. One instance per HA installation is supported; no credentials, external account or language setting is needed.
 
-For preview releases, enable the disabled **Pre-release** entity on RackCardStudio's Marketplace device page under **Settings → Devices & services → Marketplace**, then turn on its switch. Without an eligible regular release, Marketplace may show a commit identifier instead of a version. Select the published tag using **Install another version** if needed. The integration's packaged light and dark brand images are available after installation; the pre-installation catalog icon depends on catalog inclusion.
+The integration’s packaged light and dark brand images are available after installation; the pre-installation catalog icon depends on catalog inclusion.
 
 For manual installation, copy the supplied `custom_components/rackcardstudio/` folder into `/config/custom_components/`, restart HA, and add the integration as described above. Do not add `rackcardstudio:` to `configuration.yaml`.
 
 ## Dashboard resources
 
-With storage-managed resources (the default), RackCardStudio automatically registers its versioned JavaScript module. YAML dashboards can also use storage-managed resources. Do not add duplicate module entries.
+With storage-managed resources (the default), RackCardStudio automatically registers its versioned JavaScript module, including a matching `v` query parameter. YAML dashboards can also use storage-managed resources. Do not add duplicate module entries.
 
 If you explicitly set `lovelace.resource_mode: yaml`, add the following single entry to your existing `lovelace.resources` list (merge with your other resources; do not replace them):
 

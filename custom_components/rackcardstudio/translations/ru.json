@@ -702,6 +702,12 @@
     },
     "registry_value_value_not_in_allowed_enumeration": {
       "message": "{p1}: значение отсутствует в допустимом перечислении"
+    },
+    "registry_invisible_ears_equipment_only": {
+      "message": "Невидимые монтажные крепления доступны только для блоков оборудования."
+    },
+    "registry_rack_placement_requires_ears": {
+      "message": "Для размещения блока {p1} в стойке необходимы видимые или невидимые монтажные крепления."
     }
   },
   "selector": {
@@ -718,7 +724,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "RackCardStudio"
+        "title": "RackCardStudio",
+        "description": "RackCardStudio позволяет создавать графические представления оборудования и стоек с использованием сущностей Home Assistant. Нажмите «Отправить», чтобы активировать интеграцию. Дополнительная настройка не требуется."
       }
     }
   }

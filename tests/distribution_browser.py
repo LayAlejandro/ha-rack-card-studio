@@ -90,9 +90,10 @@ def main():
                 with urlopen(origin+path,timeout=10) as response:
                     assert response.headers['Content-Type']=='text/javascript'
                     body=response.read().decode()
-                for dep in re.findall(r"(?:from\s+|import\s+)[\"']([^\"']+\.js)[\"']",body):
+                for dep in re.findall(r"(?:from\s+|import\s+)[\"']([^\"']+\.js(?:\?v=[0-9.]+)?)[\"']",body):
                     walk(urljoin(path,dep))
             walk('/rackcardstudio/loader.js')
+            assert resource_url(VERSION) in visited
             assert len(visited)>=12 and all(path.startswith(BASE) for path in visited if path!='/rackcardstudio/loader.js')
             print(f'PASS HTTP module graph: {len(visited)} original files, all release-scoped')
             for path in ['/rackcardstudio/assets/rackcardstudio-placeholder.svg','/rackcardstudio/assets/rackcardstudio-example.gif',BASE+'translations/en.json']:
@@ -123,7 +124,7 @@ def main():
               const prefix=`/rackcardstudio/${version}/`,i18n=globalThis.RackCardStudioTranslations;
               check(['rackcardstudio-rack','rackcardstudio-unit','rackcardstudio-cluster','rackcardstudio-panel'].every(name=>customElements.get(name)),direct?'Stable loader registers all four cards from versioned HTTP modules':'Single entry point registers all four cards (isolated modules)');
               check(Boolean(customElements.get('rj45-port-graphic')),'Ethernet Port renderer is loaded transitively');
-              if(direct){const timing=performance.getEntriesByType('resource').filter(e=>e.name.endsWith('.js')&&!e.name.endsWith('/loader.js'));
+              if(direct){const timing=performance.getEntriesByType('resource').filter(e=>new URL(e.name).pathname.endsWith('.js')&&!new URL(e.name).pathname.endsWith('/loader.js'));
               check(timing.length>=10&&timing.every(e=>new URL(e.name).pathname.startsWith(prefix)),'All module URLs belong to the same release');
               const image=await fetch('/rackcardstudio/assets/rackcardstudio-placeholder.svg');check(image.ok&&(await image.text()).includes('<svg'),'Stable portable media placeholder served');
               check((await fetch('/rackcardstudio/assets/rackcardstudio-example.gif')).ok,'Bundled example GIF served');

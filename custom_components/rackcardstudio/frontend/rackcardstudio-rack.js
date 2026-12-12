@@ -1,6 +1,6 @@
 import './rackcardstudio-translations.js';
-// RackCardStudio Rack Card v0.9.1. Actual rack graphics and fixed slot geometry.
-import { RegistryDisplay,renderUnit,graphic,boxAt,RACK_WIDTH,U_HEIGHT,POST_WIDTH,effectiveEars,earMetalColor } from './rackcardstudio-unit.js';
+// RackCardStudio Rack Card v0.9.2. Actual rack graphics and fixed slot geometry.
+import { RegistryDisplay,renderUnit,graphic,boxAt,RACK_WIDTH,U_HEIGHT,POST_WIDTH,visibleEars,earMetalColor } from './rackcardstudio-unit.js';
 import { contrastColor } from './rackcardstudio-registry.js';
 const rackId=id=>typeof id==='string'&&/^rack_(open|bottom|both|wall|wheels|feet)_[1-9][0-9]*$/.test(id);
 const rackGeometry=rack=>{const type=rack.rack_type,top=['both','wall','wheels','feet'].includes(type)?96:0,bottom=['bottom','both'].includes(type)?192:['wall','wheels','feet'].includes(type)?96:0,support=['wheels','feet'].includes(type)?96:0,opening=rack.rack_size*U_HEIGHT;return {width:RACK_WIDTH,top,bottom,support,opening,height:top+opening+bottom+support};};
@@ -18,7 +18,7 @@ function renderRack(rack,units,hass,language='en'){
  const childCards=[],rowColors=new Map(),byId=new Map(units.map(unit=>[unit.unit_id,unit]));
  for(const placement of rack.units){const unit=byId.get(placement.unit_id);if(!unit)throw Error(`Missing Unit ${placement.unit_id}`);
   const start=physicalRow(rack,placement.start_u,unit.unit_size);
-  if(effectiveEars(unit)!=='none')for(let i=0;i<unit.unit_size;i++)rowColors.set(start+i,earMetalColor(unit));
+  if(visibleEars(unit))for(let i=0;i<unit.unit_size;i++)rowColors.set(start+i,earMetalColor(unit));
   const rendered=renderUnit(unit,{rack,hass,language});rendered.root.style.position='absolute';rendered.root.style.top=`${physicalRow(rack,placement.start_u,unit.unit_size)*U_HEIGHT}px`;opening.append(rendered.root);childCards.push(...rendered.childCards);
  }
  if(rack.show_u_numbers)for(let row=0;row<rack.rack_size;row++){

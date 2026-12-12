@@ -702,6 +702,12 @@
     },
     "registry_value_value_not_in_allowed_enumeration": {
       "message": "{p1}: valor fora da enumeração permitida"
+    },
+    "registry_invisible_ears_equipment_only": {
+      "message": "As abas de montagem invisíveis estão disponíveis apenas para unidades de equipamento."
+    },
+    "registry_rack_placement_requires_ears": {
+      "message": "A unidade {p1} necessita de abas de montagem visíveis ou invisíveis para instalação num rack."
     }
   },
   "selector": {
@@ -718,7 +724,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "RackCardStudio"
+        "title": "RackCardStudio",
+        "description": "O RackCardStudio permite criar representações gráficas de equipamentos e racks com as entidades do Home Assistant. Selecione Enviar para ativar a integração. Não é necessária configuração adicional."
       }
     }
   }

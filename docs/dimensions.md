@@ -25,7 +25,7 @@ Each Cluster, Panel and Equipment Unit Card has exactly 5 px of combined border 
 | `padding_outside` | 2 | 0–5 px |
 | `padding_between_ports` (clusters) | 2 | 0–4 px |
 
-`border_width + padding_inside + padding_outside` must equal 5. Adjust the allocation together before saving. With the border hidden, its allocated width is added to effective inside padding; the saved allocation is retained. Border radius does not add layout space. The border/padding allocation is separate from component placement.
+`border_width + padding_inside + padding_outside` must equal 5. Adjust the allocation together before saving. With the border hidden, its allocated width is added to effective inside padding; the saved allocation is retained. Border radius does not add layout space. The border/padding allocation is separate from component placement. Equipment Units with visible ears omit the side border and outer side padding visually, without changing the 5 px content inset or usable dimensions.
 
 ## Cluster geometry
 
@@ -81,4 +81,4 @@ A representative 48-port switch uses three 2×8 RJ45 clusters and one 2×2 SFP c
 
 ## Mounting and rack geometry
 
-A rack is 1824 px wide: 96 px posts + 1632 px body + 96 px post. Ears are 84 px wide, aligned against the body; a standalone Unit with ears is 1800 px wide and without ears is 1632 px wide. Posts repeat at 168 px intervals only in usable U positions. Rack opening height is 168 × rack_size (1–42). Horizontal frames add 96 px at the top where present; the bottom is 192 px for `bottom` and `both`, 96 px for wall and cabinet types. Cabinet supports add another 96 px below the bottom frame. Vented tiles repeat at 96 × 168 px, 17 columns by U rows, without scaling. See [Rack Cards](rack-card.md).
+A rack is 1824 px wide: 96 px posts + 1632 px body + 96 px post. Ears are 84 px wide, aligned against the body; a standalone Unit with visible ears is 1800 px wide and without visible ears is 1632 px wide. Invisible ears do not occupy visible space; when mounted, the Unit still aligns within the 1824 px rack width. Posts repeat at 168 px intervals only in usable U positions. Rack opening height is 168 × rack_size (1–42). Horizontal frames add 96 px at the top where present; the bottom is 192 px for `bottom` and `both`, 96 px for wall and cabinet types. Cabinet supports add another 96 px below the bottom frame. Vented tiles repeat at 96 × 168 px, 17 columns by U rows, without scaling. See [Rack Cards](rack-card.md).

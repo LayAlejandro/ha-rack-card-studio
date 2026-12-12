@@ -1,5 +1,5 @@
 import './rackcardstudio-translations.js';
-// RackCardStudio Unit Card v0.9.1. Fixed-size equipment composition.
+// RackCardStudio Unit Card v0.9.2. Fixed-size equipment composition.
 import { registryClient, contrastColor } from './rackcardstudio-registry.js';
 import { RackCardStudioIcons } from './rackcardstudio-icons.js';
 import './ethernet-port-popup.js';
@@ -14,7 +14,8 @@ const svgCache=new Map();
 const earTypes={1:'1u-2hole',2:'2u-4hole',3:'3u-6hole',4:'4u-8hole'};
 const effectiveEars=unit=>unit.rack_ears==='auto'?earTypes[unit.unit_size]:unit.rack_ears;
 const earMetalColor=unit=>['blank','cable','kvm','drawer'].includes(unit.unit_type)?unit.face_color:unit.ear_color;
-const earHoles=ears=>ears==='none'?[]:ears==='1u-3hole'?[24,84,144]:Array.from({length:Number(ears[0])},(_,i)=>[i*168+24,i*168+144]).flat();
+const visibleEars=unit=>!['none','invisible'].includes(effectiveEars(unit));
+const earHoles=ears=>['none','invisible'].includes(ears)?[]:ears==='1u-3hole'?[24,84,144]:Array.from({length:Number(ears[0])},(_,i)=>[i*168+24,i*168+144]).flat();
 
 // All source SVGs are trusted bundled artwork. Substitute only validated color
 // variables, then render as isolated images (no CSS or SVG ID collisions).
@@ -35,7 +36,7 @@ function graphic(name,x,y,w,h,colors,cls){const img=positioned('img',x,y,w,h,cls
 // standalone units include only the ears they actually have. No screw is drawn
 // unless rack settings are explicitly supplied by the Rack renderer.
 function renderUnit(unit,{rack=null,hass,language='en'}={}){
- const ears=effectiveEars(unit),mounted=!!rack,hasEars=ears!=='none',height=U_HEIGHT*unit.unit_size;
+ const ears=effectiveEars(unit),mounted=!!rack,hasEars=visibleEars(unit),height=U_HEIGHT*unit.unit_size;
  const bodyX=mounted?POST_WIDTH:hasEars?EAR_WIDTH:0,width=UNIT_WIDTH+bodyX*2;
  const bg=rack?.bg_color??unit.bg_color;
  const earColor=earMetalColor(unit);
@@ -47,8 +48,11 @@ function renderUnit(unit,{rack=null,hass,language='en'}={}){
   let origin=body;
   if(unit.unit_type==='equip'){
    const outside=unit.padding_outside,border=unit.show_border?unit.border_width:0;
-   const frame=boxAt(outside,outside,UNIT_WIDTH-2*outside,height-2*outside,unit.face_color,'rcs-unit-face');
-   frame.style.border=`${border}px solid ${unit.border_color}`;frame.style.borderRadius=unit.show_border?px(unit.border_radius):'0';body.append(frame);
+   const sideOutside=hasEars?0:outside;
+   const frame=boxAt(sideOutside,outside,UNIT_WIDTH-2*sideOutside,height-2*outside,unit.face_color,'rcs-unit-face');
+   frame.style.border=`${border}px solid ${unit.border_color}`;
+   if(hasEars){frame.style.borderLeftWidth='0';frame.style.borderRightWidth='0';}
+   frame.style.borderRadius=unit.show_border&&!hasEars?px(unit.border_radius):'0';body.append(frame);
    origin=boxAt(5,5,UNIT_WIDTH-10,height-10,null,'rcs-unit-content');body.append(origin);
   }else{
    origin=boxAt(0,0,UNIT_WIDTH,height-unit.shelf_thickness,bg,'rcs-unit-content');body.append(origin);
@@ -123,4 +127,4 @@ class RackCardStudioUnit extends RegistryDisplay{
  getCardSize(){return this.unit?.unit_size??1;}
 }
 if(!customElements.get('rackcardstudio-unit'))customElements.define('rackcardstudio-unit',RackCardStudioUnit);
-export {RackCardStudioUnit,RegistryDisplay,renderUnit,graphic,graphicUrl,boxAt,earHoles,effectiveEars,earMetalColor,UNIT_WIDTH,U_HEIGHT,POST_WIDTH,EAR_WIDTH,RACK_WIDTH};
+export {RackCardStudioUnit,RegistryDisplay,renderUnit,graphic,graphicUrl,boxAt,earHoles,effectiveEars,visibleEars,earMetalColor,UNIT_WIDTH,U_HEIGHT,POST_WIDTH,EAR_WIDTH,RACK_WIDTH};

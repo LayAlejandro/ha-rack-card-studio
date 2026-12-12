@@ -154,6 +154,29 @@ class UnitRackTests(unittest.TestCase):
         self.op('import',unit(name='First unit',alias='a',unit_size=2),unit(name='Second unit',alias='b',unit_size=4),rack(units=[{'unit_id':'@a','start_u':1},{'unit_id':'@b','start_u':3}]))
         self.rejects(lambda:self.edit('rack_bottom_1',{'rack_size':5}));self.rejects(lambda:self.edit('unit_equip_1',{'unit_size':3}));self.rejects(lambda:self.edit('rack_bottom_1',{'units':[{'unit_id':'unit_equip_1','start_u':2},{'unit_id':'unit_equip_2','start_u':3}]}))
         self.rejects(lambda:self.op('delete',{'id':'unit_equip_1'}));self.rejects(lambda:self.op('create',rack(name='Other rack',units=[{'unit_id':'unit_equip_1','start_u':1}])))
+    def test_invisible_ears_and_rack_placement(self):
+        self.op('create',unit(name='Earless equipment',rack_ears='none'))
+        self.rejects(lambda:self.op('create',rack(units=[{'unit_id':'unit_equip_1','start_u':1}])))
+        self.edit('unit_equip_1',{'rack_ears':'invisible'})
+        self.assertEqual(self.get('unit_equip_1')['screw_pairs'],[])
+        self.op('create',rack(units=[{'unit_id':'unit_equip_1','start_u':1}]))
+        self.rejects(lambda:self.edit('unit_equip_1',{'rack_ears':'none'}))
+        self.rejects(lambda:self.edit('unit_equip_1',{'screw_pairs':[True]}))
+        self.edit('unit_equip_1',{'rack_ears':'auto'})
+        self.assertEqual(self.get('unit_equip_1')['screw_pairs'],[True,True])
+        self.edit('unit_equip_1',{'rack_ears':'invisible'})
+        self.assertEqual(self.get('unit_equip_1')['screw_pairs'],[])
+        for kind in ('shelf','blank','cable','kvm','drawer'):
+            self.rejects(lambda:self.op('create',unit(kind,name=f'Invisible {kind}',rack_ears='invisible')))
+        self.op('create',unit('shelf',name='Earless shelf',rack_ears='none'))
+        self.rejects(lambda:self.edit('rack_bottom_1',{'units':[{'unit_id':'unit_equip_1','start_u':1},{'unit_id':'unit_shelf_2','start_u':2}]}))
+        # No physical support validation, including an empty position below the unit.
+        self.edit('rack_bottom_1',{'units':[{'unit_id':'unit_equip_1','start_u':3}]})
+        exported=self.ops.export_unit('unit_equip_1')['yaml']
+        self.assertIn('rack_ears: invisible',exported)
+        result=self.op('import_unit',*yaml.safe_load(exported))
+        self.assertEqual(self.get(result['results'][-1]['id'])['rack_ears'],'invisible')
+
     def test_retype_updates_unit_and_rack_links(self):
         self.op('import',cluster(alias='c'),unit(alias='u',clusters=[{'cluster_id':'@c'}]),rack(units=[{'unit_id':'@u','start_u':1}]))
         self.edit('unit_equip_1',{},type='shelf',confirm_destructive=True)

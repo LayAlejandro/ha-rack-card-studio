@@ -22,6 +22,19 @@ Use the ID returned when the cluster was created. Cluster appearance, position a
 
 The [cluster registry examples](../examples/cluster-registry.yaml) and [dashboard examples](../examples/cluster-cards.yaml) provide four standalone layouts. No hardware entity associations are needed for generic active ports or passive connectors.
 
+## Retrieving component IDs
+
+The registry retains generated component IDs. Use `rackcardstudio.query` in **Tools → Actions** to retrieve them at any time. You do not need to retain the original creation response.
+
+```yaml
+action: rackcardstudio.query
+data:
+  category: racks
+  include_generic: false
+```
+
+The response includes the matching definitions and their IDs. Omit `category` to list all custom definitions, or select `ethernet_ports`, `clusters`, `panels`, `units` or `racks`. See [registry operations](registry/operations.md) for additional filters.
+
 ## Panel Cards
 
 Use YAML actions to register full-height Table, Card and Media panels. Reference a generated ID using `type: custom:rackcardstudio-panel` and `panel_id: panel_table_1`. See [Panel Cards](panel-card.md) and the [panel registry examples](../examples/panel-registry.yaml).

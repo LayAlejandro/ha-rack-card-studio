@@ -38,6 +38,7 @@
         "enum": [
           "auto",
           "none",
+          "invisible",
           "1u-2hole",
           "1u-3hole",
           "2u-4hole",

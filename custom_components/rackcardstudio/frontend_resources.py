@@ -16,7 +16,7 @@ def release_version():
     return json.loads((DIRECTORY / 'manifest.json').read_text(encoding='utf-8'))['version']
 
 def resource_url(version):
-    return f'{RESOURCE_ROOT}/{version}/rackcardstudio.js'
+    return f'{RESOURCE_ROOT}/{version}/rackcardstudio.js?v={version}'
 
 def owned_resource(url):
     if not isinstance(url, str):

@@ -702,6 +702,12 @@
     },
     "registry_value_value_not_in_allowed_enumeration": {
       "message": "{p1} : valeur absente de l'énumération autorisée"
+    },
+    "registry_invisible_ears_equipment_only": {
+      "message": "Les équerres de montage invisibles sont réservées aux unités d’équipement."
+    },
+    "registry_rack_placement_requires_ears": {
+      "message": "L’unité {p1} nécessite des équerres de montage visibles ou invisibles pour être placée dans une baie."
     }
   },
   "selector": {
@@ -718,7 +724,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "RackCardStudio"
+        "title": "RackCardStudio",
+        "description": "RackCardStudio permet de créer des représentations graphiques des équipements et des baies à partir de vos entités Home Assistant. Sélectionnez Valider pour activer l’intégration. Aucune configuration supplémentaire n’est requise."
       }
     }
   }

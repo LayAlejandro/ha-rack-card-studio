@@ -702,6 +702,12 @@
     },
     "registry_value_value_not_in_allowed_enumeration": {
       "message": "{p1}：值不在允许的枚举中"
+    },
+    "registry_invisible_ears_equipment_only": {
+      "message": "仅设备单元支持不可见安装耳。"
+    },
+    "registry_rack_placement_requires_ears": {
+      "message": "单元 {p1} 必须具有可见或不可见安装耳才能放入机架。"
     }
   },
   "selector": {
@@ -718,7 +724,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "RackCardStudio"
+        "title": "RackCardStudio",
+        "description": "RackCardStudio 使用 Home Assistant 实体创建设备和机架的图形化布局。选择提交以启用集成，无需额外配置。"
       }
     }
   }

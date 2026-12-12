@@ -108,6 +108,20 @@ def main():
             check(style(sr.querySelector('rackcardstudio-cluster').shadowRoot.querySelector('.cluster'),'backgroundColor')==='rgba(0, 0, 0, 0)','Standalone cluster transparency remains available');
             const u={...fixture.views.unit_equip_1.unit,rack_ears:'none',screw_pairs:[],clusters:[],panels:[]};
             const noEars=unitModule.renderUnit(u).root;check(noEars.style.width==='1632px'&&!noEars.querySelector('.rcs-ear')&&!noEars.querySelector('.rcs-screw'),'No-ear option');
+            for(const [label,el] of [['Mounted',eq],['Standalone',sr]]){
+                const frame=el.querySelector('.rcs-unit-face');
+                check(frame.style.left==='0px'&&frame.style.width==='1632px'&&frame.style.borderLeftWidth==='0px'&&frame.style.borderRightWidth==='0px'&&frame.style.borderRadius==='0px',`${label} equipment face joins visible ears with no side gap`);
+                check(el.querySelector('.rcs-unit-content').style.left==='5px'&&size(el.querySelector('.rcs-unit-content'))==='1622x158',`${label} child origin and usable dimensions unchanged`);
+            }
+            const invisible={...u,rack_ears:'invisible'};
+            for(const rack of [null,fixtureRack]){
+                const drawing=unitModule.renderUnit(invisible,{rack}).root;
+                const frame=drawing.querySelector('.rcs-unit-face');
+                check(drawing.style.width===(rack?'1824px':'1632px')&&!drawing.querySelector('.rcs-ear,.rcs-screw')&&drawing.querySelector('.rcs-unit-body').style.left===(rack?'96px':'0px'),'Invisible ears retain body geometry without mounting graphics');
+                check(frame.style.left===`${u.padding_outside}px`&&frame.style.borderLeftWidth===`${u.border_width}px`&&frame.style.borderRightWidth===`${u.border_width}px`,'Invisible ears preserve side borders');
+            }
+            const rackInvisible=rackModule.renderRack({...fixtureRack,units:[{unit_id:invisible.unit_id,start_u:1}],frame_color:'#FFFFFF'},[invisible],mockHass).root;
+            check(rackInvisible.querySelectorAll('.rcs-rack-post').length===12&&!rackInvisible.querySelector('.rcs-ear,.rcs-screw')&&rackInvisible.querySelector('.rcs-u-number').style.color==='rgb(0, 0, 0)','Invisible ears expose rack posts and number contrast uses frame color');
             const solid=unitModule.renderUnit({...fixture.views.unit_blank_5.unit,ridge_thickness:4,bg_color:'#123456'}).root;
             const ridges=solid.querySelectorAll('.rcs-blank-ridge');check(ridges.length===2&&ridges[0].style.height==='4px'&&ridges[1].style.top==='164px'&&ridges[0].style.backgroundColor==='rgb(18, 52, 86)','Solid blank symmetric ridges use Unit BG');
             const types={open:1008,bottom:1200,both:1296,wall:1200,wheels:1296,feet:1296};

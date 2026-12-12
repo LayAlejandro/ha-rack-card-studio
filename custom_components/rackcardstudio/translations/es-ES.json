@@ -702,6 +702,12 @@
     },
     "registry_value_value_not_in_allowed_enumeration": {
       "message": "{p1}: valor fuera de la enumeración permitida"
+    },
+    "registry_invisible_ears_equipment_only": {
+      "message": "Las orejas de montaje invisibles solo están disponibles para unidades de equipo."
+    },
+    "registry_rack_placement_requires_ears": {
+      "message": "La unidad {p1} requiere orejas de montaje visibles o invisibles para instalarse en un rack."
     }
   },
   "selector": {
@@ -718,7 +724,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "RackCardStudio"
+        "title": "RackCardStudio",
+        "description": "RackCardStudio permite crear representaciones gráficas de equipos y racks con las entidades de Home Assistant. Selecciona Enviar para activar la integración. No se requiere configuración adicional."
       }
     }
   }

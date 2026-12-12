@@ -702,6 +702,12 @@
     },
     "registry_value_value_not_in_allowed_enumeration": {
       "message": "{p1}: Wert nicht in der zulässigen Aufzählung"
+    },
+    "registry_invisible_ears_equipment_only": {
+      "message": "Unsichtbare Montagewinkel sind nur für Geräteeinheiten verfügbar."
+    },
+    "registry_rack_placement_requires_ears": {
+      "message": "Einheit {p1} benötigt sichtbare oder unsichtbare Montagewinkel für den Rackeinbau."
     }
   },
   "selector": {
@@ -718,7 +724,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "RackCardStudio"
+        "title": "RackCardStudio",
+        "description": "RackCardStudio ermöglicht grafische Geräte- und Rackdarstellungen mit deinen Home Assistant-Entitäten. Wähle Absenden, um die Integration zu aktivieren. Keine weitere Konfiguration ist erforderlich."
       }
     }
   }

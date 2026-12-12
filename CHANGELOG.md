@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.2 (Rocío)
+
+- Added an introduction to the installation confirmation dialog.
+- Added invisible rack ears for Equipment Units and required a mounting option for rack placement.
+- Corrected Equipment Unit side borders and ear alignment.
+- Added an explicit release version parameter to the frontend resource URL.
+- Documented component ID retrieval and mounting options.
+- Added the project roadmap and AI assistance disclosure.
+- Removed internal pre-release tracking instructions from the installation guide.
+
 ## 0.9.1 (Rocío)
 
 - Corrected README logo presentation for GitHub and Marketplace and enabled voluntary Buy Me a Coffee funding.
