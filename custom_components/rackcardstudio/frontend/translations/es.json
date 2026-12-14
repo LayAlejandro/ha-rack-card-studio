@@ -358,5 +358,8 @@
   "Invalid blink colors or percentage": "Colores o porcentaje de parpadeo inválidos",
   "Invalid blink timing": "Intervalo de parpadeo inválido",
   "Invalid alternate color": "Color alterno inválido",
-  "Invalid zone": "Zona inválida"
+  "Invalid zone": "Zona inválida",
+  "Port Graphic": "Gráfico del puerto",
+  "Integrated Indicators": "Indicadores integrados",
+  "Without Indicators": "Sin indicadores"
 }

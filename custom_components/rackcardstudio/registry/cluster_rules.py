@@ -34,6 +34,50 @@ def numbers(record):
             for i, k in enumerate(keys)}
 
 
+def graphic_height(record, row):
+    medium = record['port_type']
+    if record.get('cluster_type') == 'swi':
+        return {'rj45':47, 'sfp':42}[medium] if record.get('graphic_style') == 'status_free' else 52
+    if record.get('cluster_type') == 'con':
+        connectors = [record['ports'].get(key, {}).get('connector', medium) for key in positions(record) if int(key[1:3]) == row]
+        return max(({'rj45':47, 'sfp':42}.get(kind, 52) for kind in connectors), default=52)
+    return {'rj45':47, 'sfp':42}.get(medium, 52)
+
+
+def information_height(area):
+    return area['height'] if area['type'] == 'image' else sum(16 if r['kind'] == 'indicator' else 10 for r in area['rows'])
+
+
+def cluster_dimensions(record):
+    gap = record['padding_between_ports']
+    areas = record.get('information_areas', [])
+    kinds = {r['kind'] for a in areas if a['type'] == 'table' for r in a['rows']}
+    labels = int(record['show_port_numbers'] and 'number' not in kinds) + int(record['show_description'] and 'description' not in kinds)
+    return (10 + 52 * record['columns'] + (record['columns'] - 1) * gap,
+            10 + sum(graphic_height(record, row) + 10 * labels for row in range(1, record['rows'] + 1))
+            + (record['rows'] - 1 + len(areas)) * gap + sum(information_height(a) for a in areas))
+
+
+def validate_information(record, type_code):
+    from .panel_rules import validate_media
+    areas = record.get('information_areas', [])
+    require(len({a['position'] for a in areas}) == len(areas), message('registry_invalid_cluster_dimensions'))
+    for area in areas:
+        require(area['position'] != 'between' or record['rows'] == 2, message('registry_invalid_cluster_dimensions'))
+        if area['type'] == 'image':
+            require(set(area) == {'position','type','height','source'}, message('registry_invalid_media_source'))
+            validate_media({'source':area['source'], 'media_type':'image'})
+        else:
+            require(set(area) == {'position','type','rows'}, message('registry_invalid_cluster_dimensions'))
+            for row in area['rows']:
+                if row['kind'] == 'indicator':
+                    require(type_code == 'swi' and {'icon','zone'} <= set(row), message('registry_invalid_cluster_dimensions'))
+                    if 'border_color' in row:
+                        row['border_color'] = row['border_color'].upper()
+                else:
+                    require(set(row) == {'kind'}, message('registry_invalid_cluster_dimensions'))
+
+
 def normalize(record, type_code, common):
     medium = record['port_type']
     limit = 8 if type_code == 'swi' and medium == 'sfp' else LIMITS[type_code]
@@ -67,6 +111,7 @@ def normalize(record, type_code, common):
                 port.setdefault('connector', medium)
         ports[key] = port
     record['ports'] = ports
+    validate_information(record, type_code)
 
 
 def prepare_edit(old, record, supplied, old_type, new_type, operation, confirmed, rule):
@@ -89,6 +134,16 @@ def prepare_edit(old, record, supplied, old_type, new_type, operation, confirmed
     removed = set(old['ports']) - occupied
     destructive = changed or candidate['rows'] < old['rows'] or candidate['columns'] < old['columns'] or bool(removed)
     require(not destructive or confirmed, message('registry_cluster_layout_type_change_requires_confirm_destructive_true_removed_incompatible_port_data_will_be_deleted'))
+    if operation == 'update' and 'information_areas' not in supplied and 'information_areas' in record:
+        areas = deepcopy(record['information_areas'])
+        if candidate['rows'] == 1 and old['rows'] == 2:
+            areas = [area for area in areas if area['position'] != 'between']
+        if old_type == 'swi' and new_type != 'swi':
+            for area in areas:
+                if area['type'] == 'table':
+                    area['rows'] = [row for row in area['rows'] if row['kind'] != 'indicator']
+            areas = [area for area in areas if area['type'] != 'table' or area['rows']]
+        record['information_areas'] = areas
     if operation == 'update' and 'ports' not in supplied:
         # Existing physical position data survives only while that position and its fields remain compatible.
         ports = {}

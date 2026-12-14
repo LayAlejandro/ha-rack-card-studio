@@ -5,6 +5,7 @@ from .catalog import lookup
 from .identifiers import parse_id
 from .panel_rules import dimensions as panel_dimensions, overlaps
 from .messages import message
+from .cluster_rules import cluster_dimensions
 
 EARS = {1: ('1u-2hole', '1u-3hole'), 2: ('2u-4hole',),
         3: ('3u-6hole',), 4: ('4u-8hole',)}
@@ -17,13 +18,6 @@ def bounds(record):
     if record['unit_type'] == 'shelf':
         return 1632, height - record['shelf_thickness']
     return 1632, height
-
-
-def cluster_dimensions(record):
-    gap = record['padding_between_ports']
-    labels = int(record['show_port_numbers']) + int(record['show_description'])
-    return (10 + 52 * record['columns'] + (record['columns'] - 1) * gap,
-            10 + (52 + 10 * labels) * record['rows'] + (record['rows'] - 1) * gap)
 
 
 def ear_type(record):

@@ -358,5 +358,8 @@
   "Invalid blink colors or percentage": "Invalid blink colors or percentage",
   "Invalid blink timing": "Invalid blink timing",
   "Invalid alternate color": "Invalid alternate color",
-  "Invalid zone": "Invalid zone"
+  "Invalid zone": "Invalid zone",
+  "Port Graphic": "Port Graphic",
+  "Integrated Indicators": "Integrated Indicators",
+  "Without Indicators": "Without Indicators"
 }

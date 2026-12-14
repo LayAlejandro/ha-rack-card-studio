@@ -1,5 +1,5 @@
 import './rackcardstudio-translations.js';
-// Shared Cluster Configuration v0.9.2; uses the established Ethernet popup.
+// Shared Cluster Configuration v0.9.3; uses the established Ethernet popup.
 import { requestToken } from './rackcardstudio-registry.js';
 const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const copy=value=>JSON.parse(JSON.stringify(value));
@@ -9,7 +9,7 @@ const connectors=['rj45','sfp','db9','usb-a','usb-c','usb-mini-b','usb-micro-b']
 const connectorLabels=['RJ45','SFP','DB9','USB-A','USB-C','USB Mini-B','USB Micro-B'];
 const types=[['swi','Switch'],['pp','Patch Panel'],['con','Console']];
 const orders=[['number','description','graphic'],['description','number','graphic'],['graphic','number','description'],['graphic','description','number']];
-const clusterFields=['cluster_name','port_type','rows','columns','staggering','start_port','step','numbering','top_graphic','bottom_graphic','show_port_numbers','port_number_digits','show_description','top_row_order','bottom_row_order','show_border','background_color','border_color','border_width','border_radius','padding_inside','padding_outside','padding_between_ports','empty_positions'];
+const clusterFields=['cluster_name','port_type','graphic_style','rows','columns','staggering','start_port','step','numbering','top_graphic','bottom_graphic','show_port_numbers','port_number_digits','show_description','top_row_order','bottom_row_order','show_border','background_color','border_color','border_width','border_radius','padding_inside','padding_outside','padding_between_ports','empty_positions'];
 const range=(n)=>Array.from({length:n},(_,i)=>[i+1,String(i+1)]);
 const maximum=c=>c.cluster_type==='con'?2:c.cluster_type==='pp'?32:c.port_type==='sfp'?8:16;
 const media=type=>type==='con'?connectors:type==='pp'?['rj45']:['rj45','sfp'];
@@ -57,6 +57,7 @@ class ClusterConfiguration {
   this.field(table,'Cluster Name',this.text(d.cluster_name,v=>this.set('cluster_name',v)));
   this.field(table,'Cluster Type',this.select(types,d.cluster_type,v=>{d.cluster_type=v;if(!media(v).includes(d.port_type))d.port_type=media(v)[0];d.columns=Math.min(d.columns,maximum(d));if(v==='con'){d.staggering='none';d.empty_positions??=[];}else delete d.empty_positions;this.draw();}));
   this.field(table,'Port Type',this.select(media(d.cluster_type).map(v=>[v,connectorLabels[connectors.indexOf(v)]]),d.port_type,v=>{d.port_type=v;d.columns=Math.min(d.columns,maximum(d));this.draw();}));
+  if(d.cluster_type==='swi')this.field(table,'Port Graphic',this.select([['integrated','Integrated Indicators'],['status_free','Without Indicators']],d.graphic_style??'integrated',v=>this.set('graphic_style',v)));
   this.field(table,'Rows',this.select(range(2),d.rows,v=>{d.rows=Number(v);if(d.rows===2)d.step=1;this.draw();}));
   this.dropdown(table,'Columns','columns',range(maximum(d)),true,true);
   if(d.cluster_type!=='con')this.dropdown(table,'Staggering','staggering',[['none','None'],['staggered_use','Staggered Use'],['staggered_skip','Staggered Skip']],true);

@@ -18,7 +18,7 @@ LABELS = {'ethernet_ports':'Port', 'clusters':'Cluster', 'panels':'Panel', 'unit
 # Only schema-constrained enum, numeric, boolean and color fields are copied.
 FIELDS = {
     'ethernet_ports': {'port_type','jack_mode','alternate_mode','default_colors','blink_enabled','blink_timing'},
-    'clusters': {'cluster_type','port_type','rows','columns','start_port','step','numbering','top_graphic','bottom_graphic','show_port_numbers','port_number_digits','show_description','top_row_order','bottom_row_order','show_border','border_color','border_width','border_radius','padding_inside','padding_outside','padding_between_ports','background_color','empty_positions','staggering'},
+    'clusters': {'cluster_type','port_type','rows','columns','start_port','step','numbering','top_graphic','bottom_graphic','show_port_numbers','port_number_digits','show_description','top_row_order','bottom_row_order','show_border','border_color','border_width','border_radius','padding_inside','padding_outside','padding_between_ports','background_color','empty_positions','staggering','graphic_style'},
     'panels': {'panel_type','unit_size','width','show_border','border_color','border_width','border_radius','padding_inside','padding_outside','background_color'},
     'units': {'unit_type','unit_size','bg_color','ear_color','face_color','rack_ears','screw_pairs','show_border','border_color','border_width','border_radius','padding_inside','padding_outside','shelf_thickness','blank_style','ridge_thickness','cable_manager_style','highlight_color','notch_color','handle_color','eject_color','lock_color','strap_color'},
 }
@@ -53,6 +53,11 @@ def export_unit(state, schemas, identifier):
             record['zone_overrides'] = {zone:{k:deepcopy(v) for k,v in values.items() if k in ZONE_FIELDS}
                                         for zone,values in original.get('zone_overrides',{}).items()}
         elif cat == 'clusters':
+            if 'information_areas' in original:
+                record['information_areas'] = deepcopy(original['information_areas'])
+                for area in record['information_areas']:
+                    if area['type'] == 'image':
+                        area['source'] = '/rackcardstudio/assets/rackcardstudio-placeholder.svg'
             record['ports'] = {}
             for position, old in original['ports'].items():
                 port = {k:deepcopy(v) for k,v in old.items() if k in PORT_FIELDS}

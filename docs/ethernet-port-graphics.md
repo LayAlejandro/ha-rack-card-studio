@@ -1,8 +1,8 @@
 # Ethernet Port graphics and behavior
 
-The active renderer uses the original RJ45 and SFP above/below SVGs. A Cluster Card controls the displayed connector and its orientation. A definition contains sensor associations and optional behavior overrides, not graphical placement. The nine zones are independent and may be repurposed for any suitable entity-based behavior.
+The active renderer supports RJ45 and SFP above/below SVGs with integrated indicators or without integrated status and trunk indicators. A Cluster Card controls the displayed connector and its orientation. A definition contains sensor associations and optional behavior overrides, not graphical placement. The nine zones are independent and may be repurposed for any suitable entity-based behavior.
 
-Active graphics render at a fixed 52 × 52 CSS pixels using the original SVG viewBox. See [dimensional standards](dimensions.md).
+All port graphics render at 52 CSS px wide. Integrated Ethernet graphics are 52 px high; status-free RJ45 and SFP are 47 and 42 px high respectively, preserving their source aspect ratios and vertically centering the artwork. The status-free graphics retain the housing, jack and optional pill overlay. External indicators can display the existing port color zones and blinking behavior. See [dimensional standards](dimensions.md).
 
 ## Color zones
 

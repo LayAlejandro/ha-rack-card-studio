@@ -31,32 +31,33 @@ Each Cluster, Panel and Equipment Unit Card has exactly 5 px of combined border 
 
 | Element | Fixed dimension |
 |---|---|
-| Active and passive graphic | 52 × 52 px |
+| Ethernet graphic with integrated indicators | 52 × 52 px |
+| Status-free RJ45 graphic (active or passive) | 52 × 47 px |
+| Status-free SFP graphic (active or passive) | 52 × 42 px |
+| Other passive graphic | 52 × 52 px |
 | Empty physical position | 52 px wide; reserves its row track |
-| Port number and description width | 52 px |
+| Port stack number and description width | 52 px |
 | Font size | 9 px |
 | Line height | 9 px |
 | Gap between adjacent labels or a label and graphic | 1 px |
-| Horizontal and vertical separation between port stacks | `padding_between_ports` |
+| Horizontal and vertical separation between tracks | `padding_between_ports` |
 
-The graphic retains the original 64 × 64 SVG coordinate system. Labels are centered and occupy one line, with overflow shown by an ellipsis. A multiline description displays its first line without wrapping. Stored descriptions retain their full text and LF line breaks.
+The original SVG viewBox is retained. Status-free SVGs (64 × 57 RJ45 and 64 × 51 SFP) scale proportionally to 52 px wide and are centered in their integer-height areas. For mixed console rows, the track uses the tallest occupied connector and shorter graphics are centered vertically; an entirely empty row reserves 52 px. Labels are centered on one line with ellipsis. A multiline description displays its first line without wrapping; the full stored text retains LF line breaks.
 
-For a cluster with C physical columns, R physical rows, L visible labels per occupied row (0, 1 or 2), and port separation G:
+For C columns, R port rows, port separation G, graphic row heights H and L visible stack labels per row:
 
 - Width = 10 + 52C + (C − 1)G.
-- Height = 10 + R(52 + 10L) + (R − 1)G.
-- When reserving number labels for selected console rows, calculate each row separately and sum the row heights. Empty positions do not collapse the tracks.
+- Height without external areas = 10 + sum(H + 10L for each row) + (R − 1)G.
+- Each external information area adds its height and one G gap. Number or description rows in an external table replace the corresponding stack labels. Each text/direction row is 10 px; each indicator row is 16 px. Image area height is configured in integer pixels.
+- For standalone console number reservations, calculate the applicable label heights separately for each row.
 
-| Rows | Visible labels per row | Height at default G = 2 | Maximum height at G = 4 |
+| Two-row cluster (G = 2) | No stack labels | One label per row | Two labels per row |
 |---|---:|---:|---:|
-| 1 | 0 | 62 | 62 |
-| 1 | 1 | 72 | 72 |
-| 1 | 2 | 82 | 82 |
-| 2 | 0 | 116 | 118 |
-| 2 | 1 | 136 | 138 |
-| 2 | 2 | 156 | 158 |
+| Integrated | 116 | 136 | 156 |
+| Status-free RJ45 | 106 | 126 | 146 |
+| Status-free SFP | 96 | 116 | 136 |
 
-Every valid cluster fits vertically in the 158 px internal height of a 1U Unit. A 32-column standalone patch-panel cluster is wider than a Unit even at zero port separation; its standalone viewport scrolls horizontally.
+A two-row status-free RJ45 cluster with a number, indicator and direction table above it measures 144 px high at G = 2. A cluster with external information areas must fit its selected parent Unit's available height. A 32-column standalone patch-panel cluster is wider than a Unit even at zero port separation; its standalone viewport scrolls horizontally.
 
 ## Panel geometry
 

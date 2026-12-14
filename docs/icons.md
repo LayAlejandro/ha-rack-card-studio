@@ -1,12 +1,13 @@
 # Icon assets
 
-All 58 individual SVG files belong directly in `icons/`. These files are the authoritative artwork. `custom_components/rackcardstudio/frontend/rackcardstudio-icons.js` v0.9.2 embeds their complete original markup under the project-local `rackcardstudio:` namespace.
+All 78 individual SVG files belong directly in `icons/`. These files are the authoritative artwork. `custom_components/rackcardstudio/frontend/rackcardstudio-icons.js` v0.9.3 embeds their complete original markup under the project-local `rackcardstudio:` namespace.
 
-- Active RJ45 and SFP: four SVGs, above/below.
-- Passive RJ45, SFP, DB9, USB-A, USB Mini-B and USB Micro-B: twelve SVGs, above/below.
+- RJ45 and SFP: four integrated-indicator SVGs and four status-free SVGs, above/below.
+- Passive connector artwork: twelve original SVGs for RJ45, SFP, DB9, USB-A, USB Mini-B and USB Micro-B, above/below. The passive RJ45 and SFP renderer uses the status-free Ethernet graphics.
 - USB-C: one symmetrical `connector-usb-c.svg` for both orientations.
+- Generic status indicators: sixteen SVGs in four sizes (small, standard, large and xlarge), with rectangular, circular and 1 px or 2 px bordered circular forms.
 
-The Cluster Card imports the bundle as a relative JavaScript module. Its passive renderer and the shared configuration preview look up names such as `rackcardstudio:connector-rj45-above` and `rackcardstudio:connector-usb-c`. The SVGs render inline in the card, preserving the independent `--connector-outline` and `--connector-bg` CSS variables. Active ports retain their existing embedded rendering unchanged.
+The Cluster Card imports the bundle directly. Active and passive Ethernet ports use `ethernet-port-{above,below}` or `ethernet-sfp-{above,below}` with the `-no-status` suffix for status-free rendering. Passive RJ45/SFP map the configured `outline` to the housing and jack outlines and `bg` to the jack background. Other passive connectors use `--connector-outline` and `--connector-bg`. Generic indicators use `--generic-status-color` and `--generic-status-border-color` (bordered circles only). The Cluster Card associates an external indicator with an existing port color zone and its blink behavior. See [indicator examples](../examples/status-indicators.md).
 
 The namespace belongs to RackCardStudio's renderer, not HA's native `ha-icon` registry. These names cannot be used as native HA icon attributes in unrelated cards. The full SVG rendering avoids dropping multi-color zones, transforms or overlay elements. No external Custom Icon provider is needed for the bundled passive graphics. No separate resource registration is required for the bundle because the Cluster Card imports it directly.
 

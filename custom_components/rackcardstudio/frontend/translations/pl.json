@@ -358,5 +358,8 @@
   "Invalid blink colors or percentage": "Nieprawidłowe kolory migania lub procent",
   "Invalid blink timing": "Nieprawidłowy czas migania",
   "Invalid alternate color": "Nieprawidłowy kolor alternatywny",
-  "Invalid zone": "Nieprawidłowa strefa"
+  "Invalid zone": "Nieprawidłowa strefa",
+  "Port Graphic": "Grafika portu",
+  "Integrated Indicators": "Wbudowane wskaźniki",
+  "Without Indicators": "Bez wskaźników"
 }

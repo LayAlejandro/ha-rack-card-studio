@@ -358,5 +358,8 @@
   "Invalid blink colors or percentage": "Couleurs de clignotement ou pourcentage non valides",
   "Invalid blink timing": "Temporisation de clignotement non valide",
   "Invalid alternate color": "Couleur alternative non valide",
-  "Invalid zone": "Zone non valide"
+  "Invalid zone": "Zone non valide",
+  "Port Graphic": "Graphique du port",
+  "Integrated Indicators": "Indicateurs intégrés",
+  "Without Indicators": "Sans indicateurs"
 }

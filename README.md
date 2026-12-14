@@ -2,7 +2,7 @@
 
 ![RackCardStudio](docs/branding/readme-logo.png)
 
-**v0.9.2 (Rocío) — preview release**
+**v0.9.3 (Rocío) — preview release**
 
 RackCardStudio provides modular, hardware-independent visualization, monitoring and interaction with physical equipment in standard 19-inch racks for home users and homelab operators.
 
@@ -24,7 +24,7 @@ All live associations are optional. Build static equipment representations first
 
 ## Components
 
-- Active RJ45 and SFP port graphics and configurable status colors.
+- Active RJ45 and SFP port graphics with integrated or external indicators, and configurable status colors.
 - Independent Cluster Cards for active RJ45 and SFP switch ports, patch panels and console connectors.
 - Per-cluster and per-port configuration popups, passive connector colors and information, and localized labels.
 - Registry-managed Ethernet Port Definitions and YAML action examples.
@@ -35,7 +35,7 @@ All live associations are optional. Build static equipment representations first
 
 ## Icons
 
-All 58 SVG sources belong in `icons/`. `custom_components/rackcardstudio/frontend/rackcardstudio-icons.js` provides the project-local `rackcardstudio:` namespace and full SVG markup. The cluster and passive preview use this bundle directly, preserving independent outline and background colors without the external Custom Icon integration. Active ports retain their existing embedded graphics. USB-C uses one symmetrical asset. This is not a native `ha-icon` provider. See [icon notes](docs/icons.md).
+Original SVG sources belong in `icons/`. The project-local `rackcardstudio:` SVG bundle preserves independent CSS color zones, including the status-free Ethernet graphics and generic indicators. No external Custom Icon integration is required. See [icon notes](docs/icons.md).
 
 ## JavaScript and color configuration
 
@@ -43,32 +43,12 @@ See [JavaScript components and color configuration](docs/javascript.md) for the 
 
 ## Visual examples
 
-### Active RJ45 and SFP color zones
-
-Each graphic provides nine independently configurable color zones. The examples show used and unused zones in both above and below orientations.
-
-<table>
-  <tr>
-    <th>RJ45</th>
-    <th>SFP</th>
-  </tr>
-  <tr>
-    <td><img src="examples/media/active-rj45.png" alt="RJ45 active port color zones" width="400"></td>
-    <td><img src="examples/media/active-sfp.png" alt="SFP active port color zones" width="400"></td>
-  </tr>
-</table>
-
-### Passive connectors
-
-Seven connector types with independent outline and background colors: RJ45, SFP, DB9, USB-A, USB Mini-B, USB Micro-B and symmetrical USB-C. The examples compare default and custom colors in both orientations.
-
-![Passive connector colors and orientations](examples/media/passive-connectors.png)
-
-### Active port activity
-
-The animation demonstrates independently blinking status indicators for RJ45 and SFP ports in both orientations. It is a visual demonstration, not live network telemetry.
-
-![Animated RJ45 and SFP port activity](examples/media/active-port-activity.gif)
+- [Ethernet Ports](examples/ethernet-ports.md) — integrated and status-free RJ45/SFP graphics, orientations, colors and activity.
+- [Status Indicators](examples/status-indicators.md) — generic indicator shapes, sizes and borders.
+- [Cluster Cards](examples/clusters.md) — switch, patch panel and console layouts, including external information areas.
+- [Panel Cards](examples/panels.md) — tables, embedded cards and media.
+- [Unit Cards](examples/units.md) — equipment, mounting ears, shelves, blank panels and other unit types.
+- [Rack Cards](examples/racks.md) — rack configurations and mounting hardware.
 
 ## Getting started
 
@@ -88,7 +68,7 @@ See [language preferences and contributing translations](docs/translations.md).
 
 ### Cluster Cards
 
-Define independent switch, patch panel and console clusters with configurable numbering, orientation, descriptions, borders and spacing. Long-press a port to edit its configuration. The same hardware Ethernet Port Definition can be displayed in different independent clusters, while each cluster retains its own layout and labels.
+Define independent switch, patch panel and console clusters with configurable numbering, orientation, descriptions, borders, spacing and external information areas. Long-press a port to edit its configuration. The same hardware Ethernet Port Definition can be displayed in different independent clusters, while each cluster retains its own layout and labels.
 
 - [Cluster Card reference](docs/cluster-card.md)
 - [Dimensional standards](docs/dimensions.md)
@@ -120,6 +100,8 @@ This 16U preview illustrates what you can create with some of the existing RackC
 See the [Project Roadmap](docs/roadmap.md) for planned functionality and community feature recommendations.
 
 ## Scope and limitations
+
+RackCardStudio is designed to create visually recognizable and reasonably proportioned representations of physical equipment within Home Assistant, rather than exact replicas of manufacturer hardware. Dimensions, graphics, colors and component placement are intended to provide a credible and functional visual interpretation of the equipment.
 
 - Racks support 1–42U; equipment Units support 1–4U, subject to the limits of each [Unit type](docs/unit-card.md).
 - RackCardStudio uses information and controls supplied by Home Assistant; it does not independently discover equipment or collect hardware telemetry.

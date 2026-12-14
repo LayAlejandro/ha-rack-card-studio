@@ -1,6 +1,6 @@
 # Cluster Card
 
-A Cluster Card represents one independent physical group of ports. Switch clusters display active RJ45 or SFP graphics driven by Ethernet Port Definitions. Patch panels display passive RJ45 connectors. Console clusters display passive connectors, with an individual connector type at each occupied position. Clusters own their appearance, numbering, descriptions, port assignments and passive connector settings. They can be displayed independently or placed within a Unit Card.
+A Cluster Card represents one independent physical group of ports. Switch clusters display active RJ45 or SFP graphics driven by Ethernet Port Definitions. Patch panels display status-free passive RJ45 connectors. Console clusters display passive connectors, with an individual connector type at each occupied position. Clusters own their appearance, numbering, descriptions, port assignments and passive connector settings. They can be displayed independently or placed within a Unit Card.
 
 ## Create and display
 
@@ -66,6 +66,8 @@ For a console, `port_type` is the default connector type for new occupied positi
 | `start_port` | `1` | Integer 1–999; the final occupied port number must not exceed 999. |
 | `step` | `1` | One row: `1`, `2`; two rows: `1`. |
 | `numbering` | `vertical` | `vertical`, `horizontal`. |
+| `graphic_style` | `integrated` when omitted | Switch clusters: `integrated`, `status_free`. Passive Ethernet connectors always use status-free graphics. |
+| `information_areas` | `[]` when omitted | Up to one image or table per position: above, below and between. See below. |
 | `top_graphic` | `above` | `above`, `below`; applies to row 1. |
 | `bottom_graphic` | `below` | `above`, `below`; applies to row 2. |
 | `show_port_numbers` | `false` | `true`, `false`. |
@@ -115,6 +117,42 @@ A 2×10 staggered cluster contains 10 occupied ports within 20 physical position
 
 Port descriptions are plain multiline text. They accept 0–512 Unicode characters, with no leading or trailing whitespace unless empty. LF line breaks are stored as text, not HTML markup. CRLF and CR input is normalized to LF. See [validation](registry/validation.md) for the complete text rules. The cluster label displays the first line only in a fixed 52 px column with centered 9 px text, 9 px line height, no wrapping and width-based ellipsis. Each visible label occupies 9 px, with a 1 px gap between adjacent labels or a label and the graphic. The full stored description, including hard line breaks, remains available in the configuration interface and the label tooltip. Extended information is a separate field displayed as multiline plain text in its popup.
 
+### External information areas
+
+Use `information_areas` in a cluster's YAML registry record to place information outside the physical port stacks. Each position accepts either a table or an image: `above` the upper row, `below` the last row, or `between` two rows. One-row clusters cannot use `between`. Existing row arrangements remain available for any labels not placed in a table. Set `information_areas: []` to remove the areas.
+
+A table spans the cluster's port columns. One-row clusters use one 52 px cell per column; two-row clusters use two 26 px cells per column in upper/lower order. Empty port positions leave their corresponding cells blank. Table rows are rendered in the supplied order:
+
+| `kind` | Height | Content |
+|---|---:|---|
+| `number` | 10 px | Calculated port number with the cluster's digit format. |
+| `description` | 10 px | First line of the stored port description. |
+| `indicator` | 16 px | Live SVG status indicator; switch clusters only. |
+| `direction` | 10 px | Up arrow for upper-row ports, down arrow for lower-row ports. |
+
+Number and description rows display their information even when the corresponding ordinary stack label is hidden, and replace that label inside the stacks. An indicator row requires `icon` (a `generic-status-*` SVG basename without `.svg`) and `zone` (one of the nine [Ethernet color zones](ethernet-port-graphics.md)). Bordered circles accept an optional six-digit `border_color`; the default is `#666666`. Each indicator uses its port definition's existing colors and blink timing, including reduced-motion preferences. No additional sensor association is required. A table accepts 1–12 rows.
+
+```yaml
+port_type: rj45
+rows: 2
+columns: 8
+graphic_style: status_free
+numbering: vertical
+port_number_digits: 1
+information_areas:
+  - position: above
+    type: table
+    rows:
+      - kind: number
+      - kind: indicator
+        icon: generic-status-rectangle-standard
+        zone: link-status
+      - kind: direction
+```
+
+An image area uses `type: image`, an absolute HA media path or HTTP(S) image URL in `source`, and `height` (1–148 px). The image is contained and centered without stretching. Store local media in `/config/www/` and reference it as `/local/...`. Portable Unit exports replace image sources with the bundled placeholder while retaining their dimensions. The information-area options are configured through YAML actions; Per Cluster configuration also exposes the integrated/status-free graphic selection. See [external information examples](../examples/clusters.md) and [dimensions](dimensions.md).
+
+
 ## Per-port configuration
 
 Every occupied position accepts `description`, default `""`, with the description rules above. Additional fields are defined by the cluster type.
@@ -153,7 +191,7 @@ Use an existing port ID or a quoted `@alias` in a bulk import. Port assignments 
 | `bg` | `#FFFFFF` | RGB hex string `#RRGGBB`, stored uppercase. |
 | `information` | `""` | Plain multiline text, 0–512 characters, using the same text validation rules. |
 
-Every occupied position is a passive RJ45 connector. The row's orientation determines its graphic. Both colors are independently applied to the SVG. A nonempty `information` value opens an informational popup when tapped, with left-aligned text and preserved line breaks. An empty value does not open a popup. No Ethernet Port Definition is required.
+Every occupied position uses a status-free passive RJ45 graphic. The row's orientation determines its graphic. `outline` colors the housing and jack outlines, and `bg` colors the jack background. A nonempty `information` value opens an informational popup when tapped, with left-aligned text and preserved line breaks. An empty value does not open a popup. No Ethernet Port Definition is required.
 
 ### Console (`con`)
 
@@ -164,7 +202,7 @@ All four patch-panel port fields are available, plus:
 | `connector` | Cluster `port_type` | `rj45`, `sfp`, `db9`, `usb-a`, `usb-c`, `usb-mini-b`, `usb-micro-b`. |
 | `orientation` | Omitted; inherits `top_graphic` or `bottom_graphic` | `above`, `below`; omit to inherit the corresponding row. |
 
-USB-C uses one symmetrical SVG for both orientations. All other passive connectors use the corresponding above/below SVG. Setting a console position to empty removes its record, including connector selection, colors, description and extended information. Reoccupying it creates a new default record. At least one occupied position is required. Empty positions can be selected in the configuration popup using their coordinates.
+USB-C uses one symmetrical SVG for both orientations. RJ45 and SFP use status-free graphics at 47 and 42 px high respectively. All other passive connectors use the corresponding above/below SVG. Setting a console position to empty removes its record, including connector selection, colors, description and extended information. Reoccupying it creates a new default record. At least one occupied position is required. Empty positions can be selected in the configuration popup using their coordinates.
 
 ## Graphical configuration
 
@@ -189,7 +227,7 @@ data:
         columns: 4
 ```
 
-With confirmation, removed position records are deleted from the registry, not retained for future expansion. Compatible fields at remaining positions survive. Incompatible active assignments reset to the corresponding generic port. Passive fields are deleted when converting to an active switch cluster; active assignments are deleted when converting to a passive cluster. Console-only connector and orientation overrides are removed when converting to another cluster type. Reducing a two-row cluster to one row retains the upper row's data. Expanding again creates default records for newly occupied positions. Hidden display settings are not removed merely because a toggle is off.
+With confirmation, removed position records are deleted from the registry, not retained for future expansion. Compatible fields at remaining positions survive. Incompatible active assignments reset to the corresponding generic port. Passive fields are deleted when converting to an active switch cluster; active assignments are deleted when converting to a passive cluster. Console-only connector and orientation overrides are removed when converting to another cluster type. Reducing a two-row cluster to one row retains the upper row's data. Expanding again creates default records for newly occupied positions. Hidden display settings are not removed merely because a toggle is off. On confirmed conversion to a passive cluster, inherited indicator rows are removed; on confirmed reduction to one row, an inherited between area is removed. Explicit incompatible areas are rejected.
 
 A type change retains the numeric identity, generates the new prefix and updates registry references atomically. For example, `cid_swi_1` becomes `cid_pp_1`. References written in external dashboard YAML must be updated to the returned ID. A conflicting reference blocks the entire change. Use a new `request_id` for each new operation. A supplied `ports` mapping replaces the entire mapping; only occupied positions may be supplied. If a structural update omits `ports`, the registry performs the compatible-data cleanup automatically. `replace` applies defaults to omitted fields and replaces the complete definition. Destructive confirmation is required for both operations.
 

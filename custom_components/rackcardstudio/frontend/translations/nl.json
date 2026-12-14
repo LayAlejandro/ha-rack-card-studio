@@ -358,5 +358,8 @@
   "Invalid blink colors or percentage": "Ongeldige knipperkleuren of percentage",
   "Invalid blink timing": "Ongeldige knippertiming",
   "Invalid alternate color": "Ongeldige alternatieve kleur",
-  "Invalid zone": "Ongeldige zone"
+  "Invalid zone": "Ongeldige zone",
+  "Port Graphic": "Poortafbeelding",
+  "Integrated Indicators": "Geïntegreerde indicatoren",
+  "Without Indicators": "Zonder indicatoren"
 }

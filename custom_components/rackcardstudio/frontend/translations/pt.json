@@ -358,5 +358,8 @@
   "Invalid blink colors or percentage": "Cores ou percentual de pisca inválidos",
   "Invalid blink timing": "Temporização de pisca inválida",
   "Invalid alternate color": "Cor alternativa inválida",
-  "Invalid zone": "Zona inválida"
+  "Invalid zone": "Zona inválida",
+  "Port Graphic": "Gráfico da porta",
+  "Integrated Indicators": "Indicadores integrados",
+  "Without Indicators": "Sem indicadores"
 }

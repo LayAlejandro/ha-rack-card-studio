@@ -1,0 +1,146 @@
+# Example colors are simulated; replace overrides with your own entity associations.
+action: rackcardstudio.import
+data:
+  request_id: cluster-information-areas-1
+  items:
+  - category: ethernet_ports
+    type: rj45
+    alias: green
+    record:
+      port_name: Example green link
+      zone_overrides:
+        link-status:
+          color: '#00CC66'
+          percentage: 0
+  - category: ethernet_ports
+    type: rj45
+    alias: orange
+    record:
+      port_name: Example orange link
+      zone_overrides:
+        link-status:
+          color: '#FF9900'
+          percentage: 0
+  - category: ethernet_ports
+    type: sfp
+    alias: blue
+    record:
+      port_name: Example blue link
+      zone_overrides:
+        link-status:
+          color: '#3399FF'
+          percentage: 0
+  - category: clusters
+    type: swi
+    alias: above
+    record:
+      cluster_name: External RJ45 link table
+      port_type: rj45
+      graphic_style: status_free
+      rows: 2
+      columns: 4
+      port_number_digits: 1
+      numbering: vertical
+      padding_between_ports: 0
+      information_areas:
+      - position: above
+        type: table
+        rows:
+        - kind: number
+        - kind: indicator
+          icon: generic-status-rectangle-standard
+          zone: link-status
+        - kind: direction
+      ports:
+        R01C01:
+          port_id: '@green'
+        R02C02:
+          port_id: '@orange'
+  - category: clusters
+    type: swi
+    alias: below
+    record:
+      cluster_name: External SFP lower table
+      port_type: sfp
+      graphic_style: status_free
+      rows: 2
+      columns: 2
+      port_number_digits: 1
+      numbering: vertical
+      padding_between_ports: 0
+      information_areas:
+      - position: below
+        type: table
+        rows:
+        - kind: number
+        - kind: indicator
+          icon: generic-status-circle-standard-border-1px
+          zone: link-status
+          border_color: '#CCCCCC'
+      ports:
+        R01C01:
+          port_id: '@blue'
+  - category: clusters
+    type: swi
+    alias: between
+    record:
+      cluster_name: Between row labels
+      port_type: rj45
+      graphic_style: status_free
+      rows: 2
+      columns: 4
+      port_number_digits: 1
+      numbering: vertical
+      padding_between_ports: 0
+      information_areas:
+      - position: between
+        type: table
+        rows:
+        - kind: number
+        - kind: direction
+  - category: clusters
+    type: swi
+    alias: image
+    record:
+      cluster_name: Image area example
+      port_type: rj45
+      graphic_style: status_free
+      rows: 1
+      columns: 4
+      port_number_digits: 1
+      numbering: vertical
+      padding_between_ports: 0
+      information_areas:
+      - position: above
+        type: image
+        height: 16
+        source: /local/cluster-label-strip.svg
+  - category: clusters
+    type: pp
+    alias: passive
+    record:
+      cluster_name: Status-free patch panel
+      rows: 1
+      columns: 4
+      show_port_numbers: true
+      ports:
+        R01C01:
+          outline: '#336699'
+          bg: '#DAE9F8'
+  - category: clusters
+    type: con
+    alias: mixed
+    record:
+      cluster_name: Mixed console connectors
+      rows: 2
+      columns: 2
+      show_port_numbers: true
+      ports:
+        R01C01:
+          connector: sfp
+        R01C02:
+          connector: usb-c
+        R02C01:
+          connector: rj45
+        R02C02:
+          connector: sfp

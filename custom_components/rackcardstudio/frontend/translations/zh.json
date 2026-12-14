@@ -358,5 +358,8 @@
   "Invalid blink colors or percentage": "闪烁颜色或百分比无效",
   "Invalid blink timing": "闪烁时序无效",
   "Invalid alternate color": "备用颜色无效",
-  "Invalid zone": "区域无效"
+  "Invalid zone": "区域无效",
+  "Port Graphic": "端口图形",
+  "Integrated Indicators": "内置指示灯",
+  "Without Indicators": "无指示灯"
 }

@@ -358,5 +358,8 @@
   "Invalid blink colors or percentage": "Ungültige Blinkfarben oder ungültiger Prozentsatz",
   "Invalid blink timing": "Ungültige Blinkdauer",
   "Invalid alternate color": "Ungültige Alternativfarbe",
-  "Invalid zone": "Ungültige Zone"
+  "Invalid zone": "Ungültige Zone",
+  "Port Graphic": "Portgrafik",
+  "Integrated Indicators": "Integrierte Anzeigen",
+  "Without Indicators": "Ohne Anzeigen"
 }

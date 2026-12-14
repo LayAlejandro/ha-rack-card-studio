@@ -358,5 +358,8 @@
   "Invalid blink colors or percentage": "Недопустимые цвета или доля мигания",
   "Invalid blink timing": "Недопустимый интервал мигания",
   "Invalid alternate color": "Недопустимый альтернативный цвет",
-  "Invalid zone": "Недопустимая зона"
+  "Invalid zone": "Недопустимая зона",
+  "Port Graphic": "Графика порта",
+  "Integrated Indicators": "Встроенные индикаторы",
+  "Without Indicators": "Без индикаторов"
 }
