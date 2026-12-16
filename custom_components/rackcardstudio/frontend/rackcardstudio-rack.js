@@ -1,5 +1,5 @@
 import './rackcardstudio-translations.js';
-// RackCardStudio Rack Card v0.9.4. Actual rack graphics and fixed slot geometry.
+// RackCardStudio Rack Card v0.9.5. Actual rack graphics and fixed slot geometry.
 import { RegistryDisplay,renderUnit,graphic,boxAt,RACK_WIDTH,U_HEIGHT,POST_WIDTH,visibleEars,earMetalColor } from './rackcardstudio-unit.js';
 import {PSTContext,contextFor} from './pst-controls.js';
 import { contrastColor } from './rackcardstudio-registry.js';

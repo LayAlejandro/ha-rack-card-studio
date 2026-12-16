@@ -1,10 +1,11 @@
 """Physical cluster constraints and destructive layout changes."""
 from copy import deepcopy
+import re
 from .validation import require
 from .messages import message
 
 CONNECTORS = ('rj45', 'sfp', 'db9', 'usb-a', 'usb-c', 'usb-mini-b', 'usb-micro-b', 'db9-with-screws')
-LIMITS = {'swi': 16, 'pp': 32, 'con': 2}
+LIMITS = {'swi': 16, 'pp': 24, 'con': 2}
 
 
 def coord(row, column):
@@ -13,7 +14,7 @@ def coord(row, column):
 
 def grid(record):
     rows, cols = record['rows'], record['columns']
-    require(type(rows) is int and 1 <= rows <= 2 and type(cols) is int and 1 <= cols <= 32,
+    require(type(rows) is int and 1 <= rows <= 2 and type(cols) is int and 1 <= cols <= 24,
             message('registry_invalid_cluster_dimensions'))
     return [coord(r, c) for r in range(1, rows + 1) for c in range(1, cols + 1)]
 
@@ -172,7 +173,13 @@ def prepare_edit(old, record, supplied, old_type, new_type, operation, confirmed
         for key, port in old['ports'].items():
             if key not in occupied:
                 continue
-            kept = {k:deepcopy(v) for k,v in port.items() if k in accepted}
+            from .layout_rules import ALTERNATE_FIELDS
+            def compatible(key):
+                if key in accepted:
+                    return True
+                match = re.fullmatch(r'alternate_state_([a-z0-9]+)_([a-z0-9]+)_([a-z0-9]+)_(.+)', key)
+                return bool(match and match[3] != 'default' and match[4] in accepted and match[4] in ALTERNATE_FIELDS)
+            kept = {k:deepcopy(v) for k,v in port.items() if compatible(k)}
             if new_type == 'swi' and changed:
                 kept.pop('port_id', None)
             if new_type == 'con' and old_type != 'con':

@@ -19,6 +19,10 @@ def main():
         # One-pixel GIF and optional tiny locally generated video fixtures.
         gif=base64.b64decode('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7')
         page.route('https://ha.example/local/test.gif', lambda route: route.fulfill(status=200,content_type='image/gif',body=gif))
+        for name,w,h,color in [('primary',20,10,'red'),('matching',20,10,'green'),('wide',21,10,'blue'),('tall',20,11,'blue')]:
+            svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}"><rect width="100%" height="100%" fill="{color}"/></svg>'
+            page.route(f'https://ha.example/local/{name}.svg',lambda route,request,svg=svg:route.fulfill(status=200,content_type='image/svg+xml',body=svg))
+        page.route('https://ha.example/local/missing.svg',lambda route:route.fulfill(status=404,body='Missing'))
         with tempfile.TemporaryDirectory() as tmp:
             if shutil.which('ffmpeg'):
                 for ext,codec,mime in [('mp4','libx264','video/mp4'),('webm','libvpx','video/webm')]:
@@ -71,6 +75,17 @@ def main():
           const media=await mount('panel_media_3');await wait(()=>media.shadowRoot.querySelector('img')?.naturalWidth===1);check(true,'image loaded inside the media panel');
           if(window.videoFixtures){const player=media.shadowRoot.querySelector('video');await wait(()=>player.readyState>=2);check(player.videoWidth===16,'MP4 decoded in the media panel');await player.play();await wait(()=>player.currentTime>0);check(true,'muted video playback');const webm=mediaContent({...mediaPanel.components[1],source:'/local/test.webm'});document.body.append(webm);await wait(()=>webm.readyState>=2);check(webm.videoWidth===16,'WebM decoded');webm.remove();}
           media.remove();
+          const imagePanel={...b,panel_id:'panel_media_4',panel_type:'media',layout_width:20,layout_height:10,default_action_id:'action01',actions:[{id:'action01',trigger:'custom',action:'select_state',primary:'demo',secondary:'mode',states:['matching','wide','tall','missing','default']}],components:[{x:0,y:0,width:20,height:10,source:'/local/primary.svg',media_type:'image',fit:'contain',horizontal_alignment:'center',vertical_alignment:'center',alt:'PST image',alternate_state_demo_mode_matching_source:'/local/matching.svg',alternate_state_demo_mode_wide_source:'/local/wide.svg',alternate_state_demo_mode_tall_source:'/local/tall.svg',alternate_state_demo_mode_missing_source:'/local/missing.svg'}]};
+          registry.panel_media_4=imagePanel;const pst=await mount('panel_media_4');const current=()=>pst.shadowRoot.querySelector('img');const source=()=>current()?.getAttribute('src');
+          const activate=()=>pst.dispatchEvent(new CustomEvent('rcs-action'));let warnings=0;const warn=console.warn;console.warn=(...args)=>{if(String(args[0]).startsWith('RackCardStudio alternate Panel image'))warnings++;warn(...args);};
+          await wait(()=>source()==='/local/primary.svg'&&current().naturalWidth===20);
+          activate();await wait(()=>source()==='/local/matching.svg');check(current().naturalWidth===20&&current().naturalHeight===10,'PST replaces Panel image with matching intrinsic dimensions');
+          activate();await wait(()=>warnings===1);check(source()==='/local/primary.svg','PST rejects alternate image with different width');
+          activate();await wait(()=>warnings===2);check(source()==='/local/primary.svg','PST rejects alternate image with different height');
+          activate();await wait(()=>warnings===3);check(source()==='/local/primary.svg','PST keeps primary when alternate image cannot load');
+          activate();await wait(()=>source()==='/local/primary.svg'&&current().naturalWidth===20);check(current().getBoundingClientRect().width===20&&current().getBoundingClientRect().height===10,'PST default restores primary image and fixed allocation');
+          pst.remove();console.warn=warn;
+
           check(panelDimensions({...b,layout_height:326}).height===326&&panelDimensions({...b,layout_height:494}).height===494,'free Panel dimensions');
           check(queries.every(q=>q.type==='rackcardstudio/view'),'scoped shared registry transport');
           table.remove();card.remove();await wait(()=>callbacks.size===0);check(true,'unsubscribe when all panels removed');

@@ -27,6 +27,37 @@ class HybridLayout(unittest.TestCase):
         for comp in ({'kind':'graphic','icon':'connector-usb-c','width':31},{'kind':'graphic','icon':'connector-usb-c','alternate_state_a_b_c_icon':'connector-usb-a-above'},{'kind':'text','text':'demo','width':20,'height':10,'alternate_state_a_b_c_width':10},{'kind':'text','text':'demo','width':20,'height':10,'alternate_state_a_b_default_text':'bad'}):
             with self.subTest(comp=comp),self.assertRaises(ValidationError):self.op('create',{'category':'panels','type':'custom','record':{'panel_name':'Invalid Panel','components':[comp]}})
         with self.assertRaises(ValidationError):self.op('create',{'category':'panels','type':'custom','record':{'panel_name':'Invalid CSS','css':'.panel-content { transform: scale(2); }','components':[{'kind':'text','width':20,'height':10,'text':'demo'}]}})
+    def test_fixed_graphics_and_panel_image_alternates(self):
+        prefix='alternate_state_demo_mode_alert_'
+        invalid=[
+            ('custom',{'kind':'indicator','icon':'generic-status-rectangle-xs',prefix+'icon':'generic-status-rectangle-xs'}),
+            ('custom',{'kind':'graphic','icon':'connector-usb-a-above',prefix+'icon':'connector-usb-a-below'}),
+            ('custom',{'kind':'text','width':20,'height':10,'text':'demo',prefix+'source':'/local/alt.png'}),
+            ('custom',{'kind':'media','width':20,'height':10,'source':'/local/a.mp4','media_type':'video',prefix+'source':'/local/b.mp4'}),
+            ('media',{'width':20,'height':10,'source':'/local/a.mp4','media_type':'video',prefix+'source':'/local/b.mp4'}),
+            ('media',{'width':20,'height':10,'source':'/local/a.png',prefix+'source':'/local/b.mp4'}),
+        ]
+        for kind,comp in invalid:
+            with self.subTest(kind=kind,comp=comp),self.assertRaises(ValidationError):
+                self.op('create',{'category':'panels','type':kind,'record':{'panel_name':'Invalid alternate','components':[comp]}})
+        for kind in ('media','custom'):
+            comp={'width':20,'height':10,'source':'/local/a.png',prefix+'source':'/local/b.png'}
+            if kind=='custom':comp['kind']='media'
+            ident=self.op('create',{'category':'panels','type':kind,'record':{'panel_name':'Image '+kind,'components':[comp]}})['results'][0]['id']
+            self.assertEqual(self.get(ident)['components'][0][prefix+'source'],'/local/b.png')
+        comp={'kind':'indicator','icon':'generic-status-rectangle-xs',prefix+'color':'#FF0000',prefix+'border_color':'#00FF00'}
+        ident=self.op('create',{'category':'panels','type':'custom','record':{'panel_name':'Color indicator','components':[comp]}})['results'][0]['id']
+        self.assertEqual(self.get(ident)['components'][0][prefix+'border_color'],'#00FF00')
+    def test_unit_and_rack_alternate_restrictions(self):
+        prefix='alternate_state_demo_mode_alert_'
+        self.op('create',{'category':'units','type':'equip','record':{'unit_name':'Static face','face_color':'#111111','ear_color':'#222222',prefix+'border_color':'#FF0000'}})
+        record=self.get('unit_equip_1');self.assertEqual(record['face_color'],'#111111');self.assertEqual(record['ear_color'],'#222222');self.assertEqual(record[prefix+'border_color'],'#FF0000')
+        for field in ('face_color','bg_color','ear_color'):
+            with self.subTest(field=field),self.assertRaises(ValidationError):
+                self.op('update',{'id':'unit_equip_1','record':{prefix+field:'#123456'}})
+        for category,kind,name,field in [('units','blank','unit_name','face_color'),('racks','open','rack_name','bg_color')]:
+            with self.subTest(category=category),self.assertRaises(ValidationError):
+                self.op('create',{'category':category,'type':kind,'record':{name:'Invalid alternate',prefix+field:'#123456'}})
     def test_cycle_overflow_and_action_ids(self):
         self.example();before=self.path.read_bytes()
         for ident,record in [('panel_custom_1',{'panels':[{'panel_id':'panel_custom_2'}]}),('cid_custom_1',{'panels':[{'panel_id':'panel_custom_2','y':150}]}),('panel_custom_1',{'actions':[{'primary':'Upper','secondary':'mode','states':['default']}]}),('panel_custom_1',{'default_action_id':'missing'})]:

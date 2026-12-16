@@ -4,4 +4,4 @@ Eighteen SVGs provide rectangular and circular indicators in small, standard, la
 
 ![Generic indicator shapes, sizes and colors](media/generic-status-indicators.png)
 
-A Cluster Card's external table can display any of these graphics using an existing Ethernet Port Definition's color zone and blinking logic. See [Cluster Card examples](clusters.md) for a simulated switch arrangement and [Cluster Card reference](../docs/cluster-card.md#external-information-areas) for the configuration.
+A Cluster Card's external table can display any of these graphics using an existing Ethernet Port Definition's color zone and blinking logic. See [Cluster Card examples](clusters.md) for a simulated switch arrangement and [Cluster Card reference](../docs/technical/cluster-card.md#external-information-areas) for the configuration.

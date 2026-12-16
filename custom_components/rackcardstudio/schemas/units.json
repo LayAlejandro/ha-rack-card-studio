@@ -2,6 +2,7 @@
   "type_field": "unit_type",
   "implementation": "unit_rules",
   "shared": {
+    "alternate_fields": [],
     "type": "object",
     "properties": {
       "unit_name": {
@@ -64,6 +65,7 @@
   },
   "types": {
     "equip": {
+      "alternate_fields": ["border_color"],
       "properties": {
         "clusters": {
           "type": "array",

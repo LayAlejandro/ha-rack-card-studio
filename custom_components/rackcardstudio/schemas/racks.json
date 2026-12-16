@@ -2,6 +2,7 @@
   "type_field": "rack_type",
   "implementation": "rack_rules",
   "shared": {
+    "alternate_fields": [],
     "type": "object",
     "properties": {
       "rack_name": {

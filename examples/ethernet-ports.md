@@ -24,4 +24,4 @@ Independent outline and jack/background colors; USB-C is symmetrical.
 
 ![Passive connector orientations](media/passive-connectors.png)
 
-See [Ethernet Port graphics](../docs/ethernet-port-graphics.md), [Ethernet Port definitions](../docs/ethernet-port.md), [registry examples](ethernet-ports.yaml) and [generic switch associations](generic-switch-example.yaml).
+See [Ethernet Port graphics](../docs/technical/ethernet-port-graphics.md), [Ethernet Port definitions](../docs/technical/ethernet-port.md), [registry examples](ethernet-ports.yaml) and [generic switch associations](generic-switch-example.yaml).

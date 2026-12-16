@@ -61,6 +61,33 @@ class ClusterTest(unittest.TestCase):
         for kind,kw in cases:
             with self.subTest(kind=kind,kw=kw),self.assertRaises(ValidationError):self.runop('create',cluster('Invalid example',kind,**kw))
         self.assertEqual(self.ops.query(category='clusters')['components']['clusters'],[])
+    def test_patch_panel_24_columns(self):
+        self.runop('create',cluster('Maximum patch panel','pp',rows=2,columns=24))
+        self.assertEqual(len(self.get('cid_pp_1')['ports']),48)
+        for columns in (25,32):
+            with self.assertRaises(ValidationError):
+                self.update('cid_pp_1',{'columns':columns})
+    def test_update_preserves_compatible_port_alternates(self):
+        alt='alternate_state_demo_mode_alert_outline'
+        bg='alternate_state_demo_mode_alert_bg'
+        self.runop('create',cluster('Passive cluster','pp',columns=2,ports={'R01C01':{alt:'#FF0000',bg:'#123456'},'R01C02':{alt:'#ABCDEF'}}))
+        self.update('cid_pp_1',{'cluster_name':'Renamed cluster'})
+        self.assertEqual(self.get('cid_pp_1')['ports']['R01C01'][alt],'#FF0000')
+        self.update('cid_pp_1',{'columns':3})
+        self.assertEqual(self.get('cid_pp_1')['ports']['R01C02'][alt],'#ABCDEF')
+        self.update('cid_pp_1',{'columns':1},confirm_destructive=True)
+        self.assertEqual(self.get('cid_pp_1')['ports']['R01C01'][bg],'#123456')
+        self.assertNotIn('R01C02',self.get('cid_pp_1')['ports'])
+        self.update('cid_pp_1',{},type='con',confirm_destructive=True)
+        self.assertEqual(self.get('cid_con_1')['ports']['R01C01'][alt],'#FF0000')
+        self.update('cid_con_1',{},type='swi',confirm_destructive=True)
+        self.assertNotIn(alt,self.get('cid_swi_1')['ports']['R01C01'])
+        self.assertNotIn(bg,self.get('cid_swi_1')['ports']['R01C01'])
+    def test_explicit_ports_mapping_replaces_alternates(self):
+        alt='alternate_state_demo_mode_alert_outline'
+        self.runop('create',cluster('Passive cluster','pp',ports={'R01C01':{alt:'#FF0000'}}))
+        self.update('cid_pp_1',{'ports':{'R01C01':{'outline':'#123456'}}})
+        self.assertNotIn(alt,self.get('cid_pp_1')['ports']['R01C01'])
     def test_hidden_values_and_line_breaks(self):
         self.runop('create',cluster('Hidden settings','pp',show_border=False,border_color='#aabbcc',border_width=2,padding_inside=1,show_description=False,ports={'R01C01':{'description':'One\r\nTwo','information':'# & <test>'}}))
         c=self.get('cid_pp_1');self.assertEqual(c['border_color'],'#AABBCC');self.assertEqual(c['ports']['R01C01']['description'],'One\nTwo');self.assertEqual(c['ports']['R01C01']['information'],'# & <test>')

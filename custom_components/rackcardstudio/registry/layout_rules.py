@@ -3,7 +3,7 @@ from pathlib import Path
 import json, re
 from .validation import require
 GRAPHICS=json.loads(Path(__file__).with_name('graphic_dimensions.json').read_text())
-ALTERNATE_FIELDS={'entity','entities','color_entity','percentage_entity','background_entity','alternate_color_entity','text','color','colors','background_color','border_color','face_color','bg_color','ear_color','opacity','visible','source','icon','outline','bg','default_colors','zone_overrides','pill_labels','blink_enabled','blink_timing','fallback_color','percentage','background','steps','alternate_steps','cycles','alternate_cycles','rate','alternate_color'}
+ALTERNATE_FIELDS={'entity','entities','color_entity','percentage_entity','background_entity','alternate_color_entity','text','color','colors','background_color','border_color','face_color','bg_color','ear_color','opacity','visible','outline','bg','default_colors','zone_overrides','pill_labels','blink_enabled','blink_timing','fallback_color','percentage','background','steps','alternate_steps','cycles','alternate_cycles','rate','alternate_color'}
 
 def graphic_size(kind, passive=False):
     if kind in ('rj45','sfp'):

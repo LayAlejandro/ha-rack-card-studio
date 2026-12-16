@@ -1,5 +1,5 @@
 import './rackcardstudio-translations.js';
-// RackCardStudio Unit Card v0.9.4. Fixed-size equipment composition.
+// RackCardStudio Unit Card v0.9.5. Fixed-size equipment composition.
 import { registryClient, contrastColor } from './rackcardstudio-registry.js';
 import { RackCardStudioIcons } from './rackcardstudio-icons.js';
 import './ethernet-port-popup.js';
@@ -53,7 +53,7 @@ function renderUnit(unit,{rack=null,hass,language='en',pstContext=new PSTContext
    const frame=boxAt(sideOutside,outside,UNIT_WIDTH-2*sideOutside,height-2*outside,unit.face_color,'rcs-unit-face');
    frame.style.border=`${border}px solid ${unit.border_color}`;
    if(hasEars){frame.style.borderLeftWidth='0';frame.style.borderRightWidth='0';}
-   frame.style.borderRadius=perimeter&&unit.show_border&&!hasEars?px(unit.border_radius):'0';body.append(frame);const update=()=>{const current=resolved(unit,pstContext);frame.style.borderColor=current.border_color;frame.style.backgroundColor=current.face_color;};pstContext.addEventListener('change',update);update();root.rcsCleanup=()=>pstContext.removeEventListener('change',update);
+   frame.style.borderRadius=perimeter&&unit.show_border&&!hasEars?px(unit.border_radius):'0';body.append(frame);const update=()=>{const current=resolved(unit,pstContext);frame.style.borderColor=current.border_color;};pstContext.addEventListener('change',update);update();root.rcsCleanup=()=>pstContext.removeEventListener('change',update);
    const inset=perimeter?5:0;origin=boxAt(inset,inset,UNIT_WIDTH-2*inset,height-2*inset,null,'rcs-unit-content');body.append(origin);
   }else{
    origin=boxAt(0,0,UNIT_WIDTH,height-unit.shelf_thickness,bg,'rcs-unit-content');body.append(origin);

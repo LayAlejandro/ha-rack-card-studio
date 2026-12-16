@@ -41,15 +41,16 @@ def normalize(record, type_code, common):
     for component in record['components']:
         kind = component.get('kind',type_code)
         component.setdefault('x',0); component.setdefault('y',0)
+        alternate_sources = [value for key,value in component.items()
+                             if key.startswith('alternate_state_') and key.endswith('_source')]
+        require(not alternate_sources or (kind == 'media' and component.get('media_type','image') == 'image'),
+                'Alternate sources are supported only for Panel images')
         if kind in ('graphic','indicator'):
             icon=component.get('icon','').removeprefix('rackcardstudio:')
             require(icon in GRAPHICS, 'Unknown standardized graphic')
             w,h=GRAPHICS[icon]
             require(component.get('width',w)==w and component.get('height',h)==h, 'Standardized graphics must keep native dimensions')
             component.update(width=w,height=h)
-            for key,value in component.items():
-                if key.startswith('alternate_state_') and key.endswith('_icon'):
-                    require(GRAPHICS.get(value.removeprefix('rackcardstudio:'))==[w,h], 'Alternate graphics must have identical dimensions')
         elif kind=='port':
             from .layout_rules import graphic_size
             identifier=component.get('port_id','')
@@ -72,8 +73,7 @@ def normalize(record, type_code, common):
         elif kind == 'media':
             component.setdefault('media_type','image'); component.setdefault('fit','contain');component.setdefault('horizontal_alignment','center');component.setdefault('vertical_alignment','center');component.setdefault('alt','');component.setdefault('autoplay',True);component.setdefault('loop',True);component.setdefault('muted',True);component.setdefault('controls',False)
             require('source' in component,'Media requires a source');validate_media(component)
-            for key,value in component.items():
-                if key.startswith('alternate_state_') and key.endswith('_source'):validate_media({**component,'source':value})
+            for value in alternate_sources:validate_media({**component,'source':value})
 
     if type_code != 'custom' and not record.get('css') and not record.get('css_file'):
         for i,c in enumerate(record['components']):

@@ -12,4 +12,4 @@ Entity readings and embedded HA card are simulated.
 
 ![Fasteners and cabinet supports](media/rack-hardware-graphics.png)
 
-See [Rack Card reference](../docs/rack-card.md), [rack graphics reference](../docs/rack-graphics.md), [registry examples](unit-rack-registry.yaml) and [dashboard examples](unit-rack-cards.yaml).
+See [Rack Card reference](../docs/technical/rack-card.md), [rack graphics reference](../docs/technical/rack-graphics.md), [registry examples](unit-rack-registry.yaml) and [dashboard examples](unit-rack-cards.yaml).

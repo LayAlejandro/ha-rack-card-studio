@@ -59,6 +59,19 @@ class ClusterInformationTests(unittest.TestCase):
         with self.assertRaises(ValidationError):self.execute('create',cluster('Passive indicator','pp',information_areas=[table('above',{'kind':'indicator','icon':'generic-status-circle-small','zone':'link-status'})]))
         self.assertEqual(self.ops.query(category='clusters')['components']['clusters'],[])
 
+    def test_pst_keeps_information_graphics_fixed(self):
+        prefix='alternate_state_demo_mode_alert_'
+        indicator={'kind':'indicator','icon':'generic-status-circle-small','zone':'link-status'}
+        for areas in [
+            [table('above',{**indicator,prefix+'icon':'generic-status-circle-small'})],
+            [table('above',{**indicator,prefix+'icon':'generic-status-circle-medium'})],
+            [{'position':'above','type':'image','height':12,'source':'/local/a.png',prefix+'source':'/local/b.png'}],
+        ]:
+            with self.subTest(areas=areas),self.assertRaises(ValidationError):
+                self.execute('create',cluster('Invalid alternate',information_areas=areas))
+        cid=self.execute('create',cluster('Indicator outline',information_areas=[table('above',{**indicator,prefix+'border_color':'#FF0000'})]))['results'][0]['id']
+        self.assertEqual(self.get(cid)['information_areas'][0]['rows'][0][prefix+'border_color'],'#FF0000')
+
     def test_inherited_area_cleanup_on_confirmed_conversion(self):
         indicator={'kind':'indicator','icon':'generic-status-circle-small','zone':'link-status'}
         id=self.execute('create',cluster('Converted switch',rows=2,information_areas=[table('above','number',indicator),table('between','description')]))['results'][0]['id']

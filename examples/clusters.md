@@ -10,4 +10,4 @@ The indicator colors in this example are simulated. Import [external-information
 
 ## Conventional arrangements
 
-The [cluster registry examples](cluster-registry.yaml) and [dashboard examples](cluster-cards.yaml) demonstrate active RJ45 and SFP layouts, staggered patch panels and mixed console connectors. See [Cluster Card reference](../docs/cluster-card.md) for the row arrangements and appearance options.
+The [cluster registry examples](cluster-registry.yaml) and [dashboard examples](cluster-cards.yaml) demonstrate active RJ45 and SFP layouts, staggered patch panels and mixed console connectors. See [Cluster Card reference](../docs/technical/cluster-card.md) for the row arrangements and appearance options.

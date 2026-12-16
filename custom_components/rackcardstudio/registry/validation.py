@@ -166,7 +166,7 @@ def validate_fields(value, rule, schema, path="record"):
             if match:
                 from .layout_rules import ALTERNATE_FIELDS
                 field = match[4]
-                require(match[3] != 'default' and field in ALTERNATE_FIELDS and field in props, f'Invalid alternate property: {key}')
+                require(match[3] != 'default' and field in rule.get('alternate_fields', ALTERNATE_FIELDS) and field in props, f'Invalid alternate property: {key}')
                 result[key] = validate_value(val, props[field], schema, f"{path}.{key}")
                 continue
             extra = rule.get("additional_properties", False)

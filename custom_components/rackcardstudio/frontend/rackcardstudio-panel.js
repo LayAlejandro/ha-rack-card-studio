@@ -1,5 +1,5 @@
 import './rackcardstudio-translations.js';
-// RackCardStudio Panel Card v0.9.4. YAML registry definitions only.
+// RackCardStudio Panel Card v0.9.5. YAML registry definitions only.
 import { registryClient, contrastColor } from './rackcardstudio-registry.js';
 import {contextFor,releasePST,watchPST,resolved,mountPanel,scopedCSS,wireActions} from './pst-controls.js';
 import { RackCardStudioIcons } from './rackcardstudio-icons.js';
@@ -97,7 +97,21 @@ class RackCardStudioPanel extends HTMLElement{
    content.append(slot);
    try{
     if(kind==='table'){const table=tableContent(component,language);slot.append(table.root);this.tableUpdates.push(table.update);table.update(this._hass);}
-    else if(kind==='media'){const media=mediaContent(component);media.addEventListener('error',()=>{if(generation===this.renderGeneration)this.error(slot,'Media could not be loaded');});slot.append(media);}
+    else if(kind==='media'){
+     // An alternate may replace only a Panel image with the same intrinsic size.
+     // Keep the primary visible until both files have decoded; never show a mismatched image.
+     const primary=this.sourcePanel?.components[index]?.source??component.source;
+     const media=mediaContent({...component,source:primary});
+     media.addEventListener('error',()=>{if(generation===this.renderGeneration&&media.parentNode===slot)this.error(slot,'Media could not be loaded');});slot.append(media);
+     if(component.media_type==='image'&&component.source!==primary){
+      const candidate=mediaContent(component);
+      Promise.all([media.decode(),candidate.decode()]).then(()=>{
+       if(generation!==this.renderGeneration||media.parentNode!==slot)return;
+       if(media.naturalWidth>0&&media.naturalHeight>0&&media.naturalWidth===candidate.naturalWidth&&media.naturalHeight===candidate.naturalHeight)media.replaceWith(candidate);
+       else console.warn('RackCardStudio alternate Panel image has different dimensions');
+      }).catch(()=>{if(generation===this.renderGeneration)console.warn('RackCardStudio alternate Panel image could not be verified');});
+     }
+    }
     else if(kind==='graphic'||kind==='indicator'){
      const wrapper=document.createElement('span');wrapper.style.cssText='display:block;width:max-content;height:max-content';const shadow=wrapper.attachShadow({mode:'open'});shadow.innerHTML=RackCardStudioIcons.svg(component.icon.includes(':')?component.icon:`rackcardstudio:${component.icon}`);const svg=shadow.querySelector('svg');if(!svg)throw Error('Unknown standardized graphic');svg.style.display='block';svg.style.width=`${component.width}px`;svg.style.height=`${component.height}px`;
      for(const [name,color] of Object.entries(component.colors??{}))if(/^--[a-z0-9-]+$/.test(name))svg.style.setProperty(name,color);

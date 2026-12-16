@@ -312,6 +312,7 @@
           "max_length": 64,
           "items": {
             "type": "object",
+            "alternate_fields": ["source"],
             "properties": {
               "width": {
                 "type": "integer",
@@ -421,6 +422,7 @@
           "type": "array",
           "items": {
             "type": "object",
+            "alternate_fields": ["entity", "text", "color", "colors", "background_color", "border_color", "opacity", "visible", "source"],
             "properties": {
               "width": {
                 "type": "integer",

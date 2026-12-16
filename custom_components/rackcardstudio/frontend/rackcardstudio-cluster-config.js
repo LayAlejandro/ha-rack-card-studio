@@ -1,17 +1,17 @@
 import './rackcardstudio-translations.js';
-// Shared Cluster Configuration v0.9.4; uses the established Ethernet popup.
+// Shared Cluster Configuration v0.9.5; uses the established Ethernet popup.
 import { requestToken } from './rackcardstudio-registry.js';
 const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const copy=value=>JSON.parse(JSON.stringify(value));
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const hex=value=>/^#[0-9a-f]{6}$/i.test(value);
-const connectors=['rj45','sfp','db9','usb-a','usb-c','usb-mini-b','usb-micro-b'];
-const connectorLabels=['RJ45','SFP','DB9','USB-A','USB-C','USB Mini-B','USB Micro-B'];
+const connectors=['rj45','sfp','db9','usb-a','usb-c','usb-mini-b','usb-micro-b','db9-with-screws'];
+const connectorLabels=['RJ45','SFP','DB9','USB-A','USB-C','USB Mini-B','USB Micro-B','DB9 with screws'];
 const types=[['swi','Switch'],['pp','Patch Panel'],['con','Console']];
 const orders=[['number','description','graphic'],['description','number','graphic'],['graphic','number','description'],['graphic','description','number']];
 const clusterFields=['cluster_name','port_type','graphic_style','rows','columns','staggering','start_port','step','numbering','top_graphic','bottom_graphic','show_port_numbers','port_number_digits','show_description','top_row_order','bottom_row_order','show_border','background_color','border_color','border_width','border_radius','padding_inside','padding_outside','perimeter','unit_size','horizontal_padding_between_ports','vertical_padding_between_ports','empty_positions'];
 const range=(n)=>Array.from({length:n},(_,i)=>[i+1,String(i+1)]);
-const maximum=c=>c.cluster_type==='con'?2:c.cluster_type==='pp'?32:c.port_type==='sfp'?8:16;
+const maximum=c=>c.cluster_type==='con'?2:c.cluster_type==='pp'?24:c.port_type==='sfp'?8:16;
 const media=type=>type==='con'?connectors:type==='pp'?['rj45']:['rj45','sfp'];
 const coord=(r,c)=>`R${String(r).padStart(2,'0')}C${String(c).padStart(2,'0')}`;
 const grid=c=>Array.from({length:c.rows*c.columns},(_,i)=>coord(Math.floor(i/c.columns)+1,i%c.columns+1));
