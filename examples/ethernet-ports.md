@@ -14,7 +14,7 @@ The animation uses simulated activity.
 
 ## Status-free graphics
 
-The same jack graphics without the integrated status and trunk indicators, rendered at 52 × 47 px (RJ45) and 52 × 42 px (SFP). The integrated versions remain available for active ports. Patch panel and passive console RJ45/SFP use the status-free versions.
+The same jack graphics without the integrated status and trunk indicators, rendered at 52 × 42 px (RJ45) and 62 × 44 px (SFP). The integrated versions remain available for active ports. Patch panel and passive console RJ45/SFP use the status-free versions.
 
 ![Integrated and status-free ports](media/ethernet-status-free.png)
 

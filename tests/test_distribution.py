@@ -132,5 +132,5 @@ class Distribution(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(data[:8],b'\x89PNG\r\n\x1a\n')
                 self.assertEqual(struct.unpack('>II',data[16:24]),size)
                 self.assertIn(data[25],(4,6)) # PNG color type includes alpha
-        self.assertEqual((FRONTEND/'GRAPHICS-LICENSE.md').read_bytes(),(ROOT/'icons/LICENSE.md').read_bytes())
+        self.assertEqual((FRONTEND/'GRAPHICS-LICENSE.md').read_bytes(),(ROOT/'media/LICENSE.md').read_bytes())
         self.assertEqual((FRONTEND.parent/'LICENSE').read_bytes(),(ROOT/'LICENSE').read_bytes())

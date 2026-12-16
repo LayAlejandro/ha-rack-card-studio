@@ -35,26 +35,26 @@ class ClusterInformationTests(unittest.TestCase):
     def test_legacy_records_keep_integrated_geometry_without_new_fields(self):
         self.execute('create',cluster('Existing switch',rows=2,columns=8,show_port_numbers=True,show_description=True))
         old=self.get('cid_swi_1');self.assertNotIn('graphic_style',old);self.assertNotIn('information_areas',old)
-        self.assertEqual(cluster_dimensions(old),(440,156))
+        self.assertEqual(cluster_dimensions(old),(440,158))
         self.execute('create',cluster('Another switch'))
         self.assertEqual(self.get('cid_swi_1'),old)
 
     def test_status_free_dimensions_and_passive_geometry(self):
         for i,(kind,medium,height) in enumerate([('swi','rj45',106),('swi','sfp',96),('pp','rj45',106)],1):
             id=self.execute('create',cluster('Status free '+str(i),kind,port_type=medium,rows=2,columns=2,graphic_style='status_free'))['results'][0]['id']
-            self.assertEqual(cluster_dimensions(self.get(id)),(116,height))
+            self.assertEqual(cluster_dimensions(self.get(id)),(136 if medium=='sfp' else 116,158))
         id=self.execute('create',cluster('Mixed console','con',rows=2,columns=2,ports={'R01C01':{'connector':'sfp'},'R01C02':{'connector':'usb-c'},'R02C01':{'connector':'rj45'},'R02C02':{'connector':'sfp'}}))['results'][0]['id']
-        self.assertEqual(cluster_dimensions(self.get(id)),(116,111))
+        self.assertEqual(cluster_dimensions(self.get(id)),(136,158))
 
     def test_table_height_and_label_replacement(self):
         indicator={'kind':'indicator','icon':'generic-status-rectangle-standard','zone':'link-status'}
         id=self.execute('create',cluster('External switch',rows=2,columns=8,graphic_style='status_free',show_port_numbers=True,information_areas=[table('above','number',indicator,'direction')]))['results'][0]['id']
-        self.assertEqual(cluster_dimensions(self.get(id)),(440,144))
+        self.assertEqual(cluster_dimensions(self.get(id)),(440,158))
         self.execute('update',{'id':id,'record':{'show_description':True,'information_areas':[table('below','number',indicator,'direction'),table('between','description')]}})
-        self.assertEqual(cluster_dimensions(self.get(id)),(440,156))
+        self.assertEqual(cluster_dimensions(self.get(id)),(440,158))
 
     def test_invalid_areas_atomic(self):
-        for areas in [[table('between','number')],[table('above','number'),table('above','description')],[table('above',{'kind':'indicator','icon':'invalid','zone':'link-status'})],[table('above',{'kind':'indicator','icon':'generic-status-circle-small'})],[{'position':'above','type':'image','height':12,'source':'javascript:bad.svg'}],[{'position':'above','type':'image','height':12,'source':'/local/a.mp4'}],[{'position':'above','type':'table','rows':[{'kind':'number','zone':'link-status'}]}]]:
+        for areas in [[table('between','number')],[table('above',{'kind':'indicator','icon':'invalid','zone':'link-status'})],[table('above',{'kind':'indicator','icon':'generic-status-circle-small'})],[{'position':'above','type':'image','height':12,'source':'javascript:bad.svg'}],[{'position':'above','type':'image','height':12,'source':'/local/a.mp4'}],[{'position':'above','type':'table','rows':[{'kind':'number','zone':'link-status'}]}]]:
             with self.subTest(areas=areas),self.assertRaises(ValidationError):self.execute('create',cluster('Rejected area',information_areas=areas))
         with self.assertRaises(ValidationError):self.execute('create',cluster('Passive indicator','pp',information_areas=[table('above',{'kind':'indicator','icon':'generic-status-circle-small','zone':'link-status'})]))
         self.assertEqual(self.ops.query(category='clusters')['components']['clusters'],[])
@@ -75,12 +75,12 @@ class ClusterInformationTests(unittest.TestCase):
         with self.assertRaises(ValidationError):self.execute('update',{'id':cid,'record':{'information_areas':[{'position':'above','type':'image','height':100,'source':source}]}})
         self.assertEqual(self.get(cid),old)
         bundle=yaml.safe_load(self.ops.export_unit(uid)['yaml']);exported=next(i['record'] for i in bundle if i['category']=='clusters')
-        self.assertNotIn(source,str(bundle));self.assertEqual(exported['graphic_style'],'status_free');self.assertEqual(exported['information_areas'][0]['height'],20);self.assertEqual(exported['information_areas'][0]['source'],'/rackcardstudio/assets/rackcardstudio-placeholder.svg')
+        self.assertIn(source,str(bundle));self.assertEqual(exported['graphic_style'],'status_free');self.assertEqual(exported['information_areas'][0]['height'],20);self.assertEqual(exported['information_areas'][0]['source'],source)
         self.execute('import_unit',*bundle)
 
     def test_examples_and_artwork(self):
         example=yaml.safe_load((ROOT/'examples/cluster-information-areas.yaml').read_text());r=self.ops.execute('import',**example['data']);self.assertEqual(len(r['results']),9)
         f=ROOT/'custom_components/rackcardstudio/frontend'
         js=(f/'rackcardstudio-icons.js').read_text();bundle=json.loads('{' + js.split('Object.freeze({',1)[1].split('\n});',1)[0] + '}')
-        for p in (ROOT/'icons').glob('*.svg'):
+        for p in (ROOT/'media').rglob('*.svg'):
             self.assertEqual(bundle['rackcardstudio:'+p.stem],p.read_text())

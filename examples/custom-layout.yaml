@@ -1,0 +1,75 @@
+# Import through Tools > Actions. IDs are allocated by the registry.
+action: rackcardstudio.import
+data:
+  request_id: example-custom-layout-01
+  items:
+    - category: panels
+      type: custom
+      alias: selector
+      record:
+        panel_name: Example selector
+        background_color: '#333333'
+        components:
+          - kind: text
+            width: 80
+            height: 22
+            text: Speed / PoE
+        css: |
+          .panel-component { font: bold 12px Arial; text-align: center; line-height: 22px; }
+        actions:
+          - id: action01
+            trigger: tap
+            primary: demoswitch
+            secondary: display
+            states: [poe, default]
+        default_action_id: action01
+    - category: panels
+      type: custom
+      alias: display
+      record:
+        panel_name: Example mode display
+        background_color: '#222222'
+        components:
+          - kind: indicator
+            icon: generic-status-rectangle-xs
+            x: 3
+            y: 7
+            color: '#00CC66'
+            alternate_state_demoswitch_display_poe_color: '#FF9900'
+          - kind: text
+            x: 18
+            width: 62
+            height: 22
+            text: Speed
+            alternate_state_demoswitch_display_poe_text: PoE
+        panels:
+          - panel_id: '@selector'
+            y: 24
+        css: |
+          .component-text { font: 12px Arial; line-height: 22px; }
+    - category: clusters
+      type: custom
+      alias: cluster
+      record:
+        cluster_name: Example custom cluster
+        perimeter: false
+        panels:
+          - panel_id: '@display'
+            x: 4
+            y: 5
+    - category: units
+      type: equip
+      alias: unit
+      record:
+        unit_name: Example custom unit
+        perimeter: true
+        alternate_state_demoswitch_display_poe_border_color: '#FF9900'
+        clusters:
+          - cluster_id: '@cluster'
+    - category: racks
+      type: bottom
+      record:
+        rack_name: Example custom rack
+        units:
+          - unit_id: '@unit'
+            start_u: 1

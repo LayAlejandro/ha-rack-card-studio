@@ -4,7 +4,7 @@ RackCardStudio uses one registry for definitions. YAML is an input and export fo
 
 ## Actions in Home Assistant
 
-The integration domain is `rackcardstudio`. The nine actions are accessible through **Tools → Actions**. Administrators can use these actions to manage definitions. The adapter executes storage work outside the Home Assistant event loop and publishes a `rackcardstudio_registry_changed` event with the committed revision after a new successful mutation.
+The integration domain is `rackcardstudio`. The actions are accessible through **Tools → Actions**. Administrators can use these actions to manage definitions. The adapter executes storage work outside the Home Assistant event loop and publishes a `rackcardstudio_registry_changed` event with the committed revision after a new successful mutation.
 
 Activate RackCardStudio through Settings → Devices & services → Add integration after installing it. See [installation](../installation.md). The integration stores data at `/config/rackcardstudio_registry.json`. Ordinary registry operations require no restart. The lock file beside the registry is used for synchronization and is not a separate source of definitions.
 
@@ -19,6 +19,10 @@ Activate RackCardStudio through Settings → Devices & services → Add integrat
 | `rackcardstudio.export` | Export filtered definitions as YAML | Required |
 | `rackcardstudio.export_unit` | Privacy-filtered portable Unit and dependencies | Required |
 | `rackcardstudio.import_unit` | Create a complete portable Unit bundle atomically | Optional |
+| `rackcardstudio.backup` | Full definition backup (optional ID) | Required |
+| `rackcardstudio.restore_backup` | Restore a full backup with original IDs | Optional |
+| `rackcardstudio.export_component` | Portable Panel, Cluster or Unit | Required |
+| `rackcardstudio.import_component` | Import portable definition bundle | Optional |
 
 Creation and updates require a component schema installed for the requested category and type. Each component reference defines its own properties, defaults, options and dependencies. The registry does not accept arbitrary undocumented properties.
 
@@ -134,3 +138,5 @@ See [Catalog](catalog.md), [References](references.md), [Identifiers](identifier
 ## Portable Unit sharing
 
 `export_unit` accepts a Unit `id` and returns privacy-filtered YAML with its dependency bundle. `import_unit` accepts `request_id`, either `yaml` or `items`, and optional `expected_revision`. It requires exactly one Unit with a closed dependency set and allocates new local IDs, making names unique as necessary. See [portable equipment definitions](../equipment-library.md) for examples, privacy rules and community review.
+
+See [backups and portable exports](../backup-export.md) for the full backup and portable component workflows.

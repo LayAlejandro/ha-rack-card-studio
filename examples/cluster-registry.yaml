@@ -21,7 +21,8 @@ data:
         border_width: 2
         padding_inside: 1
         border_radius: 4
-        padding_between_ports: 3
+        horizontal_padding_between_ports: 3
+        vertical_padding_between_ports: 3
         ports:
           R01C01: {description: Router}
           R02C02: {description: Camera}

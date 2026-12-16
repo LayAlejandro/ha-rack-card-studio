@@ -1,6 +1,6 @@
 # Panel Card examples
 
-Panel Cards provide fixed-width, full-height areas for live tables, Home Assistant cards and media.
+Panel Cards provide freely dimensioned and nestable areas for live tables, Home Assistant cards and media.
 
 ![Table, embedded card and media panels](media/panel-examples.png)
 

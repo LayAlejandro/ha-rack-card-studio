@@ -1,6 +1,6 @@
 # Rack and Unit graphics
 
-Original SVG assets are stored under `icons/` and exposed by the project-local SVG bundle. These previews were rendered from the actual assets and renderers in Chromium. Documentation images are scaled for readability; runtime dimensions remain fixed.
+Original SVG assets are stored under `media/` and exposed by the project-local SVG bundle. These previews were rendered from the actual assets and renderers in Chromium. Documentation images are scaled for readability; runtime dimensions remain fixed.
 
 ![Mounting ears and posts](../examples/media/rack-mounting-graphics.png)
 

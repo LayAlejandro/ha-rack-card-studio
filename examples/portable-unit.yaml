@@ -19,4 +19,4 @@
     clusters:
       - cluster_id: '@cluster_1'
         horizontal_offset: 591
-        vertical_offset: 11
+        vertical_offset: 0

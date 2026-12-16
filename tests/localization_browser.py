@@ -26,8 +26,8 @@ def main():
           check(await i18n.resolve(h('es-AR'),{})==='es-ar'&&i18n.translate('Port','es-ar')===i18n.translate('Port','es'),'base-language fallback');
           check(i18n.validate('auto')&&i18n.validate('en-US')&&!i18n.validate('input_select.test'),'configuration syntax');
           const rack=document.createElement('rackcardstudio-rack');rack.setConfig({rack_id:'rack_bottom_1',language:'es'});rack.hass=h('en');document.querySelector('#test').append(rack);
-          const cluster=await waitFor(()=>rack.shadowRoot.querySelector('rackcardstudio-cluster'));await waitFor(()=>cluster.shadowRoot.querySelector('.cluster')&&cluster.localeLanguage==='en');
-          const panel=await waitFor(()=>rack.shadowRoot.querySelector('rackcardstudio-panel'));await waitFor(()=>panel.localeLanguage==='en'&&panel.shadowRoot.querySelector('td'));
+          const cluster=await waitFor(()=>rack.shadowRoot.querySelectorAll('rackcardstudio-cluster')[1]);await waitFor(()=>cluster.shadowRoot.querySelector('.cluster')&&cluster.localeLanguage==='en');
+          const panel=await waitFor(()=>rack.shadowRoot.querySelector('rackcardstudio-cluster')?.shadowRoot.querySelector('rackcardstudio-panel'));await waitFor(()=>panel.localeLanguage==='en'&&panel.shadowRoot.querySelector('td'));
           const table=panel.shadowRoot.querySelector('td'),grid=cluster.shadowRoot.querySelector('.cluster');
           const port=grid.querySelector('rj45-port-graphic,sfp-port-graphic');
           check(Boolean(port)&&port.config.language==='en','nested port inherits helper');

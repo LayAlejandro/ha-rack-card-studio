@@ -34,7 +34,7 @@ def cluster(name='Example Cluster', alias=None, **kwargs):
 def panel(kind='table', name='Example Panel', alias=None, **kwargs):
     comp={'x':0,'y':0,'width':30,'height':148}
     comp.update({'table':{'html':'<table><tr><td>Example</td></tr></table>'},'card':{'config':{'type':'markdown','content':'Example'}},'media':{'source':'/local/example.png'}}[kind])
-    return item('panels',kind,alias,**{'panel_name':name,'unit_size':1,'width':40,'components':[comp],**kwargs})
+    return item('panels',kind,alias,**{'panel_name':name,'components':[comp],**kwargs})
 
 
 class UnitRackTests(unittest.TestCase):
@@ -88,7 +88,7 @@ class UnitRackTests(unittest.TestCase):
     def test_new_artwork_sizes(self):
         assets=[('kvm-panel.svg',1)]+[(f'storage-drawer-{u}u.svg',u) for u in range(1,5)]+[(f'd-ring-velcro{v}-{u}u.svg',u) for v in ('','-solid','-5ring','-5ring-solid') for u in (1,2)]
         for name,u in assets:
-            root=ET.parse(ROOT/'icons'/name).getroot();self.assertEqual((root.get('width'),root.get('height')),('1632',str(168*u)))
+            root=ET.parse(next((ROOT/'media').rglob(name))).getroot();self.assertEqual((root.get('width'),root.get('height')),('1632',str(168*u)))
     def test_long_description_only_units_racks(self):
         text='a'*2048
         self.op('create',unit(description=text),rack(description=text))
@@ -118,7 +118,7 @@ class UnitRackTests(unittest.TestCase):
         for kind,changes in (('blank',{'rack_ears':'none'}),('cable',{'rack_ears':'none'}),('cable',{'unit_size':3}),('blank',{'ridge_thickness':0}),('blank',{'ear_color':'#000000'}),('blank',{'clusters':[]})):
             self.rejects(lambda:self.op('create',unit(kind,'Invalid unit',**changes)))
     def test_link_derived_and_detached(self):
-        self.op('import',cluster(alias='c'),unit(alias='u',clusters=[{'cluster_id':'@c','horizontal_offset':100,'vertical_offset':20}]))
+        self.op('import',cluster(alias='c'),unit(alias='u',clusters=[{'cluster_id':'@c','horizontal_offset':100,'vertical_offset':0}]))
         self.assertEqual(self.get('cid_swi_1')['parent_unit_id'],'unit_equip_1')
         self.rejects(lambda:self.edit('cid_swi_1',{'parent_unit_id':None}));self.rejects(lambda:self.edit('unit_equip_1',{'clusters':[]}))
         self.edit('unit_equip_1',{'clusters':[]},confirm_destructive=True);self.assertIsNone(self.get('cid_swi_1')['parent_unit_id'])
@@ -127,7 +127,7 @@ class UnitRackTests(unittest.TestCase):
         self.rejects(lambda:self.edit('cid_swi_1',{'columns':3}));self.rejects(lambda:self.edit('unit_equip_1',{'clusters':[{'cluster_id':'cid_swi_1'},{'cluster_id':'cid_swi_2','horizontal_offset':115}]}))
         self.rejects(lambda:self.op('delete',{'id':'cid_swi_1'}))
     def test_geometry_and_wrong_category(self):
-        self.op('create',cluster(columns=8,rows=2,show_port_numbers=True,show_description=True,padding_between_ports=4),panel())
+        self.op('create',cluster(columns=8,rows=2,show_port_numbers=True,show_description=True,horizontal_padding_between_ports=4),panel())
         self.assertEqual(cluster_dimensions(self.get('cid_swi_1')),(454,158))
         self.rejects(lambda:self.op('create',unit(clusters=[{'cluster_id':'cid_swi_1','vertical_offset':1}])));self.rejects(lambda:self.op('create',unit(clusters=[{'cluster_id':'panel_table_1'}])))
         self.op('create',unit(clusters=[{'cluster_id':'cid_swi_1','horizontal_offset':1168}]))
@@ -135,7 +135,7 @@ class UnitRackTests(unittest.TestCase):
         self.op('create',panel())
         for kind,kw in (('equip',{'unit_size':2}),('equip',{'panels':[{'panel_id':'panel_table_1','vertical_offset':1}]}),('shelf',{'shelf_thickness':11})):
             self.rejects(lambda:self.op('create',unit(kind,**{'panels':[{'panel_id':'panel_table_1'}],**kw})))
-        self.op('create',unit('shelf',shelf_thickness=10,panels=[{'panel_id':'panel_table_1','horizontal_offset':1592}]))
+        self.op('import',item('clusters','custom','c',cluster_name='Display',panels=[{'panel_id':'panel_table_1'}]),unit(clusters=[{'cluster_id':'@c'}]))
     def test_one_owner_and_move(self):
         self.op('import',cluster(alias='c'),unit(alias='a',clusters=[{'cluster_id':'@c'}]),unit(name='Second Unit'))
         self.rejects(lambda:self.edit('unit_equip_2',{'clusters':[{'cluster_id':'cid_swi_1'}]}))
@@ -189,14 +189,15 @@ class UnitRackTests(unittest.TestCase):
             panel('table','Private Table','t',components=[{'width':30,'height':148,'html':f'<table><tr><td>{secret}</td></tr></table>','css':'td{color:red}','bindings':{'data':{'entity':entity}}}]),
             panel('card','Private Card','h',components=[{'width':30,'height':148,'config':{'type':'custom:secret','entity':entity,'token':secret}}]),
             panel('media','Private Media','m',components=[{'width':30,'height':148,'source':f'https://example.test/{secret}.mp4','media_type':'video','alt':secret}]),
-            unit(name='Private Unit',description=secret,clusters=[{'cluster_id':'@c'}],panels=[{'panel_id':'@t','horizontal_offset':70},{'panel_id':'@h','horizontal_offset':110},{'panel_id':'@m','horizontal_offset':150}],vlans=[{'id':1,'name':secret,'color':'#FF0000'}])]
+            item('clusters','custom','display',cluster_name='Private Display',panels=[{'panel_id':'@t','x':0},{'panel_id':'@h','x':40},{'panel_id':'@m','x':80}]),
+            unit(name='Private Unit',description=secret,clusters=[{'cluster_id':'@c'},{'cluster_id':'@display','horizontal_offset':100}],vlans=[{'id':1,'name':secret,'color':'#FF0000'}])]
         self.op('import',*items);original=self.file.read_bytes();text=self.ops.export_unit('unit_equip_1')['yaml']
-        for value in (secret,entity,'Private Unit','Private Port','Private Cluster','Private Table','Private Card','Private Media','epc_rj45_1','custom:secret','https://example.test','pill_labels','status_maps','fault_rules','vlans','color_entity','bindings','parent_unit_id'):
+        for value in (entity,'Private Unit','Private Port','Private Cluster','Private Table','Private Card','Private Media','epc_rj45_1','status_maps','fault_rules','vlans','color_entity','bindings','parent_unit_id'):
             self.assertNotIn(value,text)
-        self.assertIn('#112233',text);self.assertIn('/rackcardstudio/assets/rackcardstudio-placeholder.svg',text);self.assertEqual(self.file.read_bytes(),original)
+        self.assertIn('#112233',text);self.assertIn('https://example.test/',text);self.assertTrue(self.ops.export_unit('unit_equip_1')['review_required']);self.assertEqual(self.file.read_bytes(),original)
         bundle=yaml.safe_load(text);first=self.op('import_unit',*bundle);second=self.op('import_unit',*bundle)
         self.assertNotEqual(first['results'][-1]['id'],second['results'][-1]['id']);self.assertEqual(self.get('unit_equip_2')['description'],'');self.assertEqual(self.get('epc_rj45_2')['entities'],{})
-        self.assertEqual(self.get('cid_swi_2')['ports']['R01C01']['port_id'],'epc_rj45_2')
+        self.assertEqual(self.get('cid_swi_3')['ports']['R01C01']['port_id'],'epc_rj45_2')
     def test_bundle_requires_closed_dependencies(self):
         self.op('create',cluster())
         good=[cluster(alias='c'),unit(alias='u',clusters=[{'cluster_id':'@c'}])]
@@ -213,17 +214,17 @@ class UnitRackTests(unittest.TestCase):
 class ArtworkTests(unittest.TestCase):
     def test_ear_and_post_alignment(self):
         for side,cx,origin in [('left',70,12),('right',26,0)]:
-            post=ET.parse(ROOT/'icons'/f'rack-post-{side}-1u.svg').getroot()
+            post=ET.parse(next((ROOT/'media').rglob(f'rack-post-{side}-1u.svg'))).getroot()
             centers=[(float(x.get('x'))+18,float(x.get('y'))+18) for x in post.iter(NS+'rect') if 'var(--rack-hole-color' in x.get('fill','')]
             self.assertEqual(centers,[(cx,24),(cx,84),(cx,144)])
             for shape in ('1u-2hole','1u-3hole','2u-4hole','3u-6hole','4u-8hole'):
-                ear=ET.parse(ROOT/'icons'/f'rack-ear-{side}-{shape}.svg').getroot();self.assertEqual(int(ear.get('width')),84);self.assertEqual(int(ear.get('height')),168*int(shape[0]))
+                ear=ET.parse(next((ROOT/'media').rglob(f'rack-ear-{side}-{shape}.svg'))).getroot();self.assertEqual(int(ear.get('width')),84);self.assertEqual(int(ear.get('height')),168*int(shape[0]))
                 holes=[(float(c.get('cx'))+origin,float(c.get('cy'))) for c in ear.iter(NS+'circle') if 'var(--rack-hole-color' in c.get('fill','')]
                 self.assertEqual(len(holes),int(shape.split('-')[1].replace('hole','')))
                 self.assertTrue(all(x==cx and y%168 in (24,84,144) for x,y in holes))
     def test_vent_tiles_are_periodic_in_both_directions(self):
         for variant,radius,dy,rows in [('normal',3.5,12,14),('small',3,14,12)]:
-            root=ET.parse(ROOT/'icons'/f'vented-panel-tile-{variant}-1u.svg').getroot();self.assertEqual((root.get('width'),root.get('height')),('96','168'))
+            root=ET.parse(next((ROOT/'media').rglob(f'vented-panel-tile-{variant}-1u.svg'))).getroot();self.assertEqual((root.get('width'),root.get('height')),('96','168'))
             holes={(float(c.get('cx')),float(c.get('cy')),float(c.get('r'))) for c in root.iter(NS+'circle')}
             expected={(float(x),dy*(i+.5),radius) for i in range(rows) for x in (range(6,96,12) if i%2==0 else range(0,97,12))}
             self.assertEqual(holes,expected)

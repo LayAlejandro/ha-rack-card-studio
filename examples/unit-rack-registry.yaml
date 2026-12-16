@@ -10,6 +10,7 @@ data:
         cluster_name: Example switch left
         rows: 2
         columns: 8
+        horizontal_padding_between_ports: 0
         show_port_numbers: true
         show_description: true
     - category: clusters
@@ -19,6 +20,7 @@ data:
         cluster_name: Example switch middle
         rows: 2
         columns: 8
+        horizontal_padding_between_ports: 0
         start_port: 17
         show_port_numbers: true
         show_description: true
@@ -29,6 +31,7 @@ data:
         cluster_name: Example switch right
         rows: 2
         columns: 8
+        horizontal_padding_between_ports: 0
         start_port: 33
         show_port_numbers: true
         show_description: true
@@ -47,8 +50,6 @@ data:
       alias: switch_display
       record:
         panel_name: Example status panel
-        width: 178
-        unit_size: 1
         components:
           - width: 168
             height: 148
@@ -59,6 +60,13 @@ data:
                 <tr><td>System</td><td style="color:#00CC66">●</td></tr>
                 <tr><td>Alarm</td><td style="color:#999999">●</td></tr>
               </table>
+    - category: clusters
+      type: custom
+      alias: display_cluster
+      record:
+        cluster_name: Example display cluster
+        panels:
+          - panel_id: '@switch_display'
     - category: units
       type: equip
       alias: example_switch
@@ -67,17 +75,16 @@ data:
         description: Generic ports and illustrative status indicators.
         rack_ears: 1u-3hole
         screw_pairs: [true, false, true]
-        panels:
-          - panel_id: '@switch_display'
         clusters:
+          - cluster_id: '@display_cluster'
           - cluster_id: '@switch_left'
             horizontal_offset: 180
           - cluster_id: '@switch_middle'
-            horizontal_offset: 622
+            horizontal_offset: 608
           - cluster_id: '@switch_right'
-            horizontal_offset: 1064
+            horizontal_offset: 1036
           - cluster_id: '@switch_sfp'
-            horizontal_offset: 1506
+            horizontal_offset: 1464
     - category: units
       type: cable
       alias: example_brush

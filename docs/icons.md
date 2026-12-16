@@ -1,16 +1,25 @@
-# Icon assets
+# Standard graphics
 
-All 78 individual SVG files belong directly in `icons/`. These files are the authoritative artwork. `custom_components/rackcardstudio/frontend/rackcardstudio-icons.js` v0.9.3 embeds their complete original markup under the project-local `rackcardstudio:` namespace.
+The 78 SVG source files under `media/` are authoritative. The integration embeds their exact markup in `frontend/rackcardstudio-icons.js` under `rackcardstudio:<filename-without-svg>`. The dimension catalog is derived from their intrinsic width and height. No external icon integration is required.
 
-- RJ45 and SFP: four integrated-indicator SVGs and four status-free SVGs, above/below.
-- Passive connector artwork: twelve original SVGs for RJ45, SFP, DB9, USB-A, USB Mini-B and USB Micro-B, above/below. The passive RJ45 and SFP renderer uses the status-free Ethernet graphics.
-- USB-C: one symmetrical `connector-usb-c.svg` for both orientations.
-- Generic status indicators: sixteen SVGs in four sizes (small, standard, large and xlarge), with rectangular, circular and 1 px or 2 px bordered circular forms.
+| Directory | Files |
+|---|---:|
+| `media/components/ethernet/` | 8 |
+| `media/components/connectors/` | 11 |
+| `media/indicators/rectangular/` | 6 |
+| `media/indicators/circular/` | 12 |
+| `media/rack/` | 20 |
+| `media/units/` | 21 |
 
-The Cluster Card imports the bundle directly. Active and passive Ethernet ports use `ethernet-port-{above,below}` or `ethernet-sfp-{above,below}` with the `-no-status` suffix for status-free rendering. Passive RJ45/SFP map the configured `outline` to the housing and jack outlines and `bg` to the jack background. Other passive connectors use `--connector-outline` and `--connector-bg`. Generic indicators use `--generic-status-color` and `--generic-status-border-color` (bordered circles only). The Cluster Card associates an external indicator with an existing port color zone and its blink behavior. See [indicator examples](../examples/status-indicators.md).
+The dimensions of Ethernet and passive connector graphics are in [dimensional standards](dimensions.md). Status-free Ethernet artwork is also used for passive RJ45/SFP connectors. DB9 with mounting screws uses `connector-db9-with-screws-above` / `below`. The screws have transparent surrounding space. Passive colors remain `--connector-bg` (#FFFFFF) and `--connector-outline` (#666666). Ethernet zone identifiers and original defaults are retained; see [Ethernet graphics](ethernet-port-graphics.md). The above/below jack shape is mirrored vertically; text and the 10 × 8 trunk symbol remain upright, and status LEDs retain their horizontal positions. The pill measures 38 × 21 with 2 px radius. The number has a 17 px visible-height target; the stacked speed value and unit have 8 px visible-height targets separated by 1 px. The indicators each measure 10 × 8 px.
 
-The namespace belongs to RackCardStudio's renderer, not HA's native `ha-icon` registry. These names cannot be used as native HA icon attributes in unrelated cards. The full SVG rendering avoids dropping multi-color zones, transforms or overlay elements. No external Custom Icon provider is needed for the bundled passive graphics. No separate resource registration is required for the bundle because the Cluster Card imports it directly.
+| Size | Rectangle | Circle | Circle with 1 px border | Circle with 2 px border |
+|---|---|---|---|---|
+| XXS | 8 × 5 | — | — | — |
+| XS | 10 × 6 | — | — | — |
+| Small | 11 × 9 | 9 × 9 | 11 × 11 | 13 × 13 |
+| Standard | 12 × 10 | 10 × 10 | 12 × 12 | 14 × 14 |
+| Large | 13 × 11 | 11 × 11 | 13 × 13 | 15 × 15 |
+| XLarge | 14 × 12 | 12 × 12 | 14 × 14 | 16 × 16 |
 
-The remaining 41 SVGs cover rack posts, mounting ears, screws, lag bolts, cabinet supports, brush/slot cable managers and vented panel tiles, KVM, storage drawers and D-Ring managers. See [Rack and Unit graphics](rack-graphics.md) for actual previews and CSS zones.
-
-When changing artwork, preserve the original SVG source and rebuild the bundle from the entire `icons/` directory. Use the shared release version defined by the integration manifest and versioned frontend resource.
+Names follow `generic-status-rectangle-xxs`, `generic-status-rectangle-xs`, and the existing small/standard/large/xlarge conventions (see actual filenames); circular borders use `-border-1px` and `-border-2px`. Color variables: `--generic-status-color` and `--generic-status-border-color`. Graphics must not be stretched. When changing artwork, rebuild the full bundle and both dimension catalogs. [Original artwork license](../media/LICENSE.md).

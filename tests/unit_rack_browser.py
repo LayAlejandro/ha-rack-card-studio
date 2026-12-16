@@ -30,6 +30,7 @@ def build_fixture(extra=True):
             # Exercise explicit black versus transparent and a live embedded table.
             ops.execute('update',request_id='browser-fixture-colors',items=[
                 {'id':'cid_swi_1','record':{'background_color':'transparent'}},
+                {'id':'cid_custom_5','record':{'background_color':'transparent'}},
                 {'id':'panel_table_1','record':{'background_color':'transparent','components':[{'width':168,'height':148,'html':'<table><tr><td>{{temp}}</td></tr></table>','bindings':{'temp':{'entity':'sensor.example_temperature'}}}]}},
                 {'id':'rack_bottom_1','record':{'bg_color':'#ADB9C1'}}])
         state=ops.store.read()
@@ -88,12 +89,12 @@ def main():
             const ears=[...eq.querySelectorAll('.rcs-ear')];check(ears.length===2&&size(ears[0])==='84x168'&&ears[0].style.left==='12px'&&ears[1].style.left==='1728px','Ear alignment over original post geometry');
             const screws=[...eq.querySelectorAll('.rcs-screw')];check(screws.length===4&&screws.map(x=>x.dataset.pair).join(',')==='1,1,3,3'&&screws[0].style.left==='52px'&&screws[1].style.left==='1736px'&&screws[0].style.top==='6px'&&size(screws[0])==='36x36','Enabled pairs only, exact native screw centers');
             check(decoded(screws[0]).includes('#BFC5CA')&&decoded(ears[0]).includes('#ADB9C1')&&decoded(ears[0]).includes('#000000'),'Rack steel and BG override, Unit ear metal retained');
-            const cluster=eq.querySelector('rackcardstudio-cluster'),second=eq.querySelectorAll('rackcardstudio-cluster')[1];
+            const cluster=eq.querySelectorAll('rackcardstudio-cluster')[1],second=eq.querySelectorAll('rackcardstudio-cluster')[2];
             await waitFor(()=>cluster.shadowRoot.querySelector('.cluster')&&second.shadowRoot.querySelector('.cluster'));
             check(style(cluster.shadowRoot.querySelector('.cluster'),'backgroundColor')==='rgb(173, 185, 193)'&&style(second.shadowRoot.querySelector('.cluster'),'backgroundColor')==='rgb(0, 0, 0)','Rack BG replaces transparent cluster only');
-            check(style(second.shadowRoot.querySelector('.label'),'color')==='rgb(255, 255, 255)'&&size(second.shadowRoot.querySelector('.outer'))==='440x156','Black cluster label contrast and geometry');
-            const panel=eq.querySelector('rackcardstudio-panel');const table=await waitFor(()=>panel.shadowRoot.querySelector('td'));
-            check(table.textContent==='42'&&style(panel.viewport.firstChild.firstChild,'backgroundColor')==='rgb(173, 185, 193)','Nested panel inherits Rack BG and renders live binding');
+            check(style(second.shadowRoot.querySelector('.label'),'color')==='rgb(255, 255, 255)'&&size(second.shadowRoot.querySelector('.outer'))==='426x158','Black cluster label contrast and geometry');
+            const panel=await waitFor(()=>eq.querySelector('rackcardstudio-cluster').shadowRoot.querySelector('rackcardstudio-panel'));const table=await waitFor(()=>panel.shadowRoot.querySelector('td'));
+            check(table.textContent==='42'&&style(panel.viewport.firstChild,'backgroundColor')==='rgb(173, 185, 193)','Nested panel inherits Rack BG and renders live binding');
             const hass={...mockHass,states:{'sensor.example_temperature':{state:'57',attributes:{}}}};rackCard.hass=hass;
             check(table.textContent==='57'&&panel.shadowRoot.querySelector('td')===table,'Nested hass state propagates without rebuilding table');
             const shelf=root.querySelector('[data-unit-type=shelf]');check(size(shelf.querySelector('.rcs-unit-content'))==='1632x160'&&size(shelf.querySelector('.rcs-shelf-bottom'))==='1800x8','Shelf thickness measured from full bottom; no perimeter');
@@ -104,8 +105,8 @@ def main():
             const stand=await mountCard('unit','unit_equip_1');const sr=stand.shadowRoot.querySelector('.rcs-unit');
             check(size(sr)==='1800x168'&&sr.querySelectorAll('.rcs-ear').length===2&&!sr.querySelector('.rcs-screw'),'Standalone Unit with ears but no screws or posts');
             check(decoded(sr.querySelector('.rcs-ear')).includes('#E7E8E3')&&style(sr,'backgroundColor')==='rgb(231, 232, 227)','Standalone Unit uses its own opaque BG');
-            await waitFor(()=>sr.querySelector('rackcardstudio-cluster').shadowRoot.querySelector('.cluster'));
-            check(style(sr.querySelector('rackcardstudio-cluster').shadowRoot.querySelector('.cluster'),'backgroundColor')==='rgba(0, 0, 0, 0)','Standalone cluster transparency remains available');
+            await waitFor(()=>sr.querySelectorAll('rackcardstudio-cluster')[1].shadowRoot.querySelector('.cluster'));
+            check(style(sr.querySelectorAll('rackcardstudio-cluster')[1].shadowRoot.querySelector('.cluster'),'backgroundColor')==='rgba(0, 0, 0, 0)','Standalone cluster transparency remains available');
             const u={...fixture.views.unit_equip_1.unit,rack_ears:'none',screw_pairs:[],clusters:[],panels:[]};
             const noEars=unitModule.renderUnit(u).root;check(noEars.style.width==='1632px'&&!noEars.querySelector('.rcs-ear')&&!noEars.querySelector('.rcs-screw'),'No-ear option');
             for(const [label,el] of [['Mounted',eq],['Standalone',sr]]){

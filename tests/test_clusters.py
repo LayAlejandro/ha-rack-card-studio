@@ -66,9 +66,9 @@ class ClusterTest(unittest.TestCase):
         c=self.get('cid_pp_1');self.assertEqual(c['border_color'],'#AABBCC');self.assertEqual(c['ports']['R01C01']['description'],'One\nTwo');self.assertEqual(c['ports']['R01C01']['information'],'# & <test>')
         self.update('cid_pp_1',{'show_border':True,'show_description':True});self.assertEqual(self.get('cid_pp_1')['border_width'],2)
     def test_dimensional_budget(self):
-        self.runop('create',cluster('Dimensional test',rows=2,columns=8,show_port_numbers=True,show_description=True,padding_between_ports=4))
+        self.runop('create',cluster('Dimensional test',rows=2,columns=8,show_port_numbers=True,show_description=True,horizontal_padding_between_ports=4))
         c=self.get('cid_swi_1');self.assertEqual(sum(c[k] for k in ('border_width','padding_inside','padding_outside')),5)
-        for change in ({'padding_inside':3},{'padding_outside':0},{'border_width':3},{'border_radius':5},{'padding_between_ports':5},{'description_max_length':8}):
+        for change in ({'padding_inside':3},{'padding_outside':0},{'border_width':3},{'border_radius':5},{'horizontal_padding_between_ports':5},{'description_max_length':8}):
             with self.subTest(change=change),self.assertRaises(ValidationError):self.update('cid_swi_1',change)
         self.update('cid_swi_1',{'show_border':False,'border_width':2,'padding_inside':1})
         c=self.get('cid_swi_1');self.assertEqual(sum(c[k] for k in ('border_width','padding_inside','padding_outside')),5)

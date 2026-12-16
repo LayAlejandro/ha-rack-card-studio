@@ -4,8 +4,8 @@ A Unit is a front-facing physical representation, not an inventory record. Creat
 
 | Type | ID prefix | Size | Content |
 |---|---|---|---|
-| `equip` (default) | `unit_equip_` | 1–4U | Clusters and Panels |
-| `shelf` | `unit_shelf_` | 1–4U | Clusters and Panels above a shelf |
+| `equip` (default) | `unit_equip_` | 1–4U | Clusters |
+| `shelf` | `unit_shelf_` | 1–4U | Clusters above a shelf |
 | `blank` | `unit_blank_` | 1–4U | Vented or solid face |
 | `cable` | `unit_cable_` | 1–2U | Brush, slot or D-Ring manager |
 | `kvm` | `unit_kvm_` | 1U | Closed KVM drawer |
@@ -42,6 +42,7 @@ Screw pairs run top to bottom, irrespective of rack numbering. Each true value d
 |---|---|---|
 | `face_color` | `#000000` | Six-digit hex |
 | `ear_color` | `#000000` | Six-digit hex |
+| `perimeter` | true | Boolean; false removes all perimeter allocation |
 | `show_border` | true | Boolean |
 | `border_color` | `#999999` | Six-digit hex |
 | `border_width` | 1 | 0–2 px |
@@ -49,15 +50,15 @@ Screw pairs run top to bottom, irrespective of rack numbering. Each true value d
 | `padding_inside` | 2 | 0–5 px |
 | `padding_outside` | 2 | 0–5 px |
 
-The perimeter allocation is exactly 5 px per side, including border and padding. The usable body is 1622 × (168U − 10) px. A hidden border retains its allocated space. With visible mounting ears, the equipment face extends to the side edges and omits the side borders so the ears appear attached. Without visible ears, the configured side borders and padding remain visible. The content area is unchanged.
+When enabled, the perimeter allocation is exactly 5 px per side, including border and padding. The usable body is 1622 × (168U − 10) px. A hidden border retains its allocated space. With visible mounting ears, the equipment face extends to the side edges and omits the side borders so the ears appear attached. Without visible ears, the configured side borders and padding remain visible. When `perimeter: false`, the usable body is 1632 × 168U; no border or padding is reserved.
 
 ## Shelves
 
-A Shelf Unit represents the shelf itself. It can contain Clusters and Panels, but cannot contain a separate Unit Card or a nested equipment Unit. Shelves have no border or padding. `shelf_thickness` defaults to 5 px and accepts integers 3–20. The shelf extends across the body and any ears, uses `ear_color` (default `#000000`) and is measured upward from the actual bottom. The exposed background is `bg_color`. The usable content width is 1632 px and height is 168U minus the shelf thickness.
+A Shelf Unit represents the shelf itself. It can contain Clusters, but cannot contain a separate Unit Card or a nested equipment Unit. Shelves have no border or padding. `shelf_thickness` defaults to 5 px and accepts integers 3–20. The shelf extends across the body and any ears, uses `ear_color` (default `#000000`) and is measured upward from the actual bottom. The exposed background is `bg_color`. The usable content width is 1632 px and height is 168U minus the shelf thickness.
 
 ## Component placement (equipment and shelf)
 
-`clusters` and `panels` are lists, default empty, up to 128 entries each. Every entry contains the appropriate `cluster_id` or `panel_id`, `horizontal_offset` and `vertical_offset` (both default 0, integer pixels from the content origin). Child dimensions include their own perimeter. Components must fit and cannot overlap. Panels must match the Unit U size and have zero vertical offset; their fixed total height is 168U − 10, so a shelf thicker than 10 px cannot hold a full-height Panel. Each child has at most one owning Unit; placement determines its `parent_unit_id`. Detaching a child does not delete its definition. A standalone child may be displayed independently in dashboard YAML.
+`clusters` is a list of up to 128 entries with `cluster_id`, `horizontal_offset` and `vertical_offset` (zero). Clusters occupy the full available Unit height and must match `unit_size`. Their total widths include any enabled Cluster perimeters. The Unit rejects overlapping or out-of-bounds placements. Panels belong inside Clusters or other Panels. Each Cluster has at most one owning Unit; placement derives `parent_unit_id`. Detaching does not delete the definition.
 
 Optional `assign_vlan_colors` defaults to true; `vlans` defaults to an empty list. Each VLAN has an integer `id` (1–4094), optional `name` (up to 64 characters) and hex `color` (default `#CCCCCC`). Up to 30 unique IDs and colors are accepted; a nonempty list includes VLAN 1. No VLAN inventory or physical connection tracking is performed. These settings only color active port graphics.
 

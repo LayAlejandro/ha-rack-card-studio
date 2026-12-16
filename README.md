@@ -1,8 +1,9 @@
 # RackCardStudio
 
-![RackCardStudio](docs/branding/readme-logo.png)
-
-**v0.9.3 (Rocío) — preview release**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/branding/dark_logo@2x.png">
+  <img alt="RackCardStudio" src="docs/branding/logo@2x.png">
+</picture>
 
 RackCardStudio provides modular, hardware-independent visualization, monitoring and interaction with physical equipment in standard 19-inch racks for home users and homelab operators.
 
@@ -28,14 +29,14 @@ All live associations are optional. Build static equipment representations first
 - Independent Cluster Cards for active RJ45 and SFP switch ports, patch panels and console connectors.
 - Per-cluster and per-port configuration popups, passive connector colors and information, and localized labels.
 - Registry-managed Ethernet Port Definitions and YAML action examples.
-- Full-height Table, Card and Media Panels with independently positioned components.
+- Freely dimensioned Table, Card, Media and custom Panels with nested content and actions.
 - Equipment, Shelf, Blank, Cable Management, KVM and Storage Drawer Units with configurable mounting ears.
 - Six Rack styles with fixed U placement, mounting hardware and unified colors.
-- Portable privacy-filtered Unit export/import for sharing equipment definitions.
+- Complete local backups and portable Panel, Cluster and Unit export/import for sharing equipment definitions.
 
 ## Icons
 
-Original SVG sources belong in `icons/`. The project-local `rackcardstudio:` SVG bundle preserves independent CSS color zones, including the status-free Ethernet graphics and generic indicators. No external Custom Icon integration is required. See [icon notes](docs/icons.md).
+Original SVG sources belong in `media/`. The project-local `rackcardstudio:` SVG bundle preserves independent CSS color zones, including the status-free Ethernet graphics and generic indicators. No external Custom Icon integration is required. See [icon notes](docs/icons.md).
 
 ## JavaScript and color configuration
 
@@ -77,17 +78,19 @@ Define independent switch, patch panel and console clusters with configurable nu
 
 ### Panel Cards
 
-Define 1U–4U panels with fixed total widths, HTML/CSS tables with live HA values, embedded HA cards or images and videos. Configure panels through YAML registry actions.
+Define freely dimensioned, nestable Panels with HTML/CSS tables with live HA values, embedded HA cards or images and videos. Configure panels through YAML registry actions.
 
 - [Panel Card reference](docs/panel-card.md)
 - [Panel registry examples](examples/panel-registry.yaml)
 - [Panel dashboard examples](examples/panel-cards.yaml)
+- [Custom CSS](docs/custom-css.md), [Panel actions](docs/panel-actions.md), [PST controls](docs/pst-controls.md), [custom JavaScript](docs/custom-javascript.md)
+- [Custom layout example](examples/custom-layout.yaml) and [backup/export](docs/backup-export.md)
 
 ### Unit and Rack Cards
 
-This 16U preview illustrates what you can create with some of the existing RackCardStudio components once the integration is installed and configured. The entity readings and embedded Home Assistant card are simulated.
+This 6U preview illustrates what you can create with some of the existing RackCardStudio components once the integration is installed and configured. The entity readings and embedded Home Assistant card are simulated.
 
-![Example 16U rack](examples/media/rack-example.png)
+![Example 6U rack](examples/media/rack-example.png)
 
 - [Unit Card reference](docs/unit-card.md)
 - [Rack Card reference](docs/rack-card.md)
@@ -109,7 +112,7 @@ RackCardStudio is designed to create visually recognizable and reasonably propor
 
 ## License and funding
 
-Software: [GNU GPLv3](LICENSE). Original SVG artwork: [CC BY 4.0](icons/LICENSE.md), including embedded copies. Contributions must be compatible with these licenses.
+Software: [GNU GPLv3](LICENSE). Original SVG artwork: [CC BY 4.0](media/LICENSE.md), including embedded copies. Contributions must be compatible with these licenses.
 
 RackCardStudio is free software. If you would like to support development, [Buy Me a Coffee](https://buymeacoffee.com/thebigogre). Donations are entirely voluntary. There are no paid features or mandatory fees.
 

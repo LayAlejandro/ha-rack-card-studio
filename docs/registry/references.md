@@ -54,4 +54,4 @@ A create/import item may have a local `alias`. A reference field may contain the
 
 ## Unit and Rack placement
 
-Each Cluster or Panel has at most one owning Unit. Its `parent_unit_id` is derived from the Unit placement list and cannot contradict it. Each Unit may be installed in at most one Rack. The entire working state is checked for component overlap, matching Panel size, Unit bounds, rack occupancy and capacity before commit. Detaching a child or Unit does not delete it.
+Each Cluster has at most one owning Unit. Its `parent_unit_id` is derived from Unit placement. A Panel has at most one owning Cluster or Panel; cycles are rejected. Each Unit may be installed in at most one Rack. The entire working state is checked for component overlap, matching Cluster U size, Unit bounds, rack occupancy and capacity before commit. Detaching a child or Unit does not delete it.

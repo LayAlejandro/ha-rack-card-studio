@@ -15,7 +15,7 @@ Install and activate RackCardStudio following [installation](installation.md). M
 | UPS or power distribution unit | Battery, load, voltage, power and outlet controls |
 | Patch panel | Static connector descriptions and information; no entities required |
 
-For live information, use active Ethernet Port Definitions, Table Panels or Card Panels. Passive connector descriptions and Media Panels do not provide live entity bindings. Units and Racks assemble the configured Clusters and Panels; their layout does not need duplicate entity assignments.
+For live information, use active Ethernet Port Definitions, Table Panels or Card Panels. Passive connector descriptions and Media Panels do not provide live entity bindings. Units and Racks assemble Clusters containing Panels; their layout does not need duplicate entity assignments.
 
 The examples below use illustrative entity IDs. Replace them with your own. Run each action in **Tools → Actions**, using YAML mode, as an HA administrator. Enable the response option if offered, and use the IDs returned in `results`. For each new mutation use a unique `request_id`; use the same ID and identical input only when retrying that operation.
 
@@ -169,7 +169,7 @@ The card retains its own styling, behavior and HA permissions. Size the componen
 
 ## 5. Assemble the equipment and rack
 
-Once your Cluster or Panel works independently, place it inside a compatible Unit and then place the Unit in a Rack. The same live associations remain in effect; there is no need to copy the entity IDs into each containing card. See [Unit Cards](unit-card.md), [Rack Cards](rack-card.md) and the [complete Unit and Rack example](../examples/unit-rack-registry.yaml).
+Once your Cluster or Panel works independently, place a Panel inside a Cluster, then place the Cluster inside a compatible Unit and then place the Unit in a Rack. The same live associations remain in effect; there is no need to copy the entity IDs into each containing card. See [Unit Cards](unit-card.md), [Rack Cards](rack-card.md) and the [complete Unit and Rack example](../examples/unit-rack-registry.yaml).
 
 ## 6. Associate your entities with imported equipment
 

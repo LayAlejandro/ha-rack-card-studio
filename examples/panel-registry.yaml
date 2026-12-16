@@ -7,8 +7,6 @@ data:
       alias: status_example
       record:
         panel_name: Equipment Status Table
-        unit_size: 1
-        width: 180
         components:
           - width: 170
             height: 100
@@ -36,9 +34,6 @@ data:
       alias: ha_example
       record:
         panel_name: Native HA Markdown Card
-        unit_size: 1
-        width: 240
-        show_border: false
         components:
           - width: 230
             height: 148
@@ -53,8 +48,6 @@ data:
       alias: media_example
       record:
         panel_name: Equipment Media Example
-        unit_size: 1
-        width: 180
         components:
           - width: 170
             height: 148

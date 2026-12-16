@@ -1,6 +1,6 @@
 # Generic status indicator examples
 
-Sixteen SVGs provide rectangular and circular indicators in small, standard, large and extra-large sizes. Circular indicators can have no border, a 1 px border or a 2 px border. Each indicator uses `--generic-status-color`; bordered variants also use `--generic-status-border-color`.
+Eighteen SVGs provide rectangular and circular indicators in small, standard, large and extra-large sizes, plus XXS and XS rectangular indicators. Circular indicators can have no border, a 1 px border or a 2 px border. Each indicator uses `--generic-status-color`; bordered variants also use `--generic-status-border-color`.
 
 ![Generic indicator shapes, sizes and colors](media/generic-status-indicators.png)
 

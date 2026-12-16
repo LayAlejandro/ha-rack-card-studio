@@ -4,22 +4,22 @@ All frontend modules ship within `custom_components/rackcardstudio/frontend/`. T
 
 | File | Version | Responsibility |
 |---|---|---|
-| `ethernet-port.js` | 0.9.2 | Active RJ45/SFP SVG renderer, runtime state model, CSS zones, speed/activity and PoE animation, Registry definition adapter and independent zone overrides. |
-| `ethernet-port-popup.js` | 0.9.2 | Port information dialogs, groups/tabs and shared popup rendering. |
-| `rackcardstudio-translations.js` | 0.9.2 | Shared BCP 47 language resolution and translation catalogs. |
-| `ethernet-network-cluster.js` | 0.9.2 | Independent active and passive cluster layout, port rendering, numbering, descriptions and interactions. |
-| `rackcardstudio-cluster-config.js` | 0.9.2 | Shared compact Per Cluster and Per Port configuration popup. |
-| `rackcardstudio-registry.js` | 0.9.2 | Shared registry actions, scoped component views and revision subscriptions. |
-| `rackcardstudio-icons.js` | 0.9.2 | All 58 original and new SVGs, project-local rackcardstudio: lookup; full SVG markup preserves CSS variables. |
-| `rackcardstudio-panel.js` | 0.9.2 | Full-height table, HA card and media panels with fixed component rectangles and live registry updates. |
-| `rackcardstudio-unit.js` | 0.9.2 | Fixed equipment composition, ears, shelf, blank, cable, KVM and drawer graphics. |
-| `rackcardstudio-rack.js` | 0.9.2 | Rack frame, posts, placements, mounting hardware and inherited BG. |
+| `ethernet-port.js` | Current | Active RJ45/SFP SVG renderer, runtime state model, CSS zones, speed/activity and PoE animation, Registry definition adapter and independent zone overrides. |
+| `ethernet-port-popup.js` | Current | Port information dialogs, groups/tabs and shared popup rendering. |
+| `rackcardstudio-translations.js` | Current | Shared BCP 47 language resolution and translation catalogs. |
+| `ethernet-network-cluster.js` | Current | Independent active and passive cluster layout, port rendering, numbering, descriptions and interactions. |
+| `rackcardstudio-cluster-config.js` | Current | Shared compact Per Cluster and Per Port configuration popup. |
+| `rackcardstudio-registry.js` | Current | Shared registry actions, scoped component views and revision subscriptions. |
+| `rackcardstudio-icons.js` | Current | All 78 native SVGs, project-local rackcardstudio: lookup; full SVG markup preserves CSS variables. |
+| `rackcardstudio-panel.js` | Current | Free-size table, HA card, media and custom panels with fixed component rectangles and live registry updates. |
+| `rackcardstudio-unit.js` | Current | Fixed equipment composition, ears, shelf, blank, cable, KVM and drawer graphics. |
+| `rackcardstudio-rack.js` | Current | Rack frame, posts, placements, mounting hardware and inherited BG. |
 
 See [Rack and Unit graphics](rack-graphics.md) for the physical graphics color mapping. Cluster and Panel backgrounds default to black; explicit transparency inherits the rack BG when mounted.
 
 ## Active port graphics and color zones
 
-Active graphics are rendered by `ethernet-port.js` using the four embedded original SVGs. A registry-backed card supplies actual sensor bindings, VLAN definitions, orientation and medium. The default palette is embedded in the module; the older helper-based mode can instead use the optional `examples/ethernet_port_graphics.yaml` sensor palette. Do not treat that optional YAML as a required registry-mode dependency.
+Active graphics are rendered by `ethernet-port.js` using the eight embedded Ethernet SVGs. A registry-backed card supplies actual sensor bindings, VLAN definitions, orientation and medium. The default palette is embedded in the module; the older helper-based mode can instead use the optional `examples/ethernet_port_graphics.yaml` sensor palette. Do not treat that optional YAML as a required registry-mode dependency.
 
 | CSS variable | Meaning | Unused / inactive behavior |
 |---|---|---|

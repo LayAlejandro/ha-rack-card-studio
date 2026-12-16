@@ -19,7 +19,7 @@ def component(kind='table', **kw):
 
 
 def panel(kind='table',name='Example panel',**kw):
-    return {'category':'panels','type':kind,'record':{'panel_name':name,'unit_size':1,'width':40,'components':[component(kind)],**kw}}
+    return {'category':'panels','type':kind,'record':{'panel_name':name,'components':[component(kind)],**kw}}
 
 
 class PanelsTest(unittest.TestCase):
@@ -32,30 +32,30 @@ class PanelsTest(unittest.TestCase):
     def edit(self,id,record,**kw):return self.op('update',{'id':id,'record':record,**kw})
     def test_ids_and_defaults(self):
         self.op('create',panel(),panel('card','Card example'),panel('media','Media example'))
-        p=self.get('panel_table_1');self.assertEqual(dimensions(p),(40,158));self.assertEqual(p['panel_type'],'table');self.assertEqual(p['components'][0]['x'],0);self.assertIsNone(p['parent_unit_id']);self.assertEqual(p['border_width']+p['padding_inside']+p['padding_outside'],5)
+        p=self.get('panel_table_1');self.assertEqual(dimensions(p),(30,148));self.assertEqual(p['panel_type'],'table');self.assertEqual(p['components'][0]['x'],0);self.assertNotIn('unit_size',p);self.assertNotIn('border_width',p)
         self.assertEqual(self.get('panel_card_2')['components'][0]['config']['type'],'markdown');self.assertEqual(self.get('panel_media_3')['components'][0]['fit'],'contain')
         self.op('delete',{'id':'panel_card_2'});self.assertEqual(self.op('create',panel('card','Next card'))['results'][0]['id'],'panel_card_4')
     def test_all_u_sizes_and_extreme_widths(self):
         for u in range(1,5):
-            self.op('create',panel(name=f'Panel size {u}',unit_size=u,width=1622,components=[component(width=1612,height=168*u-20)]))
-            self.assertEqual(dimensions(self.get(f'panel_table_{u}')),(1622,168*u-10))
+            self.op('create',panel(name=f'Panel size {u}',components=[component(width=1632,height=168*u)]))
+            self.assertEqual(dimensions(self.get(f'panel_table_{u}')),(1632,168*u))
     def test_invalid_dimensions_and_allocation(self):
-        for kw in [{'width':39},{'width':1623},{'unit_size':0},{'unit_size':5},{'width':40.5},{'unit_size':True},{'height':158},{'padding_inside':3},{'border_width':3},{'components':[]},{'components':[component(width=31)]},{'components':[component(height=149)]},{'components':[component(x=1)]},{'components':[component(y=1)]}]:
+        for kw in [{'width':39},{'width':1623},{'unit_size':0},{'unit_size':5},{'width':40.5},{'unit_size':True},{'height':158},{'padding_inside':3},{'border_width':3},{'components':[]},{'components':[component(width=1633)]},{'components':[component(height=673)]},{'components':[component(x=1630)]},{'components':[component(y=671)]}]:
             with self.subTest(kw=kw),self.assertRaises(ValidationError):self.op('create',panel(**kw))
         self.assertEqual(self.ops.query(category='panels')['components']['panels'],[])
     def test_multiple_components_touch_not_overlap(self):
-        self.op('create',panel(width=100,components=[component(width=45,height=148),component(width=45,height=148,x=45)]))
+        self.op('create',panel(components=[component(width=45,height=148),component(width=45,height=148,x=45)]))
         before=self.path.read_bytes()
         with self.assertRaises(ValidationError):self.edit('panel_table_1',{'components':[component(width=45),component(width=45,x=44)]})
         self.assertEqual(self.path.read_bytes(),before)
     def test_remove_components_requires_confirmation(self):
-        self.op('create',panel(width=100,components=[component(width=45),component(width=45,x=45)]))
+        self.op('create',panel(components=[component(width=45),component(width=45,x=45)]))
         with self.assertRaises(ValidationError):self.edit('panel_table_1',{'components':[component(width=45)]})
         self.edit('panel_table_1',{'components':[component(width=45)]},confirm_destructive=True)
         self.assertEqual(len(self.get('panel_table_1')['components']),1)
     def test_border_hidden_values_retained(self):
-        self.op('create',panel(show_border=False,border_width=2,padding_inside=1,border_color='#aabbcc',background_color='#123abc'))
-        p=self.get('panel_table_1');self.assertEqual(p['border_width'],2);self.assertEqual(p['border_color'],'#AABBCC');self.assertEqual(p['background_color'],'#123ABC');self.assertFalse(p['show_border'])
+        self.op('create',panel(background_color='#123abc'))
+        p=self.get('panel_table_1');self.assertNotIn('border_width',p);self.assertEqual(p['background_color'],'#123ABC')
     def test_table_binding_permissions(self):
         self.op('create',panel(components=[component(bindings={'allowed':{'entity':'sensor.allowed:temperature','colors':{'42':'#abc123'}},'denied':{'entity':'sensor.denied'}})]))
         state=self.ops.store.read();view=component_view(state,self.ops.schemas,'panel_table_1',lambda e:e=='sensor.allowed')
@@ -78,11 +78,11 @@ class PanelsTest(unittest.TestCase):
         result=self.edit('panel_table_1',{'components':[component('card')]},type='card',confirm_destructive=True)
         self.assertEqual(result['results'][0]['id'],'panel_card_1');self.assertEqual(self.get('panel_card_1')['panel_name'],'Example panel')
     def test_resize_requires_fit_and_unique_names(self):
-        self.op('create',panel(unit_size=2,components=[component(height=316)]))
+        self.op('create',panel(components=[component(height=316)]))
         with self.assertRaises(ValidationError):self.edit('panel_table_1',{'unit_size':1})
         with self.assertRaises(ValidationError):self.op('create',panel('media','example PANEL'))
-        self.edit('panel_table_1',{'unit_size':1,'components':[component()]})
-        self.assertEqual(self.get('panel_table_1')['unit_size'],1)
+        self.edit('panel_table_1',{'components':[component()]})
+        self.assertEqual(dimensions(self.get('panel_table_1')),(30,148))
     def test_examples_import_and_export(self):
         example=yaml.safe_load((ROOT/'examples/panel-registry.yaml').read_text())
         self.ops.execute('import',**example['data']);result=self.ops.query(category='panels')['components']['panels'];self.assertEqual([p['panel_id'] for p in result],['panel_table_1','panel_card_2','panel_media_3']);self.assertEqual(len(result[0]['components']),2)

@@ -32,7 +32,7 @@ language: auto
 | Dashboard key | Default | Accepted values |
 |---|---|---|
 | `type` | Required | `custom:rackcardstudio-cluster` (the `custom:ethernet-network-cluster` tag is also registered for this renderer) |
-| `cluster_id` | Required | Existing canonical cluster ID: `cid_swi_N`, `cid_pp_N`, `cid_con_N`, where `N` is a positive integer without leading zeros. |
+| `cluster_id` | Required | Existing canonical cluster ID: `cid_swi_N`, `cid_pp_N`, `cid_con_N`, `cid_custom_N`, where `N` is a positive integer without leading zeros. |
 | `language` | `auto` | Any BCP 47 language tag or `auto` |
 | `reserve_number_rows` | `[]` | Console only: list containing `1`, `2`, or both, to reserve empty number-label space for visual alignment while `show_port_numbers` is `false`. |
 
@@ -47,7 +47,7 @@ The card uses the registry definition, not a separate persistent YAML file. Dash
 | `swi` | Active RJ45 switch cluster | `rj45` | `rj45` | 1–2 | 1–16 |
 | `swi` | Active SFP switch cluster | `sfp` | `rj45` | 1–2 | 1–8 |
 | `pp` | Passive patch panel | `rj45` | `rj45` | 1–2 | 1–32 |
-| `con` | Passive console | `rj45`, `sfp`, `db9`, `usb-a`, `usb-c`, `usb-mini-b`, `usb-micro-b` | `rj45` | 1–2 | 1–2 |
+| `con` | Passive console | `rj45`, `sfp`, `db9`, `db9-with-screws`, `usb-a`, `usb-c`, `usb-mini-b`, `usb-micro-b` | `rj45` | 1–2 | 1–2 |
 
 For a console, `port_type` is the default connector type for new occupied positions. Its individual positions may use different connector types. A switch cluster has one active port type throughout. A patch panel uses passive RJ45 only. Defaults for `rows` and `columns` are both `1` in all types. Both values are integers. Column limits refer to physical grid positions, not occupied positions.
 
@@ -55,10 +55,10 @@ For a console, `port_type` is the default connector type for new occupied positi
 
 | Key | Default | Accepted values and restrictions |
 |---|---|---|
-| `cluster_id` | Registry-generated | `cid_swi_N`, `cid_pp_N`, `cid_con_N`; exclude from creation and edit `record`. |
+| `cluster_id` | Registry-generated | `cid_swi_N`, `cid_pp_N`, `cid_con_N`, `cid_custom_N`; exclude from creation and edit `record`. |
 | `cluster_name` | Required | 3–32 Unicode characters; case-insensitive unique name in `clusters`, with no leading or trailing whitespace. See [validation](registry/validation.md). |
-| `cluster_type` | Action `type` | `swi`, `pp`, `con`; must match the action type if supplied. |
-| `port_type` | `rj45` | `swi`: `rj45`, `sfp`; `pp`: `rj45`; `con`: `rj45`, `sfp`, `db9`, `usb-a`, `usb-c`, `usb-mini-b`, `usb-micro-b`. |
+| `cluster_type` | Action `type` | `swi`, `pp`, `con`, `custom`; must match the action type if supplied. |
+| `port_type` | `rj45` | `swi`: `rj45`, `sfp`; `pp`: `rj45`; `con`: `rj45`, `sfp`, `db9`, `db9-with-screws`, `usb-a`, `usb-c`, `usb-mini-b`, `usb-micro-b`. |
 | `rows` | `1` | Integer 1–2. |
 | `columns` | `1` | Integer 1–16 for `swi`/`rj45`; 1–8 for `swi`/`sfp`; 1–32 for `pp`; 1–2 for `con`. |
 | `staggering` | `none` | `swi`, `pp`: `none`, `staggered_use`, `staggered_skip`; `con`: `none`. |
@@ -67,7 +67,7 @@ For a console, `port_type` is the default connector type for new occupied positi
 | `step` | `1` | One row: `1`, `2`; two rows: `1`. |
 | `numbering` | `vertical` | `vertical`, `horizontal`. |
 | `graphic_style` | `integrated` when omitted | Switch clusters: `integrated`, `status_free`. Passive Ethernet connectors always use status-free graphics. |
-| `information_areas` | `[]` when omitted | Up to one image or table per position: above, below and between. See below. |
+| `information_areas` | `[]` when omitted | Multiple images or tables per position: above, below and between. See below. |
 | `top_graphic` | `above` | `above`, `below`; applies to row 1. |
 | `bottom_graphic` | `below` | `above`, `below`; applies to row 2. |
 | `show_port_numbers` | `false` | `true`, `false`. |
@@ -81,12 +81,16 @@ For a console, `port_type` is the default connector type for new occupied positi
 | `border_radius` | `2` | Integer 0–4 px. |
 | `padding_inside` | `2` | Integer 0–5 px between the border and contents. |
 | `padding_outside` | `2` | Integer 0–5 px outside the cluster grid. |
-| `padding_between_ports` | `2` | Integer 0–4 px between physical grid positions, horizontally and vertically. |
+| `horizontal_padding_between_ports`, `vertical_padding_between_ports` | `2` each | Independent integer 0–4 px gaps. |
+| `unit_size` | `1` | Integer 1–4, matching parent Unit. |
+| `perimeter` | `true` | Optional five-pixel perimeter. |
+| `panels` | `[]` | Panel placements with `panel_id`, `x`, `y`. |
+| `css`, `css_file` | Empty | Optional scoped custom CSS. |
 | `background_color` | `#000000` | Six-digit hex or `transparent`; mounted transparent backgrounds inherit Rack BG. |
 | `parent_unit_id` | `null` | `null` or an existing compatible Unit ID, `unit_<type>_<number>`. Parent placement is managed by the Unit. |
 | `ports` | `{}` on input | Mapping of occupied `R##C##` positions to type-specific port records. Omitted positions receive their defaults. The registry stores every occupied position. |
 
-The sum of `border_width`, `padding_inside` and `padding_outside` must equal exactly 5 px per side. When `show_border` is `false`, the renderer adds the configured border width to the effective inside padding; stored values remain unchanged. See [dimensional standards](dimensions.md).
+With `perimeter: true`, the sum of `border_width`, `padding_inside` and `padding_outside` must equal exactly 5 px per side. When `show_border` is `false`, the renderer adds the configured border width to the effective inside padding; stored values remain unchanged. See [dimensional standards](dimensions.md).
 
 ### Row arrangements
 
@@ -115,19 +119,19 @@ A 2×10 staggered cluster contains 10 occupied ports within 20 physical position
 
 ### Description display
 
-Port descriptions are plain multiline text. They accept 0–512 Unicode characters, with no leading or trailing whitespace unless empty. LF line breaks are stored as text, not HTML markup. CRLF and CR input is normalized to LF. See [validation](registry/validation.md) for the complete text rules. The cluster label displays the first line only in a fixed 52 px column with centered 9 px text, 9 px line height, no wrapping and width-based ellipsis. Each visible label occupies 9 px, with a 1 px gap between adjacent labels or a label and the graphic. The full stored description, including hard line breaks, remains available in the configuration interface and the label tooltip. Extended information is a separate field displayed as multiline plain text in its popup.
+Port descriptions are plain multiline text. They accept 0–512 Unicode characters, with no leading or trailing whitespace unless empty. LF line breaks are stored as text, not HTML markup. CRLF and CR input is normalized to LF. See [validation](registry/validation.md) for the complete text rules. The cluster label displays the first line only in a native-width column with centered 9 px text, 9 px line height, no wrapping and width-based ellipsis. Each visible label occupies 9 px, with a 1 px gap between adjacent labels or a label and the graphic. The full stored description, including hard line breaks, remains available in the configuration interface and the label tooltip. Extended information is a separate field displayed as multiline plain text in its popup.
 
 ### External information areas
 
-Use `information_areas` in a cluster's YAML registry record to place information outside the physical port stacks. Each position accepts either a table or an image: `above` the upper row, `below` the last row, or `between` two rows. One-row clusters cannot use `between`. Existing row arrangements remain available for any labels not placed in a table. Set `information_areas: []` to remove the areas.
+Use `information_areas` in a cluster's YAML registry record to place information outside the physical port stacks. Each position accepts multiple tables or images: `above` the upper row, `below` the last row, or `between` two rows. One-row clusters cannot use `between`. Existing row arrangements remain available for any labels not placed in a table. Set `information_areas: []` to remove the areas.
 
-A table spans the cluster's port columns. One-row clusters use one 52 px cell per column; two-row clusters use two 26 px cells per column in upper/lower order. Empty port positions leave their corresponding cells blank. Table rows are rendered in the supplied order:
+A table spans the cluster's port columns. One-row clusters use one cell per native-width column; two-row clusters use two half-column cells per column in upper/lower order. Empty port positions leave their corresponding cells blank. Table rows are rendered in the supplied order:
 
 | `kind` | Height | Content |
 |---|---:|---|
 | `number` | 10 px | Calculated port number with the cluster's digit format. |
 | `description` | 10 px | First line of the stored port description. |
-| `indicator` | 16 px | Live SVG status indicator; switch clusters only. |
+| `indicator` | Native indicator height | Live SVG status indicator; switch clusters only. |
 | `direction` | 10 px | Up arrow for upper-row ports, down arrow for lower-row ports. |
 
 Number and description rows display their information even when the corresponding ordinary stack label is hidden, and replace that label inside the stacks. An indicator row requires `icon` (a `generic-status-*` SVG basename without `.svg`) and `zone` (one of the nine [Ethernet color zones](ethernet-port-graphics.md)). Bordered circles accept an optional six-digit `border_color`; the default is `#666666`. Each indicator uses its port definition's existing colors and blink timing, including reduced-motion preferences. No additional sensor association is required. A table accepts 1–12 rows.
@@ -199,10 +203,10 @@ All four patch-panel port fields are available, plus:
 
 | Key | Default | Accepted values |
 |---|---|---|
-| `connector` | Cluster `port_type` | `rj45`, `sfp`, `db9`, `usb-a`, `usb-c`, `usb-mini-b`, `usb-micro-b`. |
+| `connector` | Cluster `port_type` | `rj45`, `sfp`, `db9`, `db9-with-screws`, `usb-a`, `usb-c`, `usb-mini-b`, `usb-micro-b`. |
 | `orientation` | Omitted; inherits `top_graphic` or `bottom_graphic` | `above`, `below`; omit to inherit the corresponding row. |
 
-USB-C uses one symmetrical SVG for both orientations. RJ45 and SFP use status-free graphics at 47 and 42 px high respectively. All other passive connectors use the corresponding above/below SVG. Setting a console position to empty removes its record, including connector selection, colors, description and extended information. Reoccupying it creates a new default record. At least one occupied position is required. Empty positions can be selected in the configuration popup using their coordinates.
+USB-C uses one symmetrical SVG for both orientations. RJ45 and SFP use status-free graphics at 42 and 44 px high respectively. All other passive connectors use the corresponding above/below SVG. Setting a console position to empty removes its record, including connector selection, colors, description and extended information. Reoccupying it creates a new default record. At least one occupied position is required. Empty positions can be selected in the configuration popup using their coordinates.
 
 ## Graphical configuration
 
@@ -239,3 +243,7 @@ A type change retains the numeric identity, generates the new prefix and updates
 The default background is black, with automatic contrasting label text. Explicit colors remain unchanged in a Rack; transparent backgrounds inherit the Rack BG. Parent ownership is derived from Unit placements.
 
 See [language preferences and translation contributions](translations.md) for automatic selection, optional user helpers and regional fallback.
+
+## Custom clusters
+
+A `custom` Cluster (`cid_custom_N`) contains Panels without a predefined port grid. Its width is derived from Panel positions and sizes; its height fills the Unit interior. Predefined Clusters can also include positioned Panels. Set `unit_size` (1–4), optional `perimeter`, and `panels`. Use [custom CSS](custom-css.md) to arrange the contents. The Unit accepts Clusters only, not direct Panels. See [example](../examples/custom-layout.yaml).

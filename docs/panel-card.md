@@ -1,59 +1,22 @@
-# Panel Cards
+# Panel Card
 
-A Panel Card represents a full-height equipment information or media section. It has one independent registry definition and contains one or more components of the same type. Combine different Panel Card types side by side in a Unit Card. Configure panels through **Tools → Actions** using YAML; dashboard YAML supplies the generated `panel_id`. Panel Cards do not use a configuration popup.
+A Panel is a reusable, freely dimensioned content container. It can be displayed standalone, placed in a Cluster or nested in another Panel. Its own CSS and contents determine appearance; there is no built-in perimeter or U height. A Panel may have [actions](panel-actions.md) and can act as a button, switch or selector without a special button graphic.
 
-## Types and identifiers
+Create through Tools → Actions using `category: panels`, `type: table`, `card`, `media` or `custom`, and a `record`. The registry allocates `panel_id`. A standalone dashboard card uses `type: custom:rackcardstudio-panel` and `panel_id: panel_table_1` (substitute actual ID).
 
-| Registry `type` | ID pattern | Component content |
-|---|---|---|
-| `table` | `panel_table_N` | HTML tables and supported HTML/CSS formatting, with optional live entity bindings |
-| `card` | `panel_card_N` | Standard native or installed custom Home Assistant card configuration |
-| `media` | `panel_media_N` | Images, animated images or videos |
+| Property | Meaning |
+|---|---|
+| `panel_name` | Unique 3–32 character name |
+| `background_color` | Default #000000, or transparent |
+| `components` | Positioned content list; `custom` permits mixed kinds |
+| `panels` | Nested Panel placements: `panel_id`, `x`, `y` (default zero) |
+| `css`, `css_file` | Optional scoped custom CSS and local stylesheet |
+| `actions` | Independent interactive actions |
+| `default_action_id` | Optional default action, generated from the first action if omitted |
+| `layout_width`, `layout_height` | Registry-derived extent, not manual size settings |
 
-`N` is the category-wide generated numeric identity. See [identifiers](registry/identifiers.md). Panel names follow the shared registry naming rules and must be unique across all three types. `panel_type` is derived from the action item's `type`.
+Each component has integer `x`, `y` (default 0) and a declared rectangle. A `custom` component specifies `kind` (`graphic`, `indicator`, `port`, `text`, `table`, `card`, `media`). Predefined Panels use their selected type without a `kind` field. `graphic`, `indicator` and `port` use native artwork dimensions; do not supply a different width or height. Other kinds require positive integer `width` and `height`. `icon` selects a bundled graphic; `port_id` selects an Ethernet definition, `graphic_style` and `orientation` select artwork. Text supports `text`, `entity` and `color`; indicators support an entity and color mapping. An empty Panel without content or children is invalid. Overlap in custom layouts can be deliberate. Parent layout checks use declared bounds; see [dimensions](dimensions.md).
 
-## Common definition
-
-| Property | Required | Default | Values |
-|---|---|---|---|
-| `panel_name` | Yes | — | 3–32 characters; shared name rules |
-| `unit_size` | Yes | — | Integer 1–4 |
-| `width` | Yes | — | Total width, integer 40–1622 px |
-| `show_border` | No | `true` | Boolean |
-| `border_color` | No | `#999999` | Six-digit hex |
-| `border_width` | No | 1 | 0–2 px |
-| `border_radius` | No | 2 | 0–4 px |
-| `padding_inside` | No | 2 | 0–5 px |
-| `padding_outside` | No | 2 | 0–5 px |
-| `background_color` | No | `#000000` | `transparent` or six-digit hex |
-| `components` | Yes | — | 1–64 components of the selected type |
-| `parent_unit_id` | No | `null` | Derived from Unit placement, or `null` for standalone use |
-
-All dimensions are integer CSS pixels. Total width and height include both the inner and outer padding and border. Each side reserves exactly 5 px: `border_width + padding_inside + padding_outside = 5`. Hiding the border transfers its reserved width to effective inside padding without changing the saved values. Quote hex colors in YAML.
-
-| `unit_size` | Total height | Content height |
-|---|---:|---:|
-| 1 | 158 | 148 |
-| 2 | 326 | 316 |
-| 3 | 494 | 484 |
-| 4 | 662 | 652 |
-
-The content width is `width - 10`, or 30–1612 px. There is no separately configurable total height. A Panel Card fills the parent's internal height and must have the same U size as that Unit. Its vertical offset within the Unit is zero. See [dimensional standards](dimensions.md).
-
-## Component placement
-
-Every entry in `components` has the following common fields:
-
-| Field | Required | Default | Meaning |
-|---|---|---|---|
-| `width` | Yes | — | Allocated component width, positive integer px |
-| `height` | Yes | — | Allocated component height, positive integer px |
-| `x` | No | 0 | Horizontal offset from the Panel's usable content left edge, nonnegative integer px |
-| `y` | No | 0 | Vertical offset from the Panel's usable content top edge, nonnegative integer px |
-
-Components cannot overlap or exceed the content area. Touching edges are allowed. Leave unallocated space where needed. Each component's content is contained in its own fixed rectangle; overflow is clipped, not used to resize the panel. A standalone panel can scroll horizontally if the viewport is too narrow.
-
-For a 180 px wide 1U panel, the content area is 170 × 148 px. A 170 × 100 px table at `(0, 0)` and a 170 × 30 px table at `(0, 110)` fit with a 10 px vertical separation and 8 px below the second table.
 
 ## Table (`panel_table_`)
 
@@ -87,7 +50,7 @@ Binding keys are lowercase ASCII letters, numbers and underscores, start with a 
 
 Use table elements (`table`, `caption`, `colgroup`, `col`, `thead`, `tbody`, `tfoot`, `tr`, `th`, `td`), merged cells (`colspan`, `rowspan`), and common text/formatting elements (`div`, `span`, `p`, `br`, `b`, `strong`, `i`, `em`, `small`, `sub`, `sup`, `u`, `s`, `code`). The renderer preserves supported class, ID, title, aria-label, scope and span attributes. Use inline `style` or ordinary stylesheet rules in the `css` field; selectors are scoped to that individual component. Supported declarations cover color, background-color, borders, spacing, dimensions, fonts, line height, alignment, text formatting, table layout, display, opacity, box shadow and overflow handling. Theme color variables can be used in supported declarations. Stylesheets do not accept at-rules or externally loaded styles. Unsupported elements, executable code, event attributes, arbitrary HTML/SVG, external resources in CSS and positioning rules are not rendered. Use the dedicated Card or Media panel for interactive or external media content.
 
-Use `<ha-icon icon="mdi:server"></ha-icon>` for an MDI icon, or `<rcs-icon icon="rackcardstudio:connector-usb-c"></rcs-icon>` for a bundled RackCardStudio SVG. RackCardStudio icons use a default 16 × 16 px display box, adjustable through supported CSS. They are static icon representations; active Ethernet Port graphics and their hardware behavior remain in Cluster Cards.
+Use `<ha-icon icon="mdi:server"></ha-icon>` for an MDI icon, or `<rcs-icon icon="rackcardstudio:connector-usb-c"></rcs-icon>` for a bundled RackCardStudio SVG. RackCardStudio icons retain their native dimensions. They are static icon representations; active Ethernet Port graphics and their hardware behavior remain in Cluster Cards.
 
 ## Card (`panel_card_`)
 
@@ -141,41 +104,7 @@ Image formats: PNG, JPG/JPEG, GIF, SVG and WebP (including browser-supported ani
   controls: false
 ```
 
-## Registry actions and dashboard use
 
-Create a panel using an action such as:
+## Examples and registry operations
 
-```yaml
-action: rackcardstudio.create
-data:
-  request_id: create-status-panel-1
-  items:
-    - category: panels
-      type: table
-      record:
-        panel_name: Equipment Status
-        unit_size: 1
-        width: 180
-        components:
-          - width: 170
-            height: 148
-            html: '<table style="font-size:12px"><tr><td>Power</td><td>On</td></tr></table>'
-```
-
-Use the returned ID in dashboard YAML:
-
-```yaml
-type: custom:rackcardstudio-panel
-panel_id: panel_table_1
-language: auto
-```
-
-`language` is optional (BCP 47 tag or `auto`) for built-in display messages. User-authored table text, embedded card configuration, and media descriptions are preserved. See [panel registry examples](../examples/panel-registry.yaml) for all three types and [panel dashboard examples](../examples/panel-cards.yaml) for standalone use. The example media panel uses the bundled animation at `/rackcardstudio/assets/rackcardstudio-example.gif`; no manual file copy is required.
-
-Query and export using `category: panels`, optionally `type: table`, `card` or `media`, or an individual `id`. Use the existing `update`, `replace`, and `delete` actions. A supplied `components` list replaces the previous list. Removing components or changing panel type requires `confirm_destructive: true`. A type change must supply the replacement `components` list and retains the numeric part of the panel ID; update any external dashboard YAML references to the new ID. Invalid geometry or content causes the entire registry transaction to fail.
-
-Panels refresh when the registry revision changes; table bindings and embedded cards also update with HA state changes. The scoped view omits table entity bindings the requesting HA user cannot read. Literal table markup, embedded card configuration and media paths are display metadata accessible to authenticated viewers; they must not contain secrets. Embedded cards use the viewer's HA permissions for entity states and service actions. See [registry operations](registry/operations.md) and [catalog](registry/catalog.md).
-
-Panel backgrounds default to black. An explicitly transparent background inherits Rack BG when mounted; an explicit hex color remains unchanged. Default table text uses contrasting foreground colors; embedded HA cards retain their own styling.
-
-See [language preferences and translation contributions](translations.md) for automatic selection, optional user helpers and regional fallback.
+[Predefined Panel examples](../examples/panel-registry.yaml), [dashboard YAML](../examples/panel-cards.yaml) and [custom layout and PST example](../examples/custom-layout.yaml). Use `update`, `replace`, `delete`, `query`, `backup` and `export_component` as described in [registry operations](registry/operations.md). A supplied components list replaces the previous list; removal or type change requires destructive confirmation as appropriate. References are validated and cycles are rejected. The user must verify rendered custom CSS. Embedded HA cards operate with the viewer's own HA context. Do not include secrets in authored markup, scripts or card configuration.

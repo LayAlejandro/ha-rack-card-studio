@@ -41,7 +41,8 @@ data:
       columns: 4
       port_number_digits: 1
       numbering: vertical
-      padding_between_ports: 0
+      horizontal_padding_between_ports: 0
+      vertical_padding_between_ports: 0
       information_areas:
       - position: above
         type: table
@@ -67,7 +68,8 @@ data:
       columns: 2
       port_number_digits: 1
       numbering: vertical
-      padding_between_ports: 0
+      horizontal_padding_between_ports: 0
+      vertical_padding_between_ports: 0
       information_areas:
       - position: below
         type: table
@@ -91,7 +93,8 @@ data:
       columns: 4
       port_number_digits: 1
       numbering: vertical
-      padding_between_ports: 0
+      horizontal_padding_between_ports: 0
+      vertical_padding_between_ports: 0
       information_areas:
       - position: between
         type: table
@@ -109,7 +112,8 @@ data:
       columns: 4
       port_number_digits: 1
       numbering: vertical
-      padding_between_ports: 0
+      horizontal_padding_between_ports: 0
+      vertical_padding_between_ports: 0
       information_areas:
       - position: above
         type: image

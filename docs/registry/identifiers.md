@@ -5,8 +5,8 @@ Canonical format: `<category_prefix>_<type_prefix>_<number>`.
 | Category | Prefix | Type codes | Example |
 | --- | --- | --- | --- |
 | `ethernet_ports` | `epc` | `rj45`, `sfp` | `epc_rj45_1` |
-| `clusters` | `cid` | `swi` (switch), `pp` (patch panel), `con` (console) | `cid_pp_2` |
-| `panels` | `panel` | `table`, `card`, `media` | `panel_table_1` |
+| `clusters` | `cid` | `swi` (switch), `pp` (patch panel), `con` (console), `custom` | `cid_pp_2` |
+| `panels` | `panel` | `table`, `card`, `media`, `custom` | `panel_table_1` |
 | `units` | `unit` | `equip`, `shelf`, `blank`, `cable`, `kvm`, `drawer` | `unit_equip_1` |
 | `racks` | `rack` | `open`, `bottom`, `both`, `wall`, `wheels`, `feet` | `rack_bottom_1` |
 

@@ -2,7 +2,7 @@
 
 ## Equipment assembled in a rack
 
-![Example 16U rack](media/rack-example.png)
+![Example 6U rack](media/rack-example.png)
 
 Entity readings and embedded HA card are simulated.
 

@@ -46,7 +46,7 @@ def populated_fixture():
     items=[];placements=[]
     for row in range(1,43):
         if row<=12:
-            for original in example[:6]:
+            for original in example[:7]:
                 item=copy.deepcopy(original)
                 item['alias']+=f'_{row}'
                 field={'clusters':'cluster_name','panels':'panel_name','units':'unit_name'}[item['category']]
@@ -55,8 +55,8 @@ def populated_fixture():
                     item['record']['rack_ears']='1u-3hole' if row==1 else '1u-2hole'
                     item['record']['screw_pairs']=[True,True,True] if row==1 else [True,True]
                     item['record']['ear_color']='#FFFFFF' if row==2 else '#000000'
-                    for group,key in [('clusters','cluster_id'),('panels','panel_id')]:
-                        for position in item['record'][group]: position[key]+=f'_{row}'
+                for group,key in [('clusters','cluster_id'),('panels','panel_id')]:
+                    for position in item['record'].get(group,[]): position[key]+=f'_{row}'
                 items.append(item)
             alias=f'example_switch_{row}'
         else:

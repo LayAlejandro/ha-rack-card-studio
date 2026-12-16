@@ -37,7 +37,7 @@ The response includes the matching definitions and their IDs. Omit `category` to
 
 ## Panel Cards
 
-Use YAML actions to register full-height Table, Card and Media panels. Reference a generated ID using `type: custom:rackcardstudio-panel` and `panel_id: panel_table_1`. See [Panel Cards](panel-card.md) and the [panel registry examples](../examples/panel-registry.yaml).
+Use YAML actions to register freely dimensioned Table, Card, Media and custom panels. Reference a generated ID using `type: custom:rackcardstudio-panel` and `panel_id: panel_table_1`. See [Panel Cards](panel-card.md) and the [panel registry examples](../examples/panel-registry.yaml).
 
 ## Units and Racks
 

@@ -33,3 +33,9 @@ RackCardStudio is an independently maintained project provided free of charge. C
 - Feature popularity does not guarantee approval.
 - Do not include credentials or private installation information in shared equipment definitions or submissions.
 - Help other users and share knowledge and equipment configurations when possible.
+
+## Panel actions
+
+- Native press, release, hover and leave triggers.
+- Native Home Assistant actions directly on interactive Panels.
+- One action selecting multiple PST controller groups.
