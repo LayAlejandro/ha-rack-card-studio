@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1632" height="168" viewBox="0 0 1632 168" role="img" aria-label="Front view of KVM rack drawer with pull handle and eject button">
+  <title>KVM drawer front</title>
+  <!-- Independently adjustable color zones:
+       kvm-bg-color: flat front panel, default #000000
+       kvm-handle-color: pull handle, default #963B40
+       kvm-eject-color: open/eject button, default #5B5D61
+       All hardware reflections, highlights and shadows are fixed.
+  -->
+  <defs>
+    <linearGradient id="hingeSteel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#707276"/>
+      <stop offset=".30" stop-color="#27292D"/>
+      <stop offset=".57" stop-color="#111214"/>
+      <stop offset=".82" stop-color="#585C61"/>
+      <stop offset="1" stop-color="#0A0A0B"/>
+    </linearGradient>
+    <linearGradient id="lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#67696D" stop-opacity=".50"/>
+      <stop offset=".47" stop-color="#27292B" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".40"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Straight-on front elevation: solid full-canvas black panel, no top surface or angled lip. -->
+  <rect id="kvm-panel" x="0" y="0" width="1632" height="168" fill="var(--kvm-bg-color, #000000)"/>
+  <!-- Subtle *front-facing* relief; none of the background is transparent. -->
+  <rect x="2.5" y="2.5" width="1627" height="163" rx="3" fill="none" stroke="#34363A" stroke-width="2.5" opacity=".9"/>
+  <path d="M7 10 H1625" fill="none" stroke="#85878A" stroke-width="2.2" opacity=".65"/>
+  <path d="M7 14 H1625" fill="none" stroke="#000000" stroke-width="3" opacity=".95"/>
+  <path d="M7 161 H1625" fill="none" stroke="#484B4F" stroke-width="1.5" opacity=".45"/>
+  <path d="M7 165 H1625" fill="none" stroke="#050505" stroke-width="2.5" opacity=".9"/>
+  <!-- Upper-left rectangular open/eject button; only its main face is configurable. -->
+  <g id="kvm-eject-button">
+    <rect x="19" y="8" width="91" height="24" rx="3.5" fill="#040404" stroke="#252629" stroke-width="2.5"/>
+    <rect x="23" y="10.5" width="83" height="17" rx="2" fill="var(--kvm-eject-color, #5B5D61)"/>
+    <path d="M25 12 H103" fill="none" stroke="#D2D5D8" stroke-opacity=".7" stroke-width="1.7"/>
+    <path d="M25 26 H103" fill="none" stroke="#000000" stroke-opacity=".85" stroke-width="2"/>
+  </g>
+  <!-- Fixed secondary latch outline at the upper-left, and flush right-hand release recess. -->
+  <rect x="112" y="8" width="48" height="24" rx="2" fill="#27282B" stroke="#090909" stroke-width="2"/>
+  <path d="M115 10 H157" stroke="#B1B4B7" stroke-opacity=".6" stroke-width="1.6"/>
+  <rect x="1563" y="12" width="51" height="16" rx="3.5" fill="#050505" stroke="#616367" stroke-width="2"/>
+  <path d="M1570 14 H1607" stroke="#ABADB0" stroke-opacity=".35" stroke-width="1"/>
+  <!-- Central recessed hand-pull region, fixed dark edge relief. -->
+  <rect x="597" y="40" width="438" height="110" rx="6" fill="#000000" opacity=".18"/>
+  <path d="M597 42 V146 Q597 152 603 152 H1028 Q1035 152 1035 145 V42" fill="none" stroke="#141414" stroke-width="3" opacity=".95"/>
+  <path d="M605 46 H1028" fill="none" stroke="#5C5F63" stroke-width="1.7" opacity=".24"/>
+
+  <!-- Handle fixed black drop shadows, with an independently colored main body. -->
+  <path d="M636 57 V96 Q636 140 689 140 H943 Q996 140 996 96 V57"
+        fill="none" stroke="#000000" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+  <path d="M636 56 V96 Q636 137 689 137 H943 Q996 137 996 96 V56"
+        fill="none" stroke="var(--kvm-handle-color, #963B40)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Black contact shading and fixed highlights for tubular depth. -->
+  <path d="M646 61 V96 Q646 127 689 127 H943 Q986 127 986 96 V61"
+        fill="none" stroke="#000000" stroke-width="5" stroke-linecap="round" opacity=".28"/>
+  <path d="M628 66 V95 Q628 148 691 148 H942 Q1004 148 1004 94 V66"
+        fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+  <path d="M636 69 V97 Q636 137 689 137 H943 Q996 137 996 97 V69"
+        fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" opacity=".19"/>
+  <path d="M688 130 H944" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity=".18"/>
+
+  <!-- Hinge assemblies: all fixed colors and highlights. -->
+  <g id="hinges">
+    <g transform="translate(636 57)">
+      <circle r="25" fill="#000000" opacity=".55"/>
+      <circle r="21.5" fill="url(#hingeSteel)" stroke="#080809" stroke-width="2.4"/>
+      <circle r="16" fill="#17181A" stroke="#666A6E" stroke-width="1.5"/>
+      <circle r="10.5" fill="#060607" stroke="#333538" stroke-width="2"/>
+      <path d="M-13 -14 Q-3 -21 9 -14" fill="none" stroke="#C4C7CB" stroke-width="2.4" opacity=".68"/>
+      <path d="M-14 7 Q-9 17 6 17" fill="none" stroke="#000000" stroke-width="3" opacity=".8"/>
+      <rect x="-6.5" y="-10" width="13" height="21" rx="4" fill="#141516" stroke="#080808" stroke-width="1.5"/>
+      <path d="M-4 -7 V4" stroke="#AEB2B5" stroke-width="2" opacity=".5"/>
+    </g>
+    <g transform="translate(996 57)">
+      <circle r="25" fill="#000000" opacity=".55"/>
+      <circle r="21.5" fill="url(#hingeSteel)" stroke="#080809" stroke-width="2.4"/>
+      <circle r="16" fill="#17181A" stroke="#666A6E" stroke-width="1.5"/>
+      <circle r="10.5" fill="#060607" stroke="#333538" stroke-width="2"/>
+      <path d="M-13 -14 Q-3 -21 9 -14" fill="none" stroke="#C4C7CB" stroke-width="2.4" opacity=".68"/>
+      <path d="M-14 7 Q-9 17 6 17" fill="none" stroke="#000000" stroke-width="3" opacity=".8"/>
+      <rect x="-6.5" y="-10" width="13" height="21" rx="4" fill="#141516" stroke="#080808" stroke-width="1.5"/>
+      <path d="M-4 -7 V4" stroke="#AEB2B5" stroke-width="2" opacity=".5"/>
+    </g>
+  </g>
+</svg>

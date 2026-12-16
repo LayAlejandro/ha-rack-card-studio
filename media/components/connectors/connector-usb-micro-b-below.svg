@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="27" height="8" viewBox="0 0 27 8" fill="none">
+  <title>usb-micro-b connector below</title>
+  <g transform="translate(0 8) scale(1 -1)"><path id="connector-outline" d="M0 0 H27 V4 L23 8 H4 L0 4 Z" fill="var(--connector-outline, #666666)"/>
+<path id="connector-bg" d="M1 1 H26 V3.6 L22.6 7 H4.4 L1 3.6 Z" fill="var(--connector-bg, #FFFFFF)"/><g id="micro-b-contacts"><rect x="5" y="2" width="2" height="2" fill="var(--connector-outline, #666666)"/><rect x="9" y="2" width="2" height="2" fill="var(--connector-outline, #666666)"/><rect x="13" y="2" width="2" height="2" fill="var(--connector-outline, #666666)"/><rect x="17" y="2" width="2" height="2" fill="var(--connector-outline, #666666)"/><rect x="21" y="2" width="2" height="2" fill="var(--connector-outline, #666666)"/></g></g>
+</svg>

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1632" height="336" viewBox="0 0 1632 336" aria-label="2U covered slot cable manager, 24 notches on each edge">
+  <title>2U covered slot manager - 24 top notches and 24 bottom notches</title>
+  <style>
+    :root {
+      --cable-manager-bg: #000000;
+      --cable-manager-highlight: #93999F;
+      --cable-manager-notch: #C7C9CB;
+    }
+    .metal { fill: var(--cable-manager-bg, #000000); }
+    .notch { fill: var(--cable-manager-notch, #C7C9CB); }
+    .notch-shine { fill: none; stroke: var(--cable-manager-highlight, #93999F); stroke-opacity: .55; stroke-width: .9; stroke-linecap: round; }
+  </style>
+  <rect class="metal" x="4" y="4" width="1624" height="328" rx="12"/>
+  <!-- Fixed black shadows and configurable gray highlights define the metal frame. -->
+  <rect x="5" y="5" width="1622" height="326" rx="11" fill="none" stroke="#000000" stroke-opacity=".43" stroke-width="3"/>
+  <rect x="6.5" y="6.5" width="1619" height="323" rx="10.5" fill="none" stroke="var(--cable-manager-highlight, #93999F)" stroke-opacity=".35" stroke-width="1.5"/>
+  <rect class="notch" x="37.417" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M39.417 10 h39" class="notch-shine"/>
+    <rect class="notch" x="37.417" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M39.417 319 h39" class="notch-shine"/>
+    <rect class="notch" x="103.250" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M105.250 10 h39" class="notch-shine"/>
+    <rect class="notch" x="103.250" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M105.250 319 h39" class="notch-shine"/>
+    <rect class="notch" x="169.083" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M171.083 10 h39" class="notch-shine"/>
+    <rect class="notch" x="169.083" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M171.083 319 h39" class="notch-shine"/>
+    <rect class="notch" x="234.917" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M236.917 10 h39" class="notch-shine"/>
+    <rect class="notch" x="234.917" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M236.917 319 h39" class="notch-shine"/>
+    <rect class="notch" x="300.750" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M302.750 10 h39" class="notch-shine"/>
+    <rect class="notch" x="300.750" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M302.750 319 h39" class="notch-shine"/>
+    <rect class="notch" x="366.583" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M368.583 10 h39" class="notch-shine"/>
+    <rect class="notch" x="366.583" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M368.583 319 h39" class="notch-shine"/>
+    <rect class="notch" x="432.417" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M434.417 10 h39" class="notch-shine"/>
+    <rect class="notch" x="432.417" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M434.417 319 h39" class="notch-shine"/>
+    <rect class="notch" x="498.250" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M500.250 10 h39" class="notch-shine"/>
+    <rect class="notch" x="498.250" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M500.250 319 h39" class="notch-shine"/>
+    <rect class="notch" x="564.083" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M566.083 10 h39" class="notch-shine"/>
+    <rect class="notch" x="564.083" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M566.083 319 h39" class="notch-shine"/>
+    <rect class="notch" x="629.917" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M631.917 10 h39" class="notch-shine"/>
+    <rect class="notch" x="629.917" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M631.917 319 h39" class="notch-shine"/>
+    <rect class="notch" x="695.750" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M697.750 10 h39" class="notch-shine"/>
+    <rect class="notch" x="695.750" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M697.750 319 h39" class="notch-shine"/>
+    <rect class="notch" x="761.583" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M763.583 10 h39" class="notch-shine"/>
+    <rect class="notch" x="761.583" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M763.583 319 h39" class="notch-shine"/>
+    <rect class="notch" x="827.417" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M829.417 10 h39" class="notch-shine"/>
+    <rect class="notch" x="827.417" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M829.417 319 h39" class="notch-shine"/>
+    <rect class="notch" x="893.250" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M895.250 10 h39" class="notch-shine"/>
+    <rect class="notch" x="893.250" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M895.250 319 h39" class="notch-shine"/>
+    <rect class="notch" x="959.083" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M961.083 10 h39" class="notch-shine"/>
+    <rect class="notch" x="959.083" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M961.083 319 h39" class="notch-shine"/>
+    <rect class="notch" x="1024.917" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M1026.917 10 h39" class="notch-shine"/>
+    <rect class="notch" x="1024.917" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M1026.917 319 h39" class="notch-shine"/>
+    <rect class="notch" x="1090.750" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M1092.750 10 h39" class="notch-shine"/>
+    <rect class="notch" x="1090.750" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M1092.750 319 h39" class="notch-shine"/>
+    <rect class="notch" x="1156.583" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M1158.583 10 h39" class="notch-shine"/>
+    <rect class="notch" x="1156.583" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M1158.583 319 h39" class="notch-shine"/>
+    <rect class="notch" x="1222.417" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M1224.417 10 h39" class="notch-shine"/>
+    <rect class="notch" x="1222.417" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M1224.417 319 h39" class="notch-shine"/>
+    <rect class="notch" x="1288.250" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M1290.250 10 h39" class="notch-shine"/>
+    <rect class="notch" x="1288.250" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M1290.250 319 h39" class="notch-shine"/>
+    <rect class="notch" x="1354.083" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M1356.083 10 h39" class="notch-shine"/>
+    <rect class="notch" x="1354.083" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M1356.083 319 h39" class="notch-shine"/>
+    <rect class="notch" x="1419.917" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M1421.917 10 h39" class="notch-shine"/>
+    <rect class="notch" x="1419.917" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M1421.917 319 h39" class="notch-shine"/>
+    <rect class="notch" x="1485.750" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M1487.750 10 h39" class="notch-shine"/>
+    <rect class="notch" x="1485.750" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M1487.750 319 h39" class="notch-shine"/>
+    <rect class="notch" x="1551.583" y="9" width="43" height="9" rx="2.2"/>
+    <path d="M1553.583 10 h39" class="notch-shine"/>
+    <rect class="notch" x="1551.583" y="318" width="43" height="9" rx="2.2"/>
+    <path d="M1553.583 319 h39" class="notch-shine"/>
+  <!-- Solid, raised cover: SAME base metal color as its outer frame. -->
+  <rect class="metal" x="18" y="22" width="1596" height="292" rx="10"/>
+  <!-- Configurable highlights and fixed black shadows define the raised cover. -->
+  <path d="M29 23.5 H1603" fill="none" stroke="var(--cable-manager-highlight, #93999F)" stroke-opacity=".90" stroke-width="2" stroke-linecap="round"/>
+  <path d="M18.5 31 V304" fill="none" stroke="var(--cable-manager-highlight, #93999F)" stroke-opacity=".48" stroke-width="1.5"/>
+  <path d="M30 312 H1602" fill="none" stroke="#000000" stroke-opacity=".50" stroke-width="3" stroke-linecap="round"/>
+  <path d="M1613.5 31 V304" fill="none" stroke="#000000" stroke-opacity=".32" stroke-width="2"/>
+</svg>

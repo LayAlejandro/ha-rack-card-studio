@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="168" viewBox="0 0 84 168" role="img" aria-label="1U right rack ear">
+  <title>1U right rack ear</title>
+  <path d="M12 0 H84 V168 H12 Q0 168 0 156 V12 Q0 0 12 0Z" transform="translate(84 0) scale(-1 1)" fill="var(--rack-metal-color, #262A2E)"/>
+  <path d="M7 0 V168" stroke="#000000" stroke-opacity="0.25" stroke-width="1.1"/>
+  <circle cx="26.000" cy="24.000" r="14.0" fill="var(--rack-hole-color, #E7E8E3)"/>
+  <circle cx="26.000" cy="24.000" r="13.400" fill="none" stroke="#000000" stroke-opacity="0.20" stroke-width="1.1"/>
+  <circle cx="26.000" cy="144.000" r="14.0" fill="var(--rack-hole-color, #E7E8E3)"/>
+  <circle cx="26.000" cy="144.000" r="13.400" fill="none" stroke="#000000" stroke-opacity="0.20" stroke-width="1.1"/>
+</svg>
