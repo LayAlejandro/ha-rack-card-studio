@@ -172,6 +172,60 @@
           "name": "Revisão esperada"
         }
       }
+    },
+    "export_component": {
+      "name": "Exportar componente portátil",
+      "description": "Exporta um painel, cluster ou unidade com definições reutilizáveis. Revise o conteúdo antes de compartilhar.",
+      "fields": {
+        "id": {
+          "name": "Component ID"
+        }
+      }
+    },
+    "backup": {
+      "name": "Fazer backup da configuração local",
+      "description": "Exporta definições locais completas, incluindo associações de entidades.",
+      "fields": {
+        "id": {
+          "name": "Component ID (optional)"
+        }
+      }
+    },
+    "import_component": {
+      "name": "Importar componente portátil",
+      "description": "Importa um painel, cluster ou unidade com novos IDs locais.",
+      "fields": {
+        "request_id": {
+          "name": "ID da solicitação"
+        },
+        "yaml": {
+          "name": "YAML portátil"
+        },
+        "items": {
+          "name": "Itens portáteis"
+        },
+        "expected_revision": {
+          "name": "Revisão esperada"
+        }
+      }
+    },
+    "restore_backup": {
+      "name": "Restaurar backup local",
+      "description": "Restaura definições completas com os IDs originais; conflitos são rejeitados.",
+      "fields": {
+        "request_id": {
+          "name": "ID da solicitação"
+        },
+        "yaml": {
+          "name": "YAML portátil"
+        },
+        "items": {
+          "name": "Itens portáteis"
+        },
+        "expected_revision": {
+          "name": "Revisão esperada"
+        }
+      }
     }
   },
   "exceptions": {

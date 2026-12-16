@@ -9,4 +9,5 @@ def component_view(state, schemas, identifier, can_read):
     implementation = schemas.implementation(identity.category)
     project = getattr(implementation, 'view', None)
     require(project is not None, message('registry_no_dashboard_view_for_this_component_category'))
-    return project(state, schemas.common, identifier, can_read)
+    from .layout_rules import filter_entities
+    return filter_entities(project(state, schemas.common, identifier, can_read), can_read)

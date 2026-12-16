@@ -14,7 +14,7 @@ EARS = {1: ('1u-2hole', '1u-3hole'), 2: ('2u-4hole',),
 def bounds(record):
     height = 168 * record['unit_size']
     if record['unit_type'] == 'equip':
-        return 1622, height - 10
+        return (1622, height - 10) if record.get('perimeter',True) else (1632,height)
     if record['unit_type'] == 'shelf':
         return 1632, height - record['shelf_thickness']
     return 1632, height
@@ -42,7 +42,7 @@ def normalize(record, type_code, common):
     if not record['screw_pairs']:
         record['screw_pairs'] = [True] * count
     require(len(record['screw_pairs']) == count, message('registry_screw_pairs_length_must_match_mounting_ear_holes'))
-    if type_code == 'equip':
+    if type_code == 'equip' and record.get('perimeter',True):
         require(record['border_width'] + record['padding_inside'] + record['padding_outside'] == 5,
                 message('registry_equipment_unit_border_and_padding_must_total_5_px_per_side'))
     ids, colors = set(), set()
@@ -78,36 +78,10 @@ def prepare_edit(old, record, supplied, old_type, new_type, operation, confirmed
 
 
 def validate_layouts(state, schemas, explicit_parents=None):
-    """Recompute derived parent IDs; enforce all layouts after any registry edit."""
-    if 'units' not in schemas.definitions:
-        return
-    children = state['components']
-    owners = {}
-    for unit_id, unit in children['units'].items():
-        width, height = bounds(unit)
-        rectangles = []
-        for category, key, geometry in [('clusters', 'cluster_id', cluster_dimensions), ('panels', 'panel_id', panel_dimensions)]:
-            for placement in unit.get(category, []):
-                target = placement[key]
-                require(parse_id(schemas.common, target).category == category, message('registry_invalid_value_placement_reference', p1=category))
-                child = lookup(state, schemas.common, target)
-                require(target not in owners, message('registry_value_already_belongs_to_a_unit', p1=target))
-                owners[target] = unit_id
-                if category == 'panels':
-                    require(child['unit_size'] == unit['unit_size'], message('registry_value_must_match_unit_u_size', p1=target))
-                w, h = geometry(child)
-                rect = {'x':placement['horizontal_offset'], 'y':placement['vertical_offset'], 'width':w, 'height':h}
-                require(rect['x'] + w <= width and rect['y'] + h <= height, message('registry_value_exceeds_value_content_bounds', p1=target, p2=unit_id))
-                require(not any(overlaps(rect, other) for other in rectangles), message('registry_value_overlaps_another_component_in_value', p1=target, p2=unit_id))
-                rectangles.append(rect)
-    for category in ('clusters', 'panels'):
-        for identifier, child in children[category].items():
-            if 'parent_unit_id' not in child:
-                continue
-            owner = owners.get(identifier)
-            if explicit_parents and identifier in explicit_parents:
-                require(explicit_parents[identifier] == owner, message('registry_parent_unit_id_must_match_authoritative_unit_placement'))
-            child['parent_unit_id'] = owner
+    """Validate declared geometry and hierarchy before publishing a transaction."""
+    if 'units' not in schemas.definitions:return
+    from .layout_rules import resolve_layouts
+    resolve_layouts(state, schemas, explicit_parents)
 
 
 def view(state, common, identifier, can_read):

@@ -42,7 +42,8 @@
       "types": [
         "swi",
         "pp",
-        "con"
+        "con",
+        "custom"
       ],
       "generic_types": []
     },
@@ -53,7 +54,8 @@
       "types": [
         "table",
         "card",
-        "media"
+        "media",
+        "custom"
       ],
       "generic_types": [],
       "type_field": "panel_type"

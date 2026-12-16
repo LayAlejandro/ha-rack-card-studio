@@ -172,6 +172,60 @@
           "name": "预期修订号"
         }
       }
+    },
+    "export_component": {
+      "name": "导出可移植组件",
+      "description": "导出面板、集群或单元及其可复用定义。分享前请检查内容。",
+      "fields": {
+        "id": {
+          "name": "Component ID"
+        }
+      }
+    },
+    "backup": {
+      "name": "备份本地配置",
+      "description": "导出完整的本地定义，包括实体关联。",
+      "fields": {
+        "id": {
+          "name": "Component ID (optional)"
+        }
+      }
+    },
+    "import_component": {
+      "name": "导入可移植组件",
+      "description": "导入面板、集群或单元，并分配新的本地 ID。",
+      "fields": {
+        "request_id": {
+          "name": "请求 ID"
+        },
+        "yaml": {
+          "name": "可移植 YAML"
+        },
+        "items": {
+          "name": "可移植条目"
+        },
+        "expected_revision": {
+          "name": "预期修订号"
+        }
+      }
+    },
+    "restore_backup": {
+      "name": "恢复本地备份",
+      "description": "使用原始 ID 恢复完整定义；拒绝冲突。",
+      "fields": {
+        "request_id": {
+          "name": "请求 ID"
+        },
+        "yaml": {
+          "name": "可移植 YAML"
+        },
+        "items": {
+          "name": "可移植条目"
+        },
+        "expected_revision": {
+          "name": "预期修订号"
+        }
+      }
     }
   },
   "exceptions": {

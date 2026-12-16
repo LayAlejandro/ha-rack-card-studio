@@ -11,7 +11,7 @@ from .schemas import ComponentSchemas
 from .validation import require, validate_json_value
 from .messages import message
 
-_MUTATIONS = {'create', 'import', 'import_unit', 'update', 'replace', 'delete'}
+_MUTATIONS = {'create', 'import', 'import_unit', 'import_component', 'restore_backup', 'update', 'replace', 'delete'}
 _TOKEN = re.compile(r'[A-Za-z0-9_-]{1,128}', re.ASCII)
 _ALIAS = re.compile(r'[a-z][a-z0-9_]{0,63}', re.ASCII)
 
@@ -34,6 +34,14 @@ class RegistryOperations:
         from .portable import export_unit
         return export_unit(self.store.read(), self.schemas, identifier)
 
+    def export_component(self, identifier):
+        from .portable import export_component
+        return export_component(self.store.read(),self.schemas,identifier)
+
+    def backup(self, identifier=None):
+        from .backup import export_backup
+        return export_backup(self.store.read(),self.schemas,identifier)
+
     def execute(self, operation, *, request_id, items, expected_revision=None):
         require(operation in _MUTATIONS, message('registry_unknown_mutation'))
         require(type(request_id) is str and _TOKEN.fullmatch(request_id) is not None, message('registry_invalid_request_id'))
@@ -53,18 +61,21 @@ class RegistryOperations:
                 require(receipt['digest'] == digest, message('registry_request_id_already_used_for_different_input'))
                 return {**receipt['result'], 'replayed': True}
             require(expected_revision is None or expected_revision == state['revision'], message('registry_registry_revision_conflict'))
-            if operation == 'import_unit':
+            if operation in ('import_unit','import_component'):
                 from .portable import validate_bundle
-                validate_bundle(items, self.schemas)
-            if operation in ('create', 'import', 'import_unit'):
-                results = self._create(state, items, portable=operation == 'import_unit')
+                validate_bundle(items, self.schemas, unit_only=operation=='import_unit')
+            if operation in ('create', 'import', 'import_unit','import_component'):
+                results = self._create(state, items, portable=operation in ('import_unit','import_component'))
+            elif operation == 'restore_backup':
+                from .backup import restore
+                results = restore(state,self.schemas,items)
             else:
                 results = [self._edit(state, operation, item) for item in items]
             from .unit_rules import validate_layouts as validate_units
             from .rack_rules import validate_layouts as validate_racks
             explicit_parents = {}
             for item, result in zip(items, results):
-                if 'parent_unit_id' in item.get('record', {}):
+                if operation!='restore_backup' and 'parent_unit_id' in item.get('record', {}):
                     ident = parse_id(self.schema, result['id'])
                     explicit_parents[result['id']] = state['components'][ident.category][result['id']]['parent_unit_id']
             validate_units(state, self.schemas, explicit_parents)

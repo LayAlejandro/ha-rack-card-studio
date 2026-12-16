@@ -160,3 +160,53 @@ import_unit:
           min: 0
           mode: box
           step: 1
+
+export_component:
+  fields:
+    id:
+      required: true
+      selector:
+        text: {}
+backup:
+  fields:
+    id:
+      selector:
+        text: {}
+import_component:
+  fields:
+    request_id:
+      required: true
+      selector:
+        text: {}
+    yaml:
+      selector:
+        text:
+          multiline: true
+    items:
+      selector:
+        object: {}
+    expected_revision:
+      selector:
+        number:
+          min: 0
+          mode: box
+          step: 1
+restore_backup:
+  fields:
+    request_id:
+      required: true
+      selector:
+        text: {}
+    yaml:
+      selector:
+        text:
+          multiline: true
+    items:
+      selector:
+        object: {}
+    expected_revision:
+      selector:
+        number:
+          min: 0
+          mode: box
+          step: 1

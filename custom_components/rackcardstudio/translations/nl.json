@@ -172,6 +172,60 @@
           "name": "Verwachte revisie"
         }
       }
+    },
+    "export_component": {
+      "name": "Draagbaar component exporteren",
+      "description": "Exporteert een paneel, cluster of unit met herbruikbare definities. Controleer de inhoud voor het delen.",
+      "fields": {
+        "id": {
+          "name": "Component ID"
+        }
+      }
+    },
+    "backup": {
+      "name": "Lokale configuratie opslaan",
+      "description": "Exporteert volledige lokale definities, inclusief entiteitskoppelingen.",
+      "fields": {
+        "id": {
+          "name": "Component ID (optional)"
+        }
+      }
+    },
+    "import_component": {
+      "name": "Draagbaar component importeren",
+      "description": "Importeert een paneel, cluster of unit met nieuwe lokale ID’s.",
+      "fields": {
+        "request_id": {
+          "name": "Aanvraag-ID"
+        },
+        "yaml": {
+          "name": "Draagbare YAML"
+        },
+        "items": {
+          "name": "Draagbare items"
+        },
+        "expected_revision": {
+          "name": "Verwachte revisie"
+        }
+      }
+    },
+    "restore_backup": {
+      "name": "Lokale back-up herstellen",
+      "description": "Herstelt volledige definities met oorspronkelijke ID’s; conflicten worden geweigerd.",
+      "fields": {
+        "request_id": {
+          "name": "Aanvraag-ID"
+        },
+        "yaml": {
+          "name": "Draagbare YAML"
+        },
+        "items": {
+          "name": "Draagbare items"
+        },
+        "expected_revision": {
+          "name": "Verwachte revisie"
+        }
+      }
     }
   },
   "exceptions": {

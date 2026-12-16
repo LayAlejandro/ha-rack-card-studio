@@ -152,12 +152,6 @@
         "maximum": 5,
         "default": 2
       },
-      "padding_between_ports": {
-        "type": "integer",
-        "minimum": 0,
-        "maximum": 4,
-        "default": 2
-      },
       "parent_unit_id": {
         "default": null
       },
@@ -174,7 +168,7 @@
       },
       "information_areas": {
         "type": "array",
-        "max_length": 3,
+        "max_length": 64,
         "items": {
           "type": "object",
           "additional_properties": false,
@@ -199,7 +193,7 @@
             "height": {
               "type": "integer",
               "minimum": 1,
-              "maximum": 148
+              "maximum": 672
             },
             "source": {
               "type": "string",
@@ -242,7 +236,9 @@
                       "generic-status-rectangle-large",
                       "generic-status-rectangle-small",
                       "generic-status-rectangle-standard",
-                      "generic-status-rectangle-xlarge"
+                      "generic-status-rectangle-xlarge",
+                      "generic-status-rectangle-xxs",
+                      "generic-status-rectangle-xs"
                     ]
                   },
                   "zone": {
@@ -267,6 +263,80 @@
             }
           }
         }
+      },
+      "css": {
+        "type": "string",
+        "max_length": 65536,
+        "default": ""
+      },
+      "css_file": {
+        "type": "string",
+        "max_length": 2048,
+        "default": ""
+      },
+      "unit_size": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4,
+        "default": 1
+      },
+      "perimeter": {
+        "type": "boolean",
+        "default": true
+      },
+      "panels": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "panel_id": {
+              "type": "string",
+              "max_length": 128
+            },
+            "x": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1631,
+              "default": 0
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 671,
+              "default": 0
+            }
+          },
+          "required": [
+            "panel_id"
+          ],
+          "additional_properties": false
+        },
+        "max_length": 128,
+        "default": []
+      },
+      "horizontal_padding_between_ports": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4,
+        "default": 2
+      },
+      "vertical_padding_between_ports": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4,
+        "default": 2
+      },
+      "layout_width": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1632,
+        "default": 0
+      },
+      "layout_height": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 672,
+        "default": 0
       }
     },
     "required": [
@@ -344,6 +414,15 @@
           ],
           "allow_generic": true,
           "unique": true
+        },
+        {
+          "path": [
+            "panels",
+            "*",
+            "panel_id"
+          ],
+          "category": "panels",
+          "unique": true
         }
       ]
     },
@@ -412,6 +491,15 @@
           ],
           "category": "units",
           "nullable": true
+        },
+        {
+          "path": [
+            "panels",
+            "*",
+            "panel_id"
+          ],
+          "category": "panels",
+          "unique": true
         }
       ]
     },
@@ -430,7 +518,8 @@
             "usb-a",
             "usb-c",
             "usb-mini-b",
-            "usb-micro-b"
+            "usb-micro-b",
+            "db9-with-screws"
           ],
           "default": "rj45"
         },
@@ -479,7 +568,8 @@
                   "usb-a",
                   "usb-c",
                   "usb-mini-b",
-                  "usb-micro-b"
+                  "usb-micro-b",
+                  "db9-with-screws"
                 ]
               },
               "orientation": {
@@ -509,6 +599,65 @@
           ],
           "category": "units",
           "nullable": true
+        },
+        {
+          "path": [
+            "panels",
+            "*",
+            "panel_id"
+          ],
+          "category": "panels",
+          "unique": true
+        }
+      ]
+    },
+    "custom": {
+      "properties": {
+        "cluster_type": {
+          "enum": [
+            "custom"
+          ]
+        },
+        "port_type": {
+          "enum": [
+            "rj45"
+          ],
+          "default": "rj45"
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 0,
+          "default": 0
+        },
+        "staggering": {
+          "enum": [
+            "none"
+          ],
+          "default": "none"
+        },
+        "ports": {
+          "type": "object",
+          "additional_properties": false,
+          "default": {}
+        }
+      },
+      "references": [
+        {
+          "path": [
+            "parent_unit_id"
+          ],
+          "category": "units",
+          "nullable": true
+        },
+        {
+          "path": [
+            "panels",
+            "*",
+            "panel_id"
+          ],
+          "category": "panels",
+          "unique": true
         }
       ]
     }

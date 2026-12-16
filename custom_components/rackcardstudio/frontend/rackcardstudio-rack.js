@@ -1,11 +1,12 @@
 import './rackcardstudio-translations.js';
-// RackCardStudio Rack Card v0.9.2. Actual rack graphics and fixed slot geometry.
+// RackCardStudio Rack Card v0.9.4. Actual rack graphics and fixed slot geometry.
 import { RegistryDisplay,renderUnit,graphic,boxAt,RACK_WIDTH,U_HEIGHT,POST_WIDTH,visibleEars,earMetalColor } from './rackcardstudio-unit.js';
+import {PSTContext,contextFor} from './pst-controls.js';
 import { contrastColor } from './rackcardstudio-registry.js';
 const rackId=id=>typeof id==='string'&&/^rack_(open|bottom|both|wall|wheels|feet)_[1-9][0-9]*$/.test(id);
 const rackGeometry=rack=>{const type=rack.rack_type,top=['both','wall','wheels','feet'].includes(type)?96:0,bottom=['bottom','both'].includes(type)?192:['wall','wheels','feet'].includes(type)?96:0,support=['wheels','feet'].includes(type)?96:0,opening=rack.rack_size*U_HEIGHT;return {width:RACK_WIDTH,top,bottom,support,opening,height:top+opening+bottom+support};};
 const physicalRow=(rack,start,size)=>rack.numbering_direction==='bottom_to_top'?rack.rack_size-start-size+1:start-1;
-function renderRack(rack,units,hass,language='en'){
+function renderRack(rack,units,hass,language='en',pstContext=new PSTContext()){
  const g=rackGeometry(rack),root=boxAt(0,0,g.width,g.height,null,'rcs-rack');root.style.position='relative';root.dataset.rackId=rack.rack_id;root.setAttribute('aria-label',rack.rack_name);root.title=[rack.rack_name,rack.description].filter(Boolean).join('\n');
  root.style.setProperty('--rcs-rack-bg',rack.bg_color);root.style.setProperty('--rcs-rack-text',contrastColor(rack.bg_color));
  const opening=boxAt(0,g.top,RACK_WIDTH,g.opening,rack.bg_color,'rcs-rack-opening');root.append(opening);
@@ -19,7 +20,7 @@ function renderRack(rack,units,hass,language='en'){
  for(const placement of rack.units){const unit=byId.get(placement.unit_id);if(!unit)throw Error(`Missing Unit ${placement.unit_id}`);
   const start=physicalRow(rack,placement.start_u,unit.unit_size);
   if(visibleEars(unit))for(let i=0;i<unit.unit_size;i++)rowColors.set(start+i,earMetalColor(unit));
-  const rendered=renderUnit(unit,{rack,hass,language});rendered.root.style.position='absolute';rendered.root.style.top=`${physicalRow(rack,placement.start_u,unit.unit_size)*U_HEIGHT}px`;opening.append(rendered.root);childCards.push(...rendered.childCards);
+  const rendered=renderUnit(unit,{rack,hass,language,pstContext});rendered.root.style.position='absolute';rendered.root.style.top=`${physicalRow(rack,placement.start_u,unit.unit_size)*U_HEIGHT}px`;opening.append(rendered.root);childCards.push(...rendered.childCards);
  }
  if(rack.show_u_numbers)for(let row=0;row<rack.rack_size;row++){
   for(const [side,x] of [['left',12],['right',RACK_WIDTH-52]]){const label=boxAt(x,row*U_HEIGHT+72,40,24,null,'rcs-u-number');label.dataset.side=side;label.style.cssText+=';display:flex;align-items:center;justify-content:center;pointer-events:none;font:bold 16px/1 Arial,sans-serif;';label.style.color=contrastColor(rowColors.get(row)??rack.frame_color);label.textContent=String(rack.numbering_direction==='bottom_to_top'?rack.rack_size-row:row+1);if(side==='right')label.setAttribute('aria-hidden','true');opening.append(label);}
@@ -37,7 +38,7 @@ class RackCardStudioRack extends RegistryDisplay{
  get errorLabel(){return 'Rack Error';}
  setConfig(config){this.configure(config,'rack_id',rackId);}
  signatureData(snapshot){return [snapshot.rack,snapshot.units];}
- render(snapshot){this.rack=snapshot.rack;return renderRack(snapshot.rack,snapshot.units,this._hass,this.localeLanguage??'en');}
+ render(snapshot){this.rack=snapshot.rack;return renderRack(snapshot.rack,snapshot.units,this._hass,this.localeLanguage??'en',contextFor(this));}
  getCardSize(){return this.rack?.rack_size??6;}
 }
 if(!customElements.get('rackcardstudio-rack'))customElements.define('rackcardstudio-rack',RackCardStudioRack);

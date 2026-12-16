@@ -1,5 +1,5 @@
 import './rackcardstudio-translations.js';
-// Shared Cluster Configuration v0.9.3; uses the established Ethernet popup.
+// Shared Cluster Configuration v0.9.4; uses the established Ethernet popup.
 import { requestToken } from './rackcardstudio-registry.js';
 const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const copy=value=>JSON.parse(JSON.stringify(value));
@@ -9,7 +9,7 @@ const connectors=['rj45','sfp','db9','usb-a','usb-c','usb-mini-b','usb-micro-b']
 const connectorLabels=['RJ45','SFP','DB9','USB-A','USB-C','USB Mini-B','USB Micro-B'];
 const types=[['swi','Switch'],['pp','Patch Panel'],['con','Console']];
 const orders=[['number','description','graphic'],['description','number','graphic'],['graphic','number','description'],['graphic','description','number']];
-const clusterFields=['cluster_name','port_type','graphic_style','rows','columns','staggering','start_port','step','numbering','top_graphic','bottom_graphic','show_port_numbers','port_number_digits','show_description','top_row_order','bottom_row_order','show_border','background_color','border_color','border_width','border_radius','padding_inside','padding_outside','padding_between_ports','empty_positions'];
+const clusterFields=['cluster_name','port_type','graphic_style','rows','columns','staggering','start_port','step','numbering','top_graphic','bottom_graphic','show_port_numbers','port_number_digits','show_description','top_row_order','bottom_row_order','show_border','background_color','border_color','border_width','border_radius','padding_inside','padding_outside','perimeter','unit_size','horizontal_padding_between_ports','vertical_padding_between_ports','empty_positions'];
 const range=(n)=>Array.from({length:n},(_,i)=>[i+1,String(i+1)]);
 const maximum=c=>c.cluster_type==='con'?2:c.cluster_type==='pp'?32:c.port_type==='sfp'?8:16;
 const media=type=>type==='con'?connectors:type==='pp'?['rj45']:['rj45','sfp'];
@@ -73,7 +73,7 @@ class ClusterConfiguration {
   }
   this.color(table,'Background Color','background_color',true);
   this.toggle(table,'Show Border','show_border');if(d.show_border){this.color(table,'Border Color','border_color');this.pixels(table,'Border Width','border_width',2);this.pixels(table,'Border Radius','border_radius',4);}
-  this.pixels(table,'Outside Padding','padding_outside',5);this.pixels(table,'Inside Padding','padding_inside',5);this.pixels(table,'Padding Between Ports','padding_between_ports',4);
+  this.pixels(table,'Outside Padding','padding_outside',5);this.pixels(table,'Inside Padding','padding_inside',5);this.pixels(table,'Horizontal Padding Between Ports','horizontal_padding_between_ports',4);this.pixels(table,'Vertical Padding Between Ports','vertical_padding_between_ports',4);
  }
  drawPort(table){const c=this.cluster,d=this.draft;
   const selector=this.select(positions(c).map(k=>[k,k]),this.position,v=>{selector.value=this.position;this.navigate('port',v);});this.field(table,'Position',selector);
@@ -101,7 +101,7 @@ class ClusterConfiguration {
   }
   if(!nameOK(d.cluster_name))return 'Invalid component name.';
   if(!hex(d.border_color)||!(hex(d.background_color)||d.background_color==='transparent'))return 'Invalid HEX color.';
-  const ints=[['start_port',1,999],['border_width',0,2],['border_radius',0,4],['padding_inside',0,5],['padding_outside',0,5],['padding_between_ports',0,4]];
+  const ints=[['start_port',1,999],['border_width',0,2],['border_radius',0,4],['padding_inside',0,5],['padding_outside',0,5],['horizontal_padding_between_ports',0,4],['vertical_padding_between_ports',0,4]];
   if(!ints.every(([key,min,max])=>Number.isInteger(d[key])&&d[key]>=min&&d[key]<=max))return 'Numeric value outside the permitted range.';
   if(d.border_width+d.padding_inside+d.padding_outside!==5)return 'Border width and padding must total 5 px per side.';
   const count=grid(d).filter(k=>occupied(d,k)).length;

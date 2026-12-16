@@ -172,6 +172,60 @@
           "name": "Erwartete Revision"
         }
       }
+    },
+    "export_component": {
+      "name": "Portable Komponente exportieren",
+      "description": "Exportiert ein Panel, einen Cluster oder eine Einheit mit wiederverwendbaren Definitionen. Inhalte vor dem Teilen prüfen.",
+      "fields": {
+        "id": {
+          "name": "Component ID"
+        }
+      }
+    },
+    "backup": {
+      "name": "Lokale Konfiguration sichern",
+      "description": "Exportiert vollständige lokale Definitionen einschließlich Entitätszuordnungen.",
+      "fields": {
+        "id": {
+          "name": "Component ID (optional)"
+        }
+      }
+    },
+    "import_component": {
+      "name": "Portable Komponente importieren",
+      "description": "Importiert ein Panel, einen Cluster oder eine Einheit mit neuen lokalen IDs.",
+      "fields": {
+        "request_id": {
+          "name": "Anfrage-ID"
+        },
+        "yaml": {
+          "name": "Portables YAML"
+        },
+        "items": {
+          "name": "Portable Einträge"
+        },
+        "expected_revision": {
+          "name": "Erwartete Revision"
+        }
+      }
+    },
+    "restore_backup": {
+      "name": "Lokale Sicherung wiederherstellen",
+      "description": "Stellt vollständige Definitionen mit ursprünglichen IDs wieder her; Konflikte werden abgelehnt.",
+      "fields": {
+        "request_id": {
+          "name": "Anfrage-ID"
+        },
+        "yaml": {
+          "name": "Portables YAML"
+        },
+        "items": {
+          "name": "Portable Einträge"
+        },
+        "expected_revision": {
+          "name": "Erwartete Revision"
+        }
+      }
     }
   },
   "exceptions": {

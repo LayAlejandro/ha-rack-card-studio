@@ -11,7 +11,7 @@ BINDING_KEY = re.compile(r'[a-z][a-z0-9_]{0,63}', re.ASCII)
 
 
 def dimensions(record):
-    return record['width'], 168 * record['unit_size'] - 10
+    return record.get('layout_width',0), record.get('layout_height',0)
 
 
 def overlaps(a, b):
@@ -33,30 +33,51 @@ def validate_media(component):
 
 
 def normalize(record, type_code, common):
-    width, height = dimensions(record)
-    require(record['border_width'] + record['padding_inside'] + record['padding_outside'] == 5,
-            message('registry_border_width_and_padding_must_total_5_px_per_side'))
-    record['border_color'] = record['border_color'].upper()
+    from .layout_rules import validate_css, normalize_actions, GRAPHICS
+    validate_css(record)
+    normalize_actions(record)
     if record['background_color'] != 'transparent':
         record['background_color'] = record['background_color'].upper()
-    for i, component in enumerate(record['components']):
-        require(component['x'] + component['width'] <= width - 10 and
-                component['y'] + component['height'] <= height - 10,
-                message('registry_component_value_exceeds_panel_content_bounds', p1=i + 1))
-        require(not any(overlaps(component, other) for other in record['components'][:i]),
-                message('registry_component_value_overlaps_another_component', p1=i + 1))
-        if type_code == 'table':
-            require(bool(component['html'].strip()), message('registry_table_html_cannot_be_empty'))
+    for component in record['components']:
+        kind = component.get('kind',type_code)
+        component.setdefault('x',0); component.setdefault('y',0)
+        if kind in ('graphic','indicator'):
+            icon=component.get('icon','').removeprefix('rackcardstudio:')
+            require(icon in GRAPHICS, 'Unknown standardized graphic')
+            w,h=GRAPHICS[icon]
+            require(component.get('width',w)==w and component.get('height',h)==h, 'Standardized graphics must keep native dimensions')
+            component.update(width=w,height=h)
+            for key,value in component.items():
+                if key.startswith('alternate_state_') and key.endswith('_icon'):
+                    require(GRAPHICS.get(value.removeprefix('rackcardstudio:'))==[w,h], 'Alternate graphics must have identical dimensions')
+        elif kind=='port':
+            from .layout_rules import graphic_size
+            identifier=component.get('port_id','')
+            require(identifier.startswith(('epc_rj45_','epc_sfp_')), 'A port definition is required')
+            medium=identifier.split('_')[1]; w,h=graphic_size(medium,component.get('graphic_style')=='status_free')
+            require(component.get('width',w)==w and component.get('height',h)==h, 'Port dimensions cannot change')
+            component.update(width=w,height=h)
+        else:
+            require('width' in component and 'height' in component, 'Content requires width and height')
+        if kind == 'table':
+            require(bool(component.get('html','').strip()), message('registry_table_html_cannot_be_empty'))
+            component.setdefault('bindings',{}); component.setdefault('css','')
             for key, binding in component['bindings'].items():
                 require(BINDING_KEY.fullmatch(key) is not None, message('registry_invalid_table_binding_key_value', p1=key))
                 binding['colors'] = {k: v.upper() for k, v in binding['colors'].items()}
                 binding['fallback_color'] = binding['fallback_color'].upper()
-        elif type_code == 'card':
-            kind = component['config'].get('type')
-            require(type(kind) is str and bool(kind.strip()) and kind == kind.strip(), message('registry_ha_card_config_requires_type'))
-        else:
-            validate_media(component)
+        elif kind == 'card':
+            value = component.get('config',{}).get('type')
+            require(type(value) is str and bool(value.strip()) and value == value.strip(), message('registry_ha_card_config_requires_type'))
+        elif kind == 'media':
+            component.setdefault('media_type','image'); component.setdefault('fit','contain');component.setdefault('horizontal_alignment','center');component.setdefault('vertical_alignment','center');component.setdefault('alt','');component.setdefault('autoplay',True);component.setdefault('loop',True);component.setdefault('muted',True);component.setdefault('controls',False)
+            require('source' in component,'Media requires a source');validate_media(component)
+            for key,value in component.items():
+                if key.startswith('alternate_state_') and key.endswith('_source'):validate_media({**component,'source':value})
 
+    if type_code != 'custom' and not record.get('css') and not record.get('css_file'):
+        for i,c in enumerate(record['components']):
+            require(not any(overlaps(c,other) for other in record['components'][:i]), 'Overlapping predefined Panel components')
 
 def prepare_edit(old, record, supplied, old_type, new_type, operation, confirmed, rule):
     if old_type != new_type:
@@ -70,10 +91,17 @@ def prepare_edit(old, record, supplied, old_type, new_type, operation, confirmed
 def view(state, common, identifier, can_read):
     from .catalog import lookup
     panel = deepcopy(lookup(state, common, identifier))
-    if panel['panel_type'] == 'table':
-        for component in panel['components']:
+    for component in panel['components']:
+        if 'bindings' in component:
             component['bindings'] = {key: binding for key, binding in component['bindings'].items()
                                      if can_read(binding['entity'].split(':', 1)[0])}
     # Embedded HA cards use HA's user-scoped hass object and service permissions.
     # All literal panel content and embedded card configurations are display metadata.
-    return {'revision': state['revision'], 'panel': panel}
+    from .layout_rules import filter_entities
+    definitions = []
+    for component in panel['components']:
+        if component.get('port_id'):
+            definition=filter_entities(deepcopy(lookup(state, common, component['port_id'])), can_read)
+            definition['status_maps']={k:v for k,v in definition.get('status_maps',{}).items() if k in definition.get('entities',{})}
+            definitions.append(definition)
+    return {'revision': state['revision'], 'panel': filter_entities(panel, can_read), 'definitions': definitions}

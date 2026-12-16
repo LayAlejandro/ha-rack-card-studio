@@ -172,6 +172,60 @@
           "name": "Oczekiwana rewizja"
         }
       }
+    },
+    "export_component": {
+      "name": "Eksportuj przenośny komponent",
+      "description": "Eksportuje panel, klaster lub jednostkę z definicjami wielokrotnego użytku. Sprawdź treść przed udostępnieniem.",
+      "fields": {
+        "id": {
+          "name": "Component ID"
+        }
+      }
+    },
+    "backup": {
+      "name": "Utwórz lokalną kopię zapasową",
+      "description": "Eksportuje kompletne lokalne definicje wraz z powiązaniami encji.",
+      "fields": {
+        "id": {
+          "name": "Component ID (optional)"
+        }
+      }
+    },
+    "import_component": {
+      "name": "Importuj przenośny komponent",
+      "description": "Importuje panel, klaster lub jednostkę z nowymi lokalnymi identyfikatorami.",
+      "fields": {
+        "request_id": {
+          "name": "ID żądania"
+        },
+        "yaml": {
+          "name": "Przenośny YAML"
+        },
+        "items": {
+          "name": "Przenośne elementy"
+        },
+        "expected_revision": {
+          "name": "Oczekiwana rewizja"
+        }
+      }
+    },
+    "restore_backup": {
+      "name": "Przywróć lokalną kopię zapasową",
+      "description": "Przywraca kompletne definicje z oryginalnymi identyfikatorami; konflikty są odrzucane.",
+      "fields": {
+        "request_id": {
+          "name": "ID żądania"
+        },
+        "yaml": {
+          "name": "Przenośny YAML"
+        },
+        "items": {
+          "name": "Przenośne elementy"
+        },
+        "expected_revision": {
+          "name": "Oczekiwana rewizja"
+        }
+      }
     }
   },
   "exceptions": {

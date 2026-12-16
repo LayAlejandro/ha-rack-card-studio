@@ -3,7 +3,7 @@ from copy import deepcopy
 from .validation import require
 from .messages import message
 
-CONNECTORS = ('rj45', 'sfp', 'db9', 'usb-a', 'usb-c', 'usb-mini-b', 'usb-micro-b')
+CONNECTORS = ('rj45', 'sfp', 'db9', 'usb-a', 'usb-c', 'usb-mini-b', 'usb-micro-b', 'db9-with-screws')
 LIMITS = {'swi': 16, 'pp': 32, 'con': 2}
 
 
@@ -34,34 +34,45 @@ def numbers(record):
             for i, k in enumerate(keys)}
 
 
-def graphic_height(record, row):
+from .layout_rules import graphic_size, indicator_height, validate_css, panel_placements
+
+
+def port_size(record, row, column):
     medium = record['port_type']
-    if record.get('cluster_type') == 'swi':
-        return {'rj45':47, 'sfp':42}[medium] if record.get('graphic_style') == 'status_free' else 52
-    if record.get('cluster_type') == 'con':
-        connectors = [record['ports'].get(key, {}).get('connector', medium) for key in positions(record) if int(key[1:3]) == row]
-        return max(({'rj45':47, 'sfp':42}.get(kind, 52) for kind in connectors), default=52)
-    return {'rj45':47, 'sfp':42}.get(medium, 52)
+    if record['cluster_type'] == 'con':
+        medium = record['ports'].get(coord(row,column), {}).get('connector', medium)
+    return graphic_size(medium, record['cluster_type'] != 'swi' or record.get('graphic_style') == 'status_free')
+
+
+def graphic_height(record, row):
+    return max((port_size(record,row,c)[1] for c in range(1,record['columns']+1) if coord(row,c) in positions(record)), default=0)
+
+
+def column_widths(record):
+    return [max((port_size(record,r,c)[0] for r in range(1,record['rows']+1) if coord(r,c) in positions(record)), default=graphic_size(record['port_type'], True)[0]) for c in range(1,record['columns']+1)]
 
 
 def information_height(area):
-    return area['height'] if area['type'] == 'image' else sum(16 if r['kind'] == 'indicator' else 10 for r in area['rows'])
+    return area['height'] if area['type'] == 'image' else sum(indicator_height(r['icon']) if r['kind'] == 'indicator' else 10 for r in area['rows'])
 
 
-def cluster_dimensions(record):
-    gap = record['padding_between_ports']
+def content_dimensions(record):
+    if record['cluster_type'] == 'custom': return 0, 0
     areas = record.get('information_areas', [])
     kinds = {r['kind'] for a in areas if a['type'] == 'table' for r in a['rows']}
     labels = int(record['show_port_numbers'] and 'number' not in kinds) + int(record['show_description'] and 'description' not in kinds)
-    return (10 + 52 * record['columns'] + (record['columns'] - 1) * gap,
-            10 + sum(graphic_height(record, row) + 10 * labels for row in range(1, record['rows'] + 1))
-            + (record['rows'] - 1 + len(areas)) * gap + sum(information_height(a) for a in areas))
+    return (sum(column_widths(record)) + (record['columns'] - 1) * record['horizontal_padding_between_ports'],
+            sum(graphic_height(record, row) + 10 * labels for row in range(1, record['rows'] + 1))
+            + (record['rows'] - 1 + len(areas)) * record['vertical_padding_between_ports'] + sum(information_height(a) for a in areas))
+
+
+def cluster_dimensions(record):
+    return record.get('layout_width', 0) or content_dimensions(record)[0] + (10 if record.get('perimeter',True) else 0), record.get('layout_height',0) or 168*record.get('unit_size',1)-10
 
 
 def validate_information(record, type_code):
     from .panel_rules import validate_media
     areas = record.get('information_areas', [])
-    require(len({a['position'] for a in areas}) == len(areas), message('registry_invalid_cluster_dimensions'))
     for area in areas:
         require(area['position'] != 'between' or record['rows'] == 2, message('registry_invalid_cluster_dimensions'))
         if area['type'] == 'image':
@@ -79,6 +90,10 @@ def validate_information(record, type_code):
 
 
 def normalize(record, type_code, common):
+    validate_css(record)
+    if type_code == 'custom':
+        require(not record.get('information_areas'), 'Custom clusters use Panels rather than information areas')
+        return
     medium = record['port_type']
     limit = 8 if type_code == 'swi' and medium == 'sfp' else LIMITS[type_code]
     require(record['columns'] <= limit, message('registry_maximum_columns_value', p1=limit))
@@ -116,6 +131,12 @@ def normalize(record, type_code, common):
 
 def prepare_edit(old, record, supplied, old_type, new_type, operation, confirmed, rule):
     """Normalize inherited data only; explicit incompatible new data is rejected."""
+    if old_type == 'custom' or new_type == 'custom':
+        require(old_type == new_type or confirmed, 'Changing cluster type requires confirmation')
+        if old_type != new_type:
+            record = {k:v for k,v in record.items() if k in rule['properties'] and k not in ('ports','columns','port_type','staggering','empty_positions','information_areas')}
+            record.update(supplied)
+        return record
     defaults = {k: deepcopy(v['default']) for k,v in rule['properties'].items() if 'default' in v}
     candidate = {**defaults, **record}
     changed = old_type != new_type or candidate['port_type'] != old['port_type']
@@ -187,5 +208,5 @@ def view(state, common, identifier, can_read):
     unit = None
     if cluster['parent_unit_id'] is not None:
         parent = lookup(state, common, cluster['parent_unit_id'])
-        unit = {k: deepcopy(parent[k]) for k in ('vlans','assign_vlan_colors') if k in parent}
+        unit = {k: deepcopy(parent[k]) for k in ('vlans','assign_vlan_colors','perimeter','unit_size','unit_type','shelf_thickness') if k in parent}
     return {'revision':state['revision'], 'cluster':cluster, 'definitions':definitions, 'unit':unit}

@@ -162,6 +162,13 @@ def validate_fields(value, rule, schema, path="record"):
         if key in props:
             result[key] = validate_value(val, props[key], schema, f"{path}.{key}")
         else:
+            match = re.fullmatch(r'alternate_state_([a-z0-9]+)_([a-z0-9]+)_([a-z0-9]+)_(.+)', key)
+            if match:
+                from .layout_rules import ALTERNATE_FIELDS
+                field = match[4]
+                require(match[3] != 'default' and field in ALTERNATE_FIELDS and field in props, f'Invalid alternate property: {key}')
+                result[key] = validate_value(val, props[field], schema, f"{path}.{key}")
+                continue
             extra = rule.get("additional_properties", False)
             require(extra is True or type(extra) is dict, message('registry_value_unknown_field_value', p1=path, p2=key))
             result[key] = validate_value(val, extra if type(extra) is dict else {}, schema, f"{path}.{key}")

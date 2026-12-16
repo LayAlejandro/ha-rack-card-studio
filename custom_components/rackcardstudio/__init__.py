@@ -5,7 +5,7 @@ import logging
 
 DOMAIN = 'rackcardstudio'
 _LOGGER = logging.getLogger(__name__)
-OPERATIONS = ('create','import','update','replace','delete','query','export','export_unit','import_unit')
+OPERATIONS = ('create','import','update','replace','delete','query','export','export_unit','import_unit','export_component','import_component','backup','restore_backup')
 
 
 def _validate_config(config):
@@ -39,9 +39,12 @@ async def async_setup(hass, config):
     hass.data[DOMAIN] = {'version': version, 'registry': None}
 
     def dispatch(registry, operation, data):
-        if operation == 'export_unit':
-            require(set(data) == {'id'}, message('registry_provide_a_unit_id'))
-            return registry.export_unit(data['id'])
+        if operation in ('export_unit','export_component'):
+            require(set(data) == {'id'}, 'Provide a component ID')
+            return getattr(registry,operation)(data['id'])
+        if operation == 'backup':
+            require(set(data)<= {'id'}, 'Backup accepts an optional component ID')
+            return registry.backup(data.get('id'))
         if operation in ('query', 'export'):
             require(set(data) <= {'category','type','id','include_generic'}, message('registry_unknown_query_export_field'))
             filters = { {'type':'type_code','id':'identifier'}.get(k,k): v for k,v in data.items() }
@@ -69,7 +72,7 @@ async def async_setup(hass, config):
             except (ValidationError, ValueError, TypeError, RecursionError) as exc:
                 _LOGGER.warning('Invalid registry request: %s', exc)
                 raise ServiceValidationError(**error_details(exc)) from exc
-            if operation not in ('query','export','export_unit') and not result['replayed']:
+            if operation not in ('query','export','export_unit','export_component','backup') and not result['replayed']:
                 hass.bus.async_fire('rackcardstudio_registry_changed', {'revision':result['revision']}, context=call.context)
             return result if call.return_response else None
         return handler
@@ -78,7 +81,7 @@ async def async_setup(hass, config):
         action_schema = probatio.Schema({}, extra=probatio.ALLOW_EXTRA)
         for operation in OPERATIONS:
             async_register_admin_service(hass, DOMAIN, operation, handler_for(operation), schema=action_schema,
-                supports_response=SupportsResponse.ONLY if operation in ('query','export','export_unit') else SupportsResponse.OPTIONAL)
+                supports_response=SupportsResponse.ONLY if operation in ('query','export','export_unit','export_component','backup') else SupportsResponse.OPTIONAL)
     hass.data[DOMAIN]['register_actions'] = register_actions
 
     @websocket_api.websocket_command({probatio.Required('type'): DOMAIN + '/view', probatio.Required('component_id'): str})

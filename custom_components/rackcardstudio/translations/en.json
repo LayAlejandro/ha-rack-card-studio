@@ -172,6 +172,60 @@
           "name": "Expected revision"
         }
       }
+    },
+    "export_component": {
+      "name": "Export portable component",
+      "description": "Export a Panel, Cluster or Unit with its reusable definitions. Review authored content before sharing.",
+      "fields": {
+        "id": {
+          "name": "Component ID"
+        }
+      }
+    },
+    "backup": {
+      "name": "Back up local configuration",
+      "description": "Export complete local definitions, including entity associations.",
+      "fields": {
+        "id": {
+          "name": "Component ID (optional)"
+        }
+      }
+    },
+    "import_component": {
+      "name": "Import portable component",
+      "description": "Import a portable Panel, Cluster or Unit with new local IDs.",
+      "fields": {
+        "request_id": {
+          "name": "Request ID"
+        },
+        "yaml": {
+          "name": "Portable YAML"
+        },
+        "items": {
+          "name": "Portable items"
+        },
+        "expected_revision": {
+          "name": "Expected revision"
+        }
+      }
+    },
+    "restore_backup": {
+      "name": "Restore local backup",
+      "description": "Restore complete definitions with their original IDs; conflicting IDs are rejected.",
+      "fields": {
+        "request_id": {
+          "name": "Request ID"
+        },
+        "yaml": {
+          "name": "Portable YAML"
+        },
+        "items": {
+          "name": "Portable items"
+        },
+        "expected_revision": {
+          "name": "Expected revision"
+        }
+      }
     }
   },
   "exceptions": {

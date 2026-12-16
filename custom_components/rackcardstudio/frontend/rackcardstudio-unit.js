@@ -1,11 +1,12 @@
 import './rackcardstudio-translations.js';
-// RackCardStudio Unit Card v0.9.2. Fixed-size equipment composition.
+// RackCardStudio Unit Card v0.9.4. Fixed-size equipment composition.
 import { registryClient, contrastColor } from './rackcardstudio-registry.js';
 import { RackCardStudioIcons } from './rackcardstudio-icons.js';
 import './ethernet-port-popup.js';
 import './ethernet-port.js';
 import './ethernet-network-cluster.js';
 import './rackcardstudio-panel.js';
+import {PSTContext,contextFor,releasePST,resolved} from './pst-controls.js';
 
 const UNIT_WIDTH=1632, U_HEIGHT=168, POST_WIDTH=96, EAR_WIDTH=84, RACK_WIDTH=1824;
 const px=n=>`${n}px`;
@@ -35,7 +36,7 @@ function graphic(name,x,y,w,h,colors,cls){const img=positioned('img',x,y,w,h,cls
 // Build a complete Unit face. Mounted Units occupy the 1824 px rack opening;
 // standalone units include only the ears they actually have. No screw is drawn
 // unless rack settings are explicitly supplied by the Rack renderer.
-function renderUnit(unit,{rack=null,hass,language='en'}={}){
+function renderUnit(unit,{rack=null,hass,language='en',pstContext=new PSTContext()}={}){
  const ears=effectiveEars(unit),mounted=!!rack,hasEars=visibleEars(unit),height=U_HEIGHT*unit.unit_size;
  const bodyX=mounted?POST_WIDTH:hasEars?EAR_WIDTH:0,width=UNIT_WIDTH+bodyX*2;
  const bg=rack?.bg_color??unit.bg_color;
@@ -47,22 +48,22 @@ function renderUnit(unit,{rack=null,hass,language='en'}={}){
  if(unit.unit_type==='equip'||unit.unit_type==='shelf'){
   let origin=body;
   if(unit.unit_type==='equip'){
-   const outside=unit.padding_outside,border=unit.show_border?unit.border_width:0;
+   const perimeter=unit.perimeter!==false,outside=perimeter?unit.padding_outside:0,border=perimeter&&unit.show_border?unit.border_width:0;
    const sideOutside=hasEars?0:outside;
    const frame=boxAt(sideOutside,outside,UNIT_WIDTH-2*sideOutside,height-2*outside,unit.face_color,'rcs-unit-face');
    frame.style.border=`${border}px solid ${unit.border_color}`;
    if(hasEars){frame.style.borderLeftWidth='0';frame.style.borderRightWidth='0';}
-   frame.style.borderRadius=unit.show_border&&!hasEars?px(unit.border_radius):'0';body.append(frame);
-   origin=boxAt(5,5,UNIT_WIDTH-10,height-10,null,'rcs-unit-content');body.append(origin);
+   frame.style.borderRadius=perimeter&&unit.show_border&&!hasEars?px(unit.border_radius):'0';body.append(frame);const update=()=>{const current=resolved(unit,pstContext);frame.style.borderColor=current.border_color;frame.style.backgroundColor=current.face_color;};pstContext.addEventListener('change',update);update();root.rcsCleanup=()=>pstContext.removeEventListener('change',update);
+   const inset=perimeter?5:0;origin=boxAt(inset,inset,UNIT_WIDTH-2*inset,height-2*inset,null,'rcs-unit-content');body.append(origin);
   }else{
    origin=boxAt(0,0,UNIT_WIDTH,height-unit.shelf_thickness,bg,'rcs-unit-content');body.append(origin);
    const shelfX=hasEars?bodyX-EAR_WIDTH:bodyX;
    root.append(boxAt(shelfX,height-unit.shelf_thickness,UNIT_WIDTH+(hasEars?2*EAR_WIDTH:0),unit.shelf_thickness,earColor,'rcs-shelf-bottom'));
   }
-  for(const [category,tag,key] of [['clusters','rackcardstudio-cluster','cluster_id'],['panels','rackcardstudio-panel','panel_id']]){
+  for(const [category,tag,key] of [['clusters','rackcardstudio-cluster','cluster_id']]){
    for(const placement of unit[category]??[]){
     const node=document.createElement(tag);node.style.cssText=`display:block;position:absolute;left:${px(placement.horizontal_offset)};top:${px(placement.vertical_offset)};width:max-content;max-width:none;min-width:0;margin:0;`;
-    node.setConfig({[key]:placement[key]});node.setInheritedLanguage(language);node.hass=hass;origin.append(node);childCards.push(node);
+    node.pstContext=pstContext;node.setConfig({[key]:placement[key]});node.setInheritedLanguage(language);node.hass=hass;origin.append(node);childCards.push(node);
    }
   }
  }else if(unit.unit_type==='blank'){
@@ -109,13 +110,13 @@ class RegistryDisplay extends HTMLElement{
  setInheritedLanguage(language){this.inheritedLanguage=language;this.updateLanguage();}
  updateLanguage(){globalThis.RackCardStudioTranslations?.watch(this,this._hass,language=>{for(const child of this.childCards)child.setInheritedLanguage(language);if(this.lastError&&this.lastError.node.isConnected)this.showError(this.lastError.error);});}
  connectedCallback(){this.updateLanguage();this.connect();}
- disconnectedCallback(){this.generation++;this.stop?.();this.stop=null;this.client=null;this.clear();}
- clear(){this.signature=null;this.childCards=[];this.viewport.replaceChildren();}
+ disconnectedCallback(){this.generation++;this.stop?.();this.stop=null;this.client=null;releasePST(this);this.clear();}
+ clear(){for(const node of this.viewport.querySelectorAll('.rcs-unit'))node.rcsCleanup?.();this.signature=null;this.childCards=[];this.viewport.replaceChildren();}
  connect(){if(!this.isConnected||!this.config||!this._hass?.connection)return;const client=registryClient(this._hass);if(this.client===client)return;this.stop?.();this.client=client;this.stop=client.watch(()=>this.refresh());this.refresh();}
  async refresh(){const client=this.client,generation=++this.generation;if(!client)return;try{
    const snapshot=await client.view(this.config[this.key]);if(!this.isConnected||generation!==this.generation)return;
    const signature=JSON.stringify(this.signatureData(snapshot));if(signature===this.signature)return;
-   const rendered=this.render(snapshot);this.signature=signature;this.childCards=rendered.childCards;this.viewport.replaceChildren(rendered.root);
+   for(const node of this.viewport.querySelectorAll('.rcs-unit'))node.rcsCleanup?.();const rendered=this.render(snapshot);this.signature=signature;this.childCards=rendered.childCards;this.viewport.replaceChildren(rendered.root);
   }catch(error){if(this.isConnected&&generation===this.generation){this.clear();this.showError(error);}}}
  showError(error){const alert=document.createElement('div');alert.setAttribute('role','alert');alert.style.color='var(--error-color,#f00)';const label=globalThis.RackCardStudioTranslations?.translate(this.errorLabel,this.localeLanguage??'en')??this.errorLabel;globalThis.RackCardStudioTranslations.showError(alert,error,this.localeLanguage,this._hass,undefined,`${label}: `);this.viewport.replaceChildren(alert);this.lastError={node:alert,error};}
 }
@@ -123,7 +124,7 @@ class RackCardStudioUnit extends RegistryDisplay{
  get errorLabel(){return 'Unit Error';}
  setConfig(config){this.configure(config,'unit_id',unitId);}
  signatureData(snapshot){return snapshot.unit;}
- render(snapshot){this.unit=snapshot.unit;return renderUnit(this.unit,{hass:this._hass,language:this.localeLanguage??'en'});}
+ render(snapshot){this.unit=snapshot.unit;return renderUnit(this.unit,{hass:this._hass,language:this.localeLanguage??'en',pstContext:contextFor(this)});}
  getCardSize(){return this.unit?.unit_size??1;}
 }
 if(!customElements.get('rackcardstudio-unit'))customElements.define('rackcardstudio-unit',RackCardStudioUnit);
