@@ -27,3 +27,4 @@ jobs:
       - run: python tests/unit_rack_browser.py
       - run: python tests/localization_browser.py
       - run: python tests/distribution_browser.py
+      - run: python tests/hybrid_browser.py
