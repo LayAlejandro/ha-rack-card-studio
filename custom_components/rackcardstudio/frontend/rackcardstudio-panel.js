@@ -1,5 +1,5 @@
 import './rackcardstudio-translations.js';
-// RackCardStudio Panel Card v0.9.5. YAML registry definitions only.
+// RackCardStudio Panel Card v0.9.7. YAML registry definitions only.
 import { registryClient, contrastColor } from './rackcardstudio-registry.js';
 import {contextFor,releasePST,watchPST,resolved,mountPanel,scopedCSS,wireActions} from './pst-controls.js';
 import { RackCardStudioIcons } from './rackcardstudio-icons.js';

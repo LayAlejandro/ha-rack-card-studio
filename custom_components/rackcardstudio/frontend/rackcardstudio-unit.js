@@ -1,5 +1,5 @@
 import './rackcardstudio-translations.js';
-// RackCardStudio Unit Card v0.9.5. Fixed-size equipment composition.
+// RackCardStudio Unit Card v0.9.7. Fixed-size equipment composition.
 import { registryClient, contrastColor } from './rackcardstudio-registry.js';
 import { RackCardStudioIcons } from './rackcardstudio-icons.js';
 import './ethernet-port-popup.js';

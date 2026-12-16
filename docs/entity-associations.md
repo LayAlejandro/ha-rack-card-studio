@@ -6,7 +6,7 @@ All live associations are optional. You can build a complete graphical rack befo
 
 ## 1. Find your entities
 
-Install and activate RackCardStudio following [installation](installation.md). Make sure the integrations that supply your equipment's data are already configured. In **Tools → States**, find the entities you want to display and check their current states, attributes and units. Copy their exact entity IDs, not their friendly names.
+Install and activate RackCardStudio following [installation](installation.md). Make sure the integrations that supply your equipment's data are already configured. In **Settings → Tools → States**, find the entities you want to display and check their current states, attributes and units. Copy their exact entity IDs, not their friendly names.
 
 | Equipment | Examples of information to supply |
 |---|---|
@@ -17,7 +17,7 @@ Install and activate RackCardStudio following [installation](installation.md). M
 
 For live information, use active Ethernet Port Definitions, Table Panels or Card Panels. Passive connector descriptions and Media Panels do not provide live entity bindings. Units and Racks assemble Clusters containing Panels; their layout does not need duplicate entity assignments.
 
-The examples below use illustrative entity IDs. Replace them with your own. Run each action in **Tools → Actions**, using YAML mode, as an HA administrator. Enable the response option if offered, and use the IDs returned in `results`. For each new mutation use a unique `request_id`; use the same ID and identical input only when retrying that operation.
+The examples below use illustrative entity IDs. Replace them with your own. Run each action in **Settings → Tools → Actions**, using YAML mode, as an HA administrator. Enable the response option if offered, and use the IDs returned in `results`. For each new mutation use a unique `request_id`; use the same ID and identical input only when retrying that operation.
 
 ## 2. Bind live Ethernet port readings
 
@@ -208,7 +208,7 @@ An update preserves omitted top-level properties, but replaces each supplied map
 
 ## 7. Check the result
 
-- Verify the source state, attribute and units in **Tools → States**. A missing or unavailable entity cannot provide a live reading.
+- Verify the source state, attribute and units in **Settings → Tools → States**. A missing or unavailable entity cannot provide a live reading.
 - Verify the registry ID and association keys. Use the exact documented keys and entity IDs, and make sure the intended Cluster or Panel is referenced by the dashboard.
 - If a port's popup shows data but the graphics do not indicate the expected status, check the recognized values and `status_maps`. A bare numeric negotiated speed is interpreted as Mbps by the speed-color model.
 - If a Table Panel color is unexpected, compare the actual value with the binding's exact color-map keys.

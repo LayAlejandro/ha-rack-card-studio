@@ -1,12 +1,12 @@
 # User guide
 
-Applicable version: RackCardStudio 0.9.5.
+Applicable version: RackCardStudio 0.9.7.
 
 RackCardStudio separates equipment appearance from the source of its live information. Define components once in the registry, then display them in a Home Assistant dashboard using their assigned IDs. A Rack contains Units, a Unit contains Clusters, and Clusters can contain Panels, including nested Panels. Ethernet Port Definitions supply the data and behavior for active ports.
 
 ## 1. Prepare Home Assistant
 
-Install and activate RackCardStudio following [installation](installation.md). Use an administrator account to manage definitions. Open **Tools → Actions** and use YAML mode to run the examples. Enable the response option where offered to obtain the IDs of created components.
+Install and activate RackCardStudio following [installation](installation.md). Use an administrator account to manage definitions. Open **Settings → Tools → Actions** and use YAML mode to run the examples. Enable the response option where offered to obtain the IDs of created components.
 
 Use a new `request_id` for each new mutation. To retry an identical operation, reuse its original token. See [registry operations](technical/registry-operations.md).
 

@@ -1,2 +1,2 @@
-// RackCardStudio 0.9.5: one entry point for all cards.
+// RackCardStudio 0.9.7: one entry point for all cards.
 import './rackcardstudio-rack.js';

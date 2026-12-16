@@ -779,8 +779,14 @@
     "step": {
       "user": {
         "title": "RackCardStudio",
-        "description": "RackCardStudio maakt grafische weergaven van apparatuur en racks met je Home Assistant-entiteiten. Selecteer Verzenden om de integratie te activeren. Er is geen verdere configuratie nodig."
+        "description": "RackCardStudio maakt grafische weergaven van apparatuur en racks met je Home Assistant-entiteiten. Selecteer Verzenden om de integratie te activeren. Er is geen verdere configuratie nodig. Open na de configuratie Instellingen > Hulpmiddelen > Acties om componentdefinities te maken en voeg RackCardStudio-kaarten toe aan een dashboard."
       }
+    },
+    "abort": {
+      "already_configured": "RackCardStudio is al geconfigureerd."
+    },
+    "create_entry": {
+      "default": "RackCardStudio is klaar. Gebruik Instellingen > Hulpmiddelen > Acties om componentdefinities te maken en voeg RackCardStudio-kaarten toe aan een dashboard. Raadpleeg de gebruikershandleiding."
     }
   }
 }

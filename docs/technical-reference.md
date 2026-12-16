@@ -1,11 +1,12 @@
 # Technical reference
 
-Applicable version: RackCardStudio 0.9.5. Requires Home Assistant 2026.12 or later.
+Applicable version: RackCardStudio 0.9.7. Requires Home Assistant 2026.12 or later.
 
 This reference describes the supported configuration interfaces, values, validation and observable behavior. Start with the registry interfaces and dimensional standards, then consult the relevant component specification. The [user guide](user-guide.md) provides practical instructions; the [AI reference](ai-reference.md) represents the same functional specification in structured form.
 
 ## General specification
 
+- [Installation and configuration](installation.md) — setup, instance limits, update mechanism, polling preference and resource management.
 - [Registry operations](technical/registry-operations.md) — actions, inputs, outputs, queries, edits and permissions.
 - [Identifiers](technical/identifiers.md) — canonical component identities and type codes.
 - [Validation](technical/validation.md) — common names, text and input rules.

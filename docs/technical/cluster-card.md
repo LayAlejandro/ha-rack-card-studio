@@ -4,7 +4,7 @@ A Cluster Card represents an independent physical group of ports or positioned P
 
 ## Create and display
 
-Open Home Assistant **Tools → Actions**. Create a cluster using the registry action below, or import the four [example definitions](../../examples/cluster-registry.yaml).
+Open Home Assistant **Settings → Tools → Actions**. Create a cluster using the registry action below, or import the four [example definitions](../../examples/cluster-registry.yaml).
 
 ```yaml
 action: rackcardstudio.create

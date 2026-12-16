@@ -779,8 +779,14 @@
     "step": {
       "user": {
         "title": "RackCardStudio",
-        "description": "RackCardStudio 使用 Home Assistant 实体创建设备和机架的图形化布局。选择提交以启用集成，无需额外配置。"
+        "description": "RackCardStudio 使用 Home Assistant 实体创建设备和机架的图形化布局。选择提交以启用集成，无需额外配置。 设置完成后，打开设置 > 工具 > 操作以创建组件定义，然后将 RackCardStudio 卡片添加到仪表板。"
       }
+    },
+    "abort": {
+      "already_configured": "RackCardStudio 已配置。"
+    },
+    "create_entry": {
+      "default": "RackCardStudio 已就绪。使用设置 > 工具 > 操作创建组件定义，并将 RackCardStudio 卡片添加到仪表板。请参阅用户指南。"
     }
   }
 }

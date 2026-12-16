@@ -4,7 +4,7 @@
 
 Base URL: https://raw.githubusercontent.com/LayAlejandro/ha-rack-card-studio/main/
 
-Applicable version: 0.9.5. Requires Home Assistant 2026.12 or later. Registry management requires an administrator. The AI reference is the self-contained structured specification for supported product usage; the human-readable technical reference organizes the same functional specification by component. Use exact documented interfaces and actual installation entity IDs.
+Applicable version: 0.9.7. Requires Home Assistant 2026.12 or later. Registry management requires an administrator. The AI reference is the self-contained structured specification for supported product usage; the human-readable technical reference organizes the same functional specification by component. Use exact documented interfaces and actual installation entity IDs.
 
 ## Functional references
 

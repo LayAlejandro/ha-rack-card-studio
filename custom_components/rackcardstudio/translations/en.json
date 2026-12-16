@@ -779,8 +779,14 @@
     "step": {
       "user": {
         "title": "RackCardStudio",
-        "description": "RackCardStudio creates graphical equipment and rack layouts using your Home Assistant entities. Select Submit to activate the integration. No additional configuration is required."
+        "description": "RackCardStudio creates graphical equipment and rack layouts using your Home Assistant entities. Select Submit to activate the integration. No additional configuration is required. After setup, open Settings > Tools > Actions to create component definitions, then add RackCardStudio cards to a dashboard."
       }
+    },
+    "abort": {
+      "already_configured": "RackCardStudio is already configured."
+    },
+    "create_entry": {
+      "default": "RackCardStudio is ready. Use Settings > Tools > Actions to create component definitions and add RackCardStudio cards to a dashboard. See the user guide for instructions."
     }
   }
 }

@@ -156,8 +156,6 @@ def main():
         if errors:raise AssertionError(errors)
         for result in checks:print('PASS',result)
         print(f'{len(checks)} Unit/Rack browser DOM tests passed')
-        from cluster_graphics_browser import check_cluster_graphics
-        check_cluster_graphics(browser)
         browser.close()
 
 

@@ -2,7 +2,7 @@
 
 A Panel is a reusable, freely dimensioned content container. It can be displayed standalone, placed in a Cluster or nested in another Panel. Its own CSS and contents determine appearance; there is no built-in perimeter or U height. A Panel may have [actions](panel-actions.md) and can act as a button, switch or selector without a special button graphic.
 
-Create through Tools → Actions using `category: panels`, `type: table`, `card`, `media` or `custom`, and a `record`. The registry allocates `panel_id`. A standalone dashboard card uses `type: custom:rackcardstudio-panel` and `panel_id: panel_table_1` (substitute actual ID).
+Create through Settings → Tools → Actions using `category: panels`, `type: table`, `card`, `media` or `custom`, and a `record`. The registry allocates `panel_id`. A standalone dashboard card uses `type: custom:rackcardstudio-panel` and `panel_id: panel_table_1` (substitute actual ID).
 
 | Property | Meaning |
 |---|---|

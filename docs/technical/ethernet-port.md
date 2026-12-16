@@ -35,7 +35,7 @@ The two built-ins are read-only definitions and have no sensor associations or c
 
 ## Create and query
 
-Enable the integration following [installation](../installation.md). Open **Tools → Actions**, use the YAML input, and run:
+Enable the integration following [installation](../installation.md). Open **Settings → Tools → Actions**, use the YAML input, and run:
 
 ```yaml
 action: rackcardstudio.create

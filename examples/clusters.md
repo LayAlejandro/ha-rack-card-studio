@@ -6,7 +6,7 @@ The table above a two-row RJ45 cluster shows numbers, link indicators and arrows
 
 ![External information area layouts](media/cluster-information-areas.png)
 
-The indicator colors in this example are simulated. Import [external-information registry examples](cluster-information-areas.yaml) using Tools → Actions in YAML mode. For the image example, copy [the example strip](media/cluster-label-strip.svg) to `/config/www/cluster-label-strip.svg`. Use the returned component IDs in the dashboard with `type: custom:rackcardstudio-cluster` and `cluster_id: <returned ID>`.
+The indicator colors in this example are simulated. Import [external-information registry examples](cluster-information-areas.yaml) using Settings → Tools → Actions in YAML mode. For the image example, copy [the example strip](media/cluster-label-strip.svg) to `/config/www/cluster-label-strip.svg`. Use the returned component IDs in the dashboard with `type: custom:rackcardstudio-cluster` and `cluster_id: <returned ID>`.
 
 ## Conventional arrangements
 

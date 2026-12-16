@@ -1,7 +1,7 @@
 # RackCardStudio — AI functional reference
 
 - Product: RackCardStudio.
-- Applicable version: 0.9.5.
+- Applicable version: 0.9.7.
 - Environment: Home Assistant 2026.12 or later.
 - Purpose: Construct and use supported RackCardStudio definitions, dashboard configurations, actions and equipment layouts. RackCardStudio represents equipment and displays Home Assistant entity values.
 - Interface boundary: Use only documented actions, fields, types and values. Do not infer an interface from similar products. This reference is independent of AI provider or model.
@@ -15,11 +15,38 @@
 
 ### Install and activate
 
-- Install RackCardStudio through **Settings → Marketplace**. If RackCardStudio is not listed in the catalog, use **Add from link** with `https://github.com/LayAlejandro/ha-rack-card-studio` while the repository is public. Restart if HA requests it, then add **RackCardStudio** under **Settings → Devices & services → Add integration**. Confirm the setup form. One instance per HA installation is supported; no credentials, external account or language setting is needed.
-
-- The integration’s packaged light and dark brand images are available after installation; the pre-installation catalog icon depends on catalog inclusion.
-
-- For manual installation, copy the supplied `custom_components/rackcardstudio/` folder into `/config/custom_components/`, restart HA, and add the integration as described above. Do not add `rackcardstudio:` to `configuration.yaml`.
+- Marketplace installation:
+  - Required user role: Administrator.
+  - Location: Settings → Marketplace.
+  - Prerequisite: Accept the Marketplace warning if prompted.
+  - Catalog entry: RackCardStudio.
+  - Sequence:
+    1. Search for RackCardStudio and open its catalog entry.
+    2. Select Install, review the version and confirm installation.
+    3. Restart Home Assistant if requested.
+    4. Complete integration setup when it opens, or open Settings → Devices & services → Add integration and select RackCardStudio.
+- Integration configuration:
+  - Location: Settings → Devices & services.
+  - Entry count: One per Home Assistant installation.
+  - User inputs: None; confirmation only.
+  - Credentials and external account: Not required by RackCardStudio.
+  - Duplicate entry: Rejected; the existing entry is retained.
+  - Successful setup:
+    - Registry actions become available.
+    - Dashboard resources are registered as described below.
+    - Next step: Settings → Tools → Actions to create definitions; add RackCardStudio cards to a dashboard.
+  - Update mechanism:
+    - Existing Home Assistant entity states, registry action requests and registry change events.
+    - Periodic equipment polling: None.
+    - Polling preference:
+      - Location: Integration System options.
+      - Default on entry creation: Disabled.
+      - User changes: Retained across reloads and restarts.
+      - Effect of enabling: Does not create a RackCardStudio equipment polling mechanism.
+- Manual installation:
+  - Copy the supplied `custom_components/rackcardstudio/` folder into `/config/custom_components/`.
+  - Restart Home Assistant and complete integration configuration as above.
+  - YAML integration setup: Unsupported; do not add `rackcardstudio:` to `configuration.yaml`.
 
 ### Dashboard resources
 
@@ -39,8 +66,11 @@ lovelace:
 
 ### Updates and removal
 
-- Update the integration through Marketplace (or replace its whole integration directory for a manual installation), restart HA, and refresh the browser or Companion App. The versioned resource URL changes on release; YAML-managed installations retain their stable loader URL. The registry remains at `/config/rackcardstudio_registry.json`, outside the integration directory. Back it up with your HA configuration.
+- Install available updates under Settings → Updates (or replace the whole integration directory for a manual installation), restart HA, and refresh the browser or Companion App. The versioned resource URL changes on release; YAML-managed installations retain their stable loader URL. The registry remains at `/config/rackcardstudio_registry.json`, outside the integration directory. Back it up with your HA configuration.
 
+- Uninstallation:
+  - Remove the integration in Settings → Devices & services.
+  - Uninstall the repository from Marketplace and restart HA.
 - Removing the config entry deactivates registry actions and removes RackCardStudio's storage-managed dashboard resource; YAML-managed installations must remove the resource entry manually. A restart clears previously registered static routes and loaded browser modules. User equipment definitions are retained. Removing the software does not delete your registry.
 
 ### Access and display
@@ -258,7 +288,7 @@ description: |-
 
 ### Actions in Home Assistant
 
-- The integration domain is `rackcardstudio`. The actions are accessible through **Tools → Actions**. Administrators can use these actions to manage definitions. A new successful mutation publishes a `rackcardstudio_registry_changed` event with the committed `revision`.
+- The integration domain is `rackcardstudio`. The actions are accessible through **Settings → Tools → Actions**. Administrators can use these actions to manage definitions. A new successful mutation publishes a `rackcardstudio_registry_changed` event with the committed `revision`.
 
 - Activate RackCardStudio through Settings → Devices & services → Add integration after installing it. See installation. The integration stores data at `/config/rackcardstudio_registry.json`. Ordinary registry operations require no restart.
 
@@ -608,7 +638,7 @@ data:
 
 ### Create and query
 
-- Enable the integration following installation. Open **Tools → Actions**, use the YAML input, and run:
+- Enable the integration following installation. Open **Settings → Tools → Actions**, use the YAML input, and run:
 
 ```yaml
 action: rackcardstudio.create
@@ -1632,7 +1662,7 @@ zone_overrides:
 
 ### Create and display
 
-- Open Home Assistant **Tools → Actions**. Create a cluster using the registry action below, or import the four example definitions.
+- Open Home Assistant **Settings → Tools → Actions**. Create a cluster using the registry action below, or import the four example definitions.
 
 ```yaml
 action: rackcardstudio.create
@@ -2381,7 +2411,7 @@ data:
 
 - A Panel is a reusable, freely dimensioned content container. It can be displayed standalone, placed in a Cluster or nested in another Panel. Its own CSS and contents determine appearance; there is no built-in perimeter or U height. A Panel may have actions and can act as a button, switch or selector without a special button graphic.
 
-- Create through Tools → Actions using `category: panels`, `type: table`, `card`, `media` or `custom`, and a `record`. The registry allocates `panel_id`. A standalone dashboard card uses `type: custom:rackcardstudio-panel` and `panel_id: panel_table_1` (substitute actual ID).
+- Create through Settings → Tools → Actions using `category: panels`, `type: table`, `card`, `media` or `custom`, and a `record`. The registry allocates `panel_id`. A standalone dashboard card uses `type: custom:rackcardstudio-panel` and `panel_id: panel_table_1` (substitute actual ID).
 
 - Property: `panel_name`
   - Meaning: Unique 3–32 character name
@@ -4123,7 +4153,7 @@ export default ({panel}) => {
 
 ## Backup and export
 
-- Use Tools → Actions. `rackcardstudio.backup` takes an optional `id`; omitting it backs up all registry definitions. Panel, Cluster, Unit and Rack backups include their dependency definitions, original IDs and entity associations. Save the returned `yaml` locally. Restore it using `rackcardstudio.restore_backup` with a fresh `request_id` and `yaml` or `items`. Restore preserves IDs and rejects conflicts atomically; a standalone child backup does not pull in its owning Unit. Parent ownership is derived. A full backup contains all placements. These are definition backups; separately back up local asset/script files, Home Assistant and its storage. Do not share full backups containing private information.
+- Use Settings → Tools → Actions. `rackcardstudio.backup` takes an optional `id`; omitting it backs up all registry definitions. Panel, Cluster, Unit and Rack backups include their dependency definitions, original IDs and entity associations. Save the returned `yaml` locally. Restore it using `rackcardstudio.restore_backup` with a fresh `request_id` and `yaml` or `items`. Restore preserves IDs and rejects conflicts atomically; a standalone child backup does not pull in its owning Unit. Parent ownership is derived. A full backup contains all placements. These are definition backups; separately back up local asset/script files, Home Assistant and its storage. Do not share full backups containing private information.
 
 - `rackcardstudio.export_component` requires a Panel, Cluster or Unit `id` and returns portable YAML with dependency aliases. `rackcardstudio.import_component` imports that closed bundle and allocates new local IDs. Rack portable export is not supported. `export_unit` / `import_unit` are Unit-specific operations. Portable exports remove structured entity associations, private names and descriptions, VLANs and local identities; authored markup, CSS, scripts and media references are retained because they are part of the layout. **Review every file and all free text before sharing.** The response includes `review_required: true`; automatic removal of all private data from arbitrary authored content is impossible. Check scripts and embedded card configurations before importing.
 
@@ -4254,7 +4284,7 @@ data:
 - Identifiers: Replace the illustrative request token for a new operation.
 
 ```yaml
-# Import through Tools > Actions. IDs are allocated by the registry.
+# Import through Settings > Tools > Actions. IDs are allocated by the registry.
 action: rackcardstudio.import
 data:
   request_id: example-custom-layout-01

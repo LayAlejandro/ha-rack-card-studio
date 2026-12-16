@@ -4,7 +4,7 @@ RackCardStudio uses one registry for definitions. YAML is an input and export fo
 
 ## Actions in Home Assistant
 
-The integration domain is `rackcardstudio`. The actions are accessible through **Tools → Actions**. Administrators can use these actions to manage definitions. A new successful mutation publishes a `rackcardstudio_registry_changed` event with the committed `revision`.
+The integration domain is `rackcardstudio`. The actions are accessible through **Settings → Tools → Actions**. Administrators can use these actions to manage definitions. A new successful mutation publishes a `rackcardstudio_registry_changed` event with the committed `revision`.
 
 Activate RackCardStudio through Settings → Devices & services → Add integration after installing it. See [installation](../installation.md). The integration stores data at `/config/rackcardstudio_registry.json`. Ordinary registry operations require no restart.
 

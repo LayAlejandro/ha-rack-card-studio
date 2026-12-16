@@ -779,8 +779,14 @@
     "step": {
       "user": {
         "title": "RackCardStudio",
-        "description": "O RackCardStudio permite criar representações gráficas de equipamentos e racks com as entidades do Home Assistant. Selecione Enviar para ativar a integração. Não é necessária configuração adicional."
+        "description": "O RackCardStudio permite criar representações gráficas de equipamentos e racks com as entidades do Home Assistant. Selecione Enviar para ativar a integração. Não é necessária configuração adicional. Após a configuração, abra Configurações > Ferramentas > Ações para criar definições de componentes e adicione cartões RackCardStudio a um painel."
       }
+    },
+    "abort": {
+      "already_configured": "O RackCardStudio já está configurado."
+    },
+    "create_entry": {
+      "default": "O RackCardStudio está pronto. Use Configurações > Ferramentas > Ações para criar definições de componentes e adicione cartões RackCardStudio a um painel. Consulte o guia do usuário."
     }
   }
 }

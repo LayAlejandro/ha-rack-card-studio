@@ -779,8 +779,14 @@
     "step": {
       "user": {
         "title": "RackCardStudio",
-        "description": "RackCardStudio umożliwia tworzenie graficznych widoków urządzeń i szaf rack za pomocą encji Home Assistant. Wybierz Zatwierdź, aby aktywować integrację. Dodatkowa konfiguracja nie jest wymagana."
+        "description": "RackCardStudio umożliwia tworzenie graficznych widoków urządzeń i szaf rack za pomocą encji Home Assistant. Wybierz Zatwierdź, aby aktywować integrację. Dodatkowa konfiguracja nie jest wymagana. Po konfiguracji otwórz Ustawienia > Narzędzia > Akcje, aby utworzyć definicje komponentów, a następnie dodaj karty RackCardStudio do pulpitu."
       }
+    },
+    "abort": {
+      "already_configured": "RackCardStudio jest już skonfigurowany."
+    },
+    "create_entry": {
+      "default": "RackCardStudio jest gotowy. Użyj Ustawienia > Narzędzia > Akcje, aby utworzyć definicje komponentów i dodaj karty RackCardStudio do pulpitu. Zobacz instrukcję użytkownika."
     }
   }
 }

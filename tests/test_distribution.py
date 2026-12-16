@@ -100,26 +100,40 @@ class Distribution(unittest.IsolatedAsyncioTestCase):
         for tag in ['es-MX','es-ES','pt-BR','zh-Hans','es-419']:
             self.assertTrue((FRONTEND.parent/'translations'/f'{tag}.json').exists())
     async def test_config_flow_confirmation(self):
-        """The flow has no credentials or installation-wide language selection."""
+        """Exercise the native-flow contract without requiring a Core installation."""
         import importlib
+        from unittest.mock import Mock
         class Flow:
             def __init_subclass__(cls, domain=None, **kwargs):
                 super().__init_subclass__(**kwargs)
                 cls.domain=domain
             def async_show_form(self, **kwargs): return {'type':'form',**kwargs}
             def async_create_entry(self, **kwargs): return {'type':'create_entry',**kwargs}
+            def async_abort(self, **kwargs): return {'type':'abort',**kwargs}
         for catalog in (FRONTEND.parent/'translations').glob('*.json'):
-            description=json.loads(catalog.read_text())['config']['step']['user']['description']
-            self.assertTrue(description.strip(),catalog.name)
+            config=json.loads(catalog.read_text())['config']
+            for text in (config['step']['user']['description'], config['abort']['already_configured'], config['create_entry']['default']):
+                self.assertTrue(text.strip(),catalog.name)
         mock=types.SimpleNamespace(config_entries=types.SimpleNamespace(ConfigFlow=Flow))
         name='custom_components.rackcardstudio.config_flow'
         with patch.dict(sys.modules,{'homeassistant':mock}):
             module=importlib.import_module(name)
             try:
                 flow=module.RackCardStudioConfigFlow()
+                entries=Mock(); entries.async_entries.return_value=[]
+                flow.hass=types.SimpleNamespace(config_entries=entries)
                 self.assertEqual(flow.domain,'rackcardstudio')
                 self.assertEqual(await flow.async_step_user(),{'type':'form','step_id':'user'})
-                self.assertEqual(await flow.async_step_user({}),{'type':'create_entry','title':'RackCardStudio','data':{}})
+                self.assertEqual(await flow.async_step_user({}),{'type':'create_entry','title':'RackCardStudio','data':{},'description':'default'})
+                entries.async_entries.assert_called_with('rackcardstudio')
+                entries.async_update_entry.assert_not_called()
+                entry=object(); result={'result':entry}
+                self.assertIs(await flow.async_on_create_entry(result),result)
+                entries.async_update_entry.assert_called_once_with(entry,pref_disable_polling=True)
+                entries.async_entries.return_value=[entry]
+                for data in (None,{}):
+                    self.assertEqual(await flow.async_step_user(data),{'type':'abort','reason':'already_configured'})
+                entries.async_update_entry.assert_called_once()
             finally:
                 sys.modules.pop(name,None)
 

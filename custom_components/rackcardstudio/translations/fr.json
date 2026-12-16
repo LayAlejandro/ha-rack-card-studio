@@ -779,8 +779,14 @@
     "step": {
       "user": {
         "title": "RackCardStudio",
-        "description": "RackCardStudio permet de créer des représentations graphiques des équipements et des baies à partir de vos entités Home Assistant. Sélectionnez Valider pour activer l’intégration. Aucune configuration supplémentaire n’est requise."
+        "description": "RackCardStudio permet de créer des représentations graphiques des équipements et des baies à partir de vos entités Home Assistant. Sélectionnez Valider pour activer l’intégration. Aucune configuration supplémentaire n’est requise. Après la configuration, ouvrez Paramètres > Outils > Actions pour créer les définitions des composants, puis ajoutez des cartes RackCardStudio à un tableau de bord."
       }
+    },
+    "abort": {
+      "already_configured": "RackCardStudio est déjà configuré."
+    },
+    "create_entry": {
+      "default": "RackCardStudio est prêt. Utilisez Paramètres > Outils > Actions pour créer les définitions des composants et ajoutez des cartes RackCardStudio à un tableau de bord. Consultez le guide utilisateur."
     }
   }
 }
