@@ -762,6 +762,9 @@
     },
     "registry_rack_placement_requires_ears": {
       "message": "Для размещения блока {p1} в стойке необходимы видимые или невидимые монтажные крепления."
+    },
+    "registry_validation_detail": {
+      "message": "Недопустимый запрос к реестру. Проверьте указанную конфигурацию: {detail}"
     }
   },
   "selector": {

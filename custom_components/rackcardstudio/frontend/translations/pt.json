@@ -362,5 +362,9 @@
   "Invalid zone": "Zona inválida",
   "Port Graphic": "Gráfico da porta",
   "Integrated Indicators": "Indicadores integrados",
-  "Without Indicators": "Sem indicadores"
+  "Without Indicators": "Sem indicadores",
+  "Reserved number rows exceed Cluster height": "As linhas de numeração reservadas excedem a altura do cluster",
+  "Reserved number rows overlap a Panel placement": "As linhas de numeração reservadas sobrepõem-se a um painel",
+  "Reserved number rows require existing Console rows": "As linhas de numeração reservadas requerem linhas de consola existentes",
+  "Reserved number rows must contain unique row numbers 1 or 2": "As linhas de numeração reservadas devem conter os números de linha 1 ou 2 sem repetições"
 }

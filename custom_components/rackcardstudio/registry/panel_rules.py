@@ -33,7 +33,7 @@ def validate_media(component):
 
 
 def normalize(record, type_code, common):
-    from .layout_rules import validate_css, normalize_actions, GRAPHICS
+    from .layout_rules import validate_css, normalize_actions, GRAPHICS, GRAPHIC_COLORS
     validate_css(record)
     normalize_actions(record)
     if record['background_color'] != 'transparent':
@@ -41,6 +41,20 @@ def normalize(record, type_code, common):
     for component in record['components']:
         kind = component.get('kind',type_code)
         component.setdefault('x',0); component.setdefault('y',0)
+        common_fields={'kind','x','y','width','height','background_color','border_color','opacity','visible','color'}
+        kind_fields={
+            'table':{'html','bindings','css'}, 'card':{'config'},
+            'media':{'source','media_type','fit','horizontal_alignment','vertical_alignment','alt','autoplay','loop','muted','controls'},
+            'graphic':{'icon','colors'}, 'indicator':{'icon','entity','colors'},
+            'text':{'entity','text'}, 'port':{'port_id','port_number','orientation','graphic_style'},
+        }
+        for field in component:
+            match=re.fullmatch(r'alternate_state_([a-z0-9]+)_([a-z0-9]+)_([a-z0-9]+)_(.+)',field)
+            require((match[4] if match else field) in common_fields | kind_fields[kind],f'Invalid {kind} component property: {field}')
+        if kind=='graphic':
+            for field,colors in component.items():
+                if field=='colors' or field.startswith('alternate_state_') and field.endswith('_colors'):
+                    require(all(key in GRAPHIC_COLORS.get(component.get('icon','').removeprefix('rackcardstudio:'),[]) for key in colors),'Graphic colors require CSS variables supported by the selected graphic')
         alternate_sources = [value for key,value in component.items()
                              if key.startswith('alternate_state_') and key.endswith('_source')]
         require(not alternate_sources or (kind == 'media' and component.get('media_type','image') == 'image'),
@@ -48,6 +62,7 @@ def normalize(record, type_code, common):
         if kind in ('graphic','indicator'):
             icon=component.get('icon','').removeprefix('rackcardstudio:')
             require(icon in GRAPHICS, 'Unknown standardized graphic')
+            require(kind != 'indicator' or icon.startswith('generic-status-'), 'Indicator requires a standardized status indicator')
             w,h=GRAPHICS[icon]
             require(component.get('width',w)==w and component.get('height',h)==h, 'Standardized graphics must keep native dimensions')
             component.update(width=w,height=h)
@@ -75,11 +90,14 @@ def normalize(record, type_code, common):
             require('source' in component,'Media requires a source');validate_media(component)
             for value in alternate_sources:validate_media({**component,'source':value})
 
-    if type_code != 'custom' and not record.get('css') and not record.get('css_file'):
+    if not record.get('css') and not record.get('css_file'):
         for i,c in enumerate(record['components']):
             require(not any(overlaps(c,other) for other in record['components'][:i]), 'Overlapping predefined Panel components')
 
 def prepare_edit(old, record, supplied, old_type, new_type, operation, confirmed, rule):
+    if operation == 'update' and isinstance(supplied.get('actions'),list) and 'default_action_id' not in supplied:
+        if record.get('default_action_id') not in {a.get('id') for a in record['actions'] if isinstance(a,dict)}:
+            record.pop('default_action_id',None)
     if old_type != new_type:
         require(confirmed, message('registry_panel_type_change_requires_confirm_destructive_true'))
         require('components' in supplied, message('registry_panel_type_change_requires_replacement_components'))
@@ -91,10 +109,6 @@ def prepare_edit(old, record, supplied, old_type, new_type, operation, confirmed
 def view(state, common, identifier, can_read):
     from .catalog import lookup
     panel = deepcopy(lookup(state, common, identifier))
-    for component in panel['components']:
-        if 'bindings' in component:
-            component['bindings'] = {key: binding for key, binding in component['bindings'].items()
-                                     if can_read(binding['entity'].split(':', 1)[0])}
     # Embedded HA cards use HA's user-scoped hass object and service permissions.
     # All literal panel content and embedded card configurations are display metadata.
     from .layout_rules import filter_entities
@@ -102,6 +116,5 @@ def view(state, common, identifier, can_read):
     for component in panel['components']:
         if component.get('port_id'):
             definition=filter_entities(deepcopy(lookup(state, common, component['port_id'])), can_read)
-            definition['status_maps']={k:v for k,v in definition.get('status_maps',{}).items() if k in definition.get('entities',{})}
             definitions.append(definition)
     return {'revision': state['revision'], 'panel': filter_entities(panel, can_read), 'definitions': definitions}

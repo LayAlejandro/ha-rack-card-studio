@@ -31,7 +31,7 @@ Create and update operations accept the supported categories and type codes. Eac
 | Field | Required | Default | Accepted values |
 | --- | --- | --- | --- |
 | `request_id` | Yes | None | 1–128 ASCII letters (`A–Z`, `a–z`), digits (`0–9`), underscores (`_`) and hyphens (`-`). A fresh UUID or another unique token is suitable. |
-| `items` | One of `items` or `yaml` | None | List containing 1–1000 operation items. |
+| `items` | One of `items` or `yaml` | None | List containing 1–1000 operation items, except `restore_backup` (nonempty list within the size limit). |
 | `yaml` | One of `items` or `yaml` | None | Raw YAML text containing the same list of operation items. |
 | `expected_revision` | No | Omitted | Null or an integer from 0 upward; null or omission disables the revision check. A supplied integer must match the current revision for a new request. |
 
@@ -76,7 +76,7 @@ A bulk `import` uses the same `items` format. The engine first allocates all IDs
 | `record` | Yes | None | Component properties, excluding the ID field. |
 | `confirm_destructive` | No | `false` | `true`, `false`; `true` is accepted for cluster structural changes and panel, Unit and Rack type changes or component/placement removals requiring explicit confirmation. |
 
-`update` preserves omitted top-level properties. A supplied mapping or list replaces that whole property's value; include every entry you intend to retain in that property. `replace` applies the supplied definition and schema defaults to omitted optional fields. Required properties must be supplied for replacement.
+`update` preserves omitted top-level properties. When a Panel action list changes, an omitted default action ID is retained if still valid, otherwise selected from the first remaining action or removed when the list is empty. An explicitly supplied invalid default is rejected. A supplied mapping or list replaces that whole property's value; include every entry you intend to retain in that property. `replace` applies the supplied definition and schema defaults to omitted optional fields. Required properties must be supplied for replacement.
 
 ```yaml
 action: rackcardstudio.update
@@ -102,7 +102,7 @@ IDs above are examples; use IDs returned by the registry. A type change retains 
 
 ## Delete
 
-Each item contains only `id`, an existing custom component ID. Built-in generic components cannot be deleted, updated or replaced. Deleting a referenced component is rejected if a reference remains at the end of the batch. Multiple related definitions can be deleted together; no automatic cascade is performed. Deleted committed numbers are never reused.
+Each item contains only `id`, an existing custom component ID. Built-in generic components cannot be deleted, updated or replaced. Deleting a referenced component is rejected if a reference remains at the end of the batch. Multiple related definitions can be deleted together; no automatic cascade is performed. Ordinary allocation never reuses deleted committed numbers; explicit `restore_backup` can recover an absent original identity.
 
 ```yaml
 action: rackcardstudio.delete

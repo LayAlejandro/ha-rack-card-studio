@@ -197,20 +197,6 @@ def view(state, common, identifier, can_read):
     if cluster['cluster_type'] == 'swi':
         for port_id in dict.fromkeys(port['port_id'] for port in cluster['ports'].values()):
             definition = deepcopy(lookup(state, common, port_id))
-            if 'entities' in definition:
-                definition['entities'] = {key: value for key, value in definition['entities'].items()
-                                          if can_read(value.split(':', 1)[0])}
-                definition['status_maps'] = {key: value for key,value in definition.get('status_maps', {}).items()
-                                             if key in definition['entities']}
-            for override in definition.get('zone_overrides', {}).values():
-                for field in ('color_entity','percentage_entity','background_entity','alternate_color_entity'):
-                    if field in override and not can_read(override[field].split(':',1)[0]):
-                        del override[field]
-            for label in definition.get('pill_labels', {}).values():
-                if 'entity' in label and not can_read(label['entity'].split(':',1)[0]):
-                    del label['entity']
-            if 'fault_rules' in definition:
-                definition['fault_rules'] = [rule for rule in definition['fault_rules'] if can_read(rule['entity'].split(':',1)[0])]
             definitions.append(definition)
     unit = None
     if cluster['parent_unit_id'] is not None:

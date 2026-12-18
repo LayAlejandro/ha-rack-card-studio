@@ -3,6 +3,7 @@ from pathlib import Path
 import json, re
 from .validation import require
 GRAPHICS=json.loads(Path(__file__).with_name('graphic_dimensions.json').read_text())
+GRAPHIC_COLORS=json.loads(Path(__file__).with_name('graphic_colors.json').read_text())
 ALTERNATE_FIELDS={'entity','entities','color_entity','percentage_entity','background_entity','alternate_color_entity','text','color','colors','background_color','border_color','face_color','bg_color','ear_color','opacity','visible','outline','bg','default_colors','zone_overrides','pill_labels','blink_enabled','blink_timing','fallback_color','percentage','background','steps','alternate_steps','cycles','alternate_cycles','rate','alternate_color'}
 
 def graphic_size(kind, passive=False):
@@ -57,8 +58,13 @@ def resolve_layouts(state, schemas, explicit_parents=None):
         active.add(identifier);p=panels[identifier];w=h=0
         for c in p['components']:
             w=max(w,c['x']+c['width']);h=max(h,c['y']+c['height'])
+        rects=list(p['components'])
         for child in panel_placements(p):
             target=child['panel_id'];claim(target,identifier);cw,ch=panel_size(target);w=max(w,child['x']+cw);h=max(h,child['y']+ch)
+            rect={**child,'width':cw,'height':ch}
+            if not (p.get('css') or p.get('css_file')):
+                require(not any(overlaps(rect,other) for other in rects),'Overlapping Panel placements')
+            rects.append(rect)
         require(0<w<=1632 and 0<h<=672,'Panel requires content within the equipment size limits')
         p['layout_width'],p['layout_height']=w,h;active.remove(identifier);done[identifier]=(w,h);return w,h
     for identifier in panels:panel_size(identifier)
@@ -75,8 +81,13 @@ def resolve_layouts(state, schemas, explicit_parents=None):
         perimeter=10 if c.get('perimeter',True) else 0
         if perimeter:require(c['border_width']+c['padding_inside']+c['padding_outside']==5,'Cluster perimeter must total five pixels per side')
         w,h=content_dimensions(c)
+        rects=[{'x':0,'y':0,'width':w,'height':h}] if w and h else []
         for placement in panel_placements(c):
             target=placement['panel_id'];claim(target,cid);cw,ch=panel_size(target);w=max(w,placement['x']+cw);h=max(h,placement['y']+ch)
+            rect={**placement,'width':cw,'height':ch}
+            if not (c.get('css') or c.get('css_file')):
+                require(not any(overlaps(rect,other) for other in rects),'Overlapping Cluster Panel placements')
+            rects.append(rect)
         require(0<w+perimeter<=1632 and h+perimeter<=height,'Cluster content exceeds its U-height or maximum width')
         c['layout_width'],c['layout_height']=w+perimeter,height
     for uid,u in units.items():
@@ -87,15 +98,29 @@ def resolve_layouts(state, schemas, explicit_parents=None):
             require(not any(overlaps(rect,other) for other in rects),'Overlapping Cluster placements');rects.append(rect)
 
 def filter_entities(value,can_read):
-    """Filter direct/alternate entity references from registry views, not arbitrary HA card config."""
+    """Filter declared entity references without interpreting user-defined map keys."""
     if isinstance(value,list):return [filter_entities(v,can_read) for v in value]
     if not isinstance(value,dict):return value
     out={}
     for k,v in value.items():
-        if k=='config':out[k]=v;continue
-        if k=='fault_rules' and isinstance(v,list):out[k]=[filter_entities(a,can_read) for a in v if 'entity' in a and can_read(a['entity'].split(':',1)[0])];continue
-        if k=='entities' or k.endswith('_entities'):
-            if isinstance(v,dict):out[k]={n:e for n,e in v.items() if isinstance(e,str) and can_read(e.split(':',1)[0])};continue
-        if (k=='entity' or k.endswith('_entity')) and isinstance(v,str) and not can_read(v.split(':',1)[0]):continue
+        m=re.fullmatch(r'alternate_state_([a-z0-9]+)_([a-z0-9]+)_([a-z0-9]+)_(.+)',k)
+        field=m[4] if m else k
+        if field in ('config','colors','status_maps','default_colors'):
+            out[k]=v;continue
+        if field in ('bindings','ports','zone_overrides','pill_labels') and isinstance(v,dict):
+            out[k]={name:filter_entities(item,can_read) for name,item in v.items()}
+            if field=='bindings':
+                out[k]={name:item for name,item in out[k].items() if 'entity' in item or any(key.startswith('alternate_state_') and key.endswith('_entity') for key in item)}
+            continue
+        if field=='fault_rules' and isinstance(v,list):
+            out[k]=[filter_entities(a,can_read) for a in v if 'entity' in a and can_read(a['entity'].split(':',1)[0])];continue
+        if field=='entities' and isinstance(v,dict):
+            out[k]={n:e for n,e in v.items() if isinstance(e,str) and can_read(e.split(':',1)[0])};continue
+        if (field=='entity' or field.endswith('_entity')) and isinstance(v,str) and not can_read(v.split(':',1)[0]):continue
         out[k]=filter_entities(v,can_read)
+    if 'status_maps' in out:
+        roles=set(out.get('entities',{}))
+        for k,v in out.items():
+            if k.startswith('alternate_state_') and k.endswith('_entities'):roles.update(v)
+        out['status_maps']={k:v for k,v in out['status_maps'].items() if k in roles}
     return out

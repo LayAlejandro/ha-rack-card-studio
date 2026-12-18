@@ -762,6 +762,9 @@
     },
     "registry_rack_placement_requires_ears": {
       "message": "La unidad {p1} requiere orejas de montaje visibles o invisibles para instalarse en un rack."
+    },
+    "registry_validation_detail": {
+      "message": "La solicitud del registro no es válida. Revise la configuración proporcionada: {detail}"
     }
   },
   "selector": {

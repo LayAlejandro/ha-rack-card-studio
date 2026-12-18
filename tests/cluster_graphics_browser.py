@@ -43,7 +43,7 @@ def check_cluster_graphics(browser, previews=False):
       const m=document.querySelector('#test');m.style.cssText='padding:20px;width:810px;box-sizing:border-box';
       window.makeTitle=title=>{m.replaceChildren();const h=document.createElement('h1');h.textContent=title;h.style.cssText='font-size:23px;margin:0 0 16px';m.append(h);return m;};
       window.makeGroup=(parent,title)=>{const s=document.createElement('section');s.style.cssText='padding:14px;margin:0 0 10px;background:#f0f2f4;border-radius:6px';const h=document.createElement('h2');h.textContent=title;h.style.cssText='font-size:15px;margin:0 0 10px';s.append(h);parent.append(s);return s;};
-      window.mountDemo=(parent,view)=>{const card=document.createElement('rackcardstudio-cluster');card.setConfig({cluster_id:view.cluster.cluster_id});card.hass=demoHass;parent.append(card);card.renderSnapshot(view);return card;};
+      window.mountDemo=(parent,view)=>{const card=document.createElement('rackcardstudio-cluster');card.setConfig({cluster_id:view.cluster.cluster_id});card.hass=demoHass;parent.append(card);card.snapshot=view;card.renderSnapshot(view);return card;};
       makeTitle('Cluster information areas');window.demoCards={};
       const labels={above:'Above · numbers, live link indicators and row direction',below:'Below · SFP with circular indicators',between:'Between · port numbers and direction',image:'Above · local image strip',passive:'Patch panel · status-free RJ45',mixed:'Console · mixed connector heights'};
       for(const entry of examples){const section=makeGroup(m,labels[entry.alias]);const card=mountDemo(section,entry.view);demoCards[entry.alias]=card;

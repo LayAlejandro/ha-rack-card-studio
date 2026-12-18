@@ -1,0 +1,373 @@
+{
+  "brush-panel-1u": [
+    "--brush-border-color"
+  ],
+  "brush-panel-2u": [
+    "--brush-border-color"
+  ],
+  "caster-wheel": [
+    "--bolt-head-color",
+    "--caster-wheel-color"
+  ],
+  "connector-db9-above": [
+    "--connector-bg",
+    "--connector-outline"
+  ],
+  "connector-db9-below": [
+    "--connector-bg",
+    "--connector-outline"
+  ],
+  "connector-db9-with-screws-above": [
+    "--connector-bg",
+    "--connector-outline"
+  ],
+  "connector-db9-with-screws-below": [
+    "--connector-bg",
+    "--connector-outline"
+  ],
+  "connector-usb-a-above": [
+    "--connector-bg",
+    "--connector-outline"
+  ],
+  "connector-usb-a-below": [
+    "--connector-bg",
+    "--connector-outline"
+  ],
+  "connector-usb-c": [
+    "--connector-bg",
+    "--connector-outline"
+  ],
+  "connector-usb-micro-b-above": [
+    "--connector-bg",
+    "--connector-outline"
+  ],
+  "connector-usb-micro-b-below": [
+    "--connector-bg",
+    "--connector-outline"
+  ],
+  "connector-usb-mini-b-above": [
+    "--connector-bg",
+    "--connector-outline"
+  ],
+  "connector-usb-mini-b-below": [
+    "--connector-bg",
+    "--connector-outline"
+  ],
+  "d-ring-velcro-1u": [
+    "--d-ring-bg-color",
+    "--d-ring-hole-color",
+    "--d-ring-strap-color"
+  ],
+  "d-ring-velcro-2u": [
+    "--d-ring-bg-color",
+    "--d-ring-hole-color",
+    "--d-ring-strap-color"
+  ],
+  "d-ring-velcro-5ring-1u": [
+    "--d-ring-bg-color",
+    "--d-ring-hole-color",
+    "--d-ring-strap-color"
+  ],
+  "d-ring-velcro-5ring-2u": [
+    "--d-ring-bg-color",
+    "--d-ring-hole-color",
+    "--d-ring-strap-color"
+  ],
+  "d-ring-velcro-5ring-solid-1u": [
+    "--d-ring-bg-color",
+    "--d-ring-strap-color"
+  ],
+  "d-ring-velcro-5ring-solid-2u": [
+    "--d-ring-bg-color",
+    "--d-ring-strap-color"
+  ],
+  "d-ring-velcro-solid-1u": [
+    "--d-ring-bg-color",
+    "--d-ring-strap-color"
+  ],
+  "d-ring-velcro-solid-2u": [
+    "--d-ring-bg-color",
+    "--d-ring-strap-color"
+  ],
+  "ethernet-port-above": [
+    "--ethernet-alternate-status",
+    "--ethernet-jack-bg",
+    "--ethernet-jack-outline",
+    "--ethernet-link-status",
+    "--ethernet-outer-outline",
+    "--ethernet-pill-bg",
+    "--ethernet-pill-bg-default",
+    "--ethernet-pill-text",
+    "--ethernet-pill-text-default",
+    "--ethernet-port-bg",
+    "--ethernet-port-bg-default",
+    "--ethernet-trunk-status"
+  ],
+  "ethernet-port-above-no-status": [
+    "--ethernet-jack-bg",
+    "--ethernet-jack-outline",
+    "--ethernet-outer-outline",
+    "--ethernet-pill-bg",
+    "--ethernet-pill-bg-default",
+    "--ethernet-pill-text",
+    "--ethernet-pill-text-default",
+    "--ethernet-port-bg",
+    "--ethernet-port-bg-default"
+  ],
+  "ethernet-port-below": [
+    "--ethernet-alternate-status",
+    "--ethernet-jack-bg",
+    "--ethernet-jack-outline",
+    "--ethernet-link-status",
+    "--ethernet-outer-outline",
+    "--ethernet-pill-bg",
+    "--ethernet-pill-bg-default",
+    "--ethernet-pill-text",
+    "--ethernet-pill-text-default",
+    "--ethernet-port-bg",
+    "--ethernet-port-bg-default",
+    "--ethernet-trunk-status"
+  ],
+  "ethernet-port-below-no-status": [
+    "--ethernet-jack-bg",
+    "--ethernet-jack-outline",
+    "--ethernet-outer-outline",
+    "--ethernet-pill-bg",
+    "--ethernet-pill-bg-default",
+    "--ethernet-pill-text",
+    "--ethernet-pill-text-default",
+    "--ethernet-port-bg",
+    "--ethernet-port-bg-default"
+  ],
+  "ethernet-sfp-above": [
+    "--ethernet-alternate-status",
+    "--ethernet-jack-bg",
+    "--ethernet-jack-outline",
+    "--ethernet-link-status",
+    "--ethernet-outer-outline",
+    "--ethernet-pill-bg",
+    "--ethernet-pill-bg-default",
+    "--ethernet-pill-text",
+    "--ethernet-pill-text-default",
+    "--ethernet-port-bg",
+    "--ethernet-port-bg-default",
+    "--ethernet-trunk-status"
+  ],
+  "ethernet-sfp-above-no-status": [
+    "--ethernet-jack-bg",
+    "--ethernet-jack-outline",
+    "--ethernet-outer-outline",
+    "--ethernet-pill-bg",
+    "--ethernet-pill-bg-default",
+    "--ethernet-pill-text",
+    "--ethernet-pill-text-default",
+    "--ethernet-port-bg",
+    "--ethernet-port-bg-default"
+  ],
+  "ethernet-sfp-below": [
+    "--ethernet-alternate-status",
+    "--ethernet-jack-bg",
+    "--ethernet-jack-outline",
+    "--ethernet-link-status",
+    "--ethernet-outer-outline",
+    "--ethernet-pill-bg",
+    "--ethernet-pill-bg-default",
+    "--ethernet-pill-text",
+    "--ethernet-pill-text-default",
+    "--ethernet-port-bg",
+    "--ethernet-port-bg-default",
+    "--ethernet-trunk-status"
+  ],
+  "ethernet-sfp-below-no-status": [
+    "--ethernet-jack-bg",
+    "--ethernet-jack-outline",
+    "--ethernet-outer-outline",
+    "--ethernet-pill-bg",
+    "--ethernet-pill-bg-default",
+    "--ethernet-pill-text",
+    "--ethernet-pill-text-default",
+    "--ethernet-port-bg",
+    "--ethernet-port-bg-default"
+  ],
+  "generic-status-circle-large": [
+    "--generic-status-color"
+  ],
+  "generic-status-circle-large-border-1px": [
+    "--generic-status-border-color",
+    "--generic-status-color"
+  ],
+  "generic-status-circle-large-border-2px": [
+    "--generic-status-border-color",
+    "--generic-status-color"
+  ],
+  "generic-status-circle-small": [
+    "--generic-status-color"
+  ],
+  "generic-status-circle-small-border-1px": [
+    "--generic-status-border-color",
+    "--generic-status-color"
+  ],
+  "generic-status-circle-small-border-2px": [
+    "--generic-status-border-color",
+    "--generic-status-color"
+  ],
+  "generic-status-circle-standard": [
+    "--generic-status-color"
+  ],
+  "generic-status-circle-standard-border-1px": [
+    "--generic-status-border-color",
+    "--generic-status-color"
+  ],
+  "generic-status-circle-standard-border-2px": [
+    "--generic-status-border-color",
+    "--generic-status-color"
+  ],
+  "generic-status-circle-xlarge": [
+    "--generic-status-color"
+  ],
+  "generic-status-circle-xlarge-border-1px": [
+    "--generic-status-border-color",
+    "--generic-status-color"
+  ],
+  "generic-status-circle-xlarge-border-2px": [
+    "--generic-status-border-color",
+    "--generic-status-color"
+  ],
+  "generic-status-rectangle-large": [
+    "--generic-status-color"
+  ],
+  "generic-status-rectangle-small": [
+    "--generic-status-color"
+  ],
+  "generic-status-rectangle-standard": [
+    "--generic-status-color"
+  ],
+  "generic-status-rectangle-xlarge": [
+    "--generic-status-color"
+  ],
+  "generic-status-rectangle-xs": [
+    "--generic-status-color"
+  ],
+  "generic-status-rectangle-xxs": [
+    "--generic-status-color"
+  ],
+  "kvm-panel": [
+    "--kvm-bg-color",
+    "--kvm-eject-color",
+    "--kvm-handle-color"
+  ],
+  "lag-bolt-hex": [
+    "--bolt-head-color"
+  ],
+  "lag-bolt-washer": [
+    "--bolt-head-color"
+  ],
+  "lag-screw-phillips": [
+    "--bolt-head-color"
+  ],
+  "leveling-foot": [
+    "--bolt-head-color",
+    "--leveling-pad-color"
+  ],
+  "rack-ear-left-1u-2hole": [
+    "--rack-hole-color",
+    "--rack-metal-color"
+  ],
+  "rack-ear-left-1u-3hole": [
+    "--rack-hole-color",
+    "--rack-metal-color"
+  ],
+  "rack-ear-left-2u-4hole": [
+    "--rack-hole-color",
+    "--rack-metal-color"
+  ],
+  "rack-ear-left-3u-6hole": [
+    "--rack-hole-color",
+    "--rack-metal-color"
+  ],
+  "rack-ear-left-4u-8hole": [
+    "--rack-hole-color",
+    "--rack-metal-color"
+  ],
+  "rack-ear-right-1u-2hole": [
+    "--rack-hole-color",
+    "--rack-metal-color"
+  ],
+  "rack-ear-right-1u-3hole": [
+    "--rack-hole-color",
+    "--rack-metal-color"
+  ],
+  "rack-ear-right-2u-4hole": [
+    "--rack-hole-color",
+    "--rack-metal-color"
+  ],
+  "rack-ear-right-3u-6hole": [
+    "--rack-hole-color",
+    "--rack-metal-color"
+  ],
+  "rack-ear-right-4u-8hole": [
+    "--rack-hole-color",
+    "--rack-metal-color"
+  ],
+  "rack-post-left-1u": [
+    "--rack-hole-color",
+    "--rack-metal-color"
+  ],
+  "rack-post-right-1u": [
+    "--rack-hole-color",
+    "--rack-metal-color"
+  ],
+  "rack-screw-flat": [
+    "--bolt-head-color"
+  ],
+  "rack-screw-hex": [
+    "--bolt-head-color"
+  ],
+  "rack-screw-phillips": [
+    "--bolt-head-color"
+  ],
+  "slot-manager-dense-1u": [
+    "--cable-manager-bg",
+    "--cable-manager-highlight",
+    "--cable-manager-notch"
+  ],
+  "slot-manager-dense-2u": [
+    "--cable-manager-bg",
+    "--cable-manager-highlight",
+    "--cable-manager-notch"
+  ],
+  "slot-manager-simple-1u": [
+    "--cable-manager-bg",
+    "--cable-manager-highlight",
+    "--cable-manager-notch"
+  ],
+  "slot-manager-simple-2u": [
+    "--cable-manager-bg",
+    "--cable-manager-highlight",
+    "--cable-manager-notch"
+  ],
+  "storage-drawer-1u": [
+    "--drawer-bg-color",
+    "--drawer-lock-color"
+  ],
+  "storage-drawer-2u": [
+    "--drawer-bg-color",
+    "--drawer-lock-color"
+  ],
+  "storage-drawer-3u": [
+    "--drawer-bg-color",
+    "--drawer-lock-color"
+  ],
+  "storage-drawer-4u": [
+    "--drawer-bg-color",
+    "--drawer-lock-color"
+  ],
+  "vented-panel-tile-normal-1u": [
+    "--vent-panel-bg",
+    "--vent-panel-hole"
+  ],
+  "vented-panel-tile-small-1u": [
+    "--vent-panel-bg",
+    "--vent-panel-hole"
+  ]
+}

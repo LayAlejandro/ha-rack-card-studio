@@ -362,5 +362,9 @@
   "Invalid zone": "区域无效",
   "Port Graphic": "端口图形",
   "Integrated Indicators": "内置指示灯",
-  "Without Indicators": "无指示灯"
+  "Without Indicators": "无指示灯",
+  "Reserved number rows exceed Cluster height": "预留编号行超出端口组高度",
+  "Reserved number rows overlap a Panel placement": "预留编号行与面板位置重叠",
+  "Reserved number rows require existing Console rows": "预留编号行必须对应现有控制台端口行",
+  "Reserved number rows must contain unique row numbers 1 or 2": "预留编号行必须包含不重复的行号 1 或 2"
 }

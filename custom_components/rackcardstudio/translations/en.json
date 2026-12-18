@@ -762,6 +762,9 @@
     },
     "registry_rack_placement_requires_ears": {
       "message": "Unit {p1} requires visible or invisible rack ears for rack placement."
+    },
+    "registry_validation_detail": {
+      "message": "The registry request is invalid. Check the supplied configuration: {detail}"
     }
   },
   "selector": {

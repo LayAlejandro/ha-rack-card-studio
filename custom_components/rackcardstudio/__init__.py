@@ -99,7 +99,7 @@ async def async_setup(hass, config):
         except (StorageError, ValidationError, ValueError, TypeError) as exc:
             _LOGGER.warning('Registry view failed: %s', exc)
             details = error_details(exc, 'registry_failure' if isinstance(exc, StorageError) else 'invalid_request')
-            safe_message = str(exc) if not isinstance(exc, StorageError) else 'Registry view unavailable'
+            safe_message = str(exc) if isinstance(exc, ValidationError) else 'Registry view unavailable'
             connection.send_error(msg['id'], 'invalid_config', safe_message, **details)
             return
         if registry is not hass.data[DOMAIN]['registry']:

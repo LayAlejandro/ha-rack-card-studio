@@ -1,5 +1,5 @@
 import './rackcardstudio-translations.js';
-// RackCardStudio Unit Card v0.9.7. Fixed-size equipment composition.
+// RackCardStudio Unit Card v0.9.8. Fixed-size equipment composition.
 import { registryClient, contrastColor } from './rackcardstudio-registry.js';
 import { RackCardStudioIcons } from './rackcardstudio-icons.js';
 import './ethernet-port-popup.js';
@@ -105,7 +105,7 @@ function renderUnit(unit,{rack=null,hass,language='en',pstContext=new PSTContext
 
 class RegistryDisplay extends HTMLElement{
  constructor(){super();this.attachShadow({mode:'open'});this.viewport=document.createElement('div');this.viewport.style.cssText='display:block;max-width:100%;overflow-x:auto;box-sizing:border-box';this.shadowRoot.append(this.viewport);this.generation=0;this.signature=null;this.childCards=[];}
- configure(config,key,valid){if(!valid(config?.[key]))throw Error(`A canonical ${key} is required`);if(globalThis.RackCardStudioTranslations?.validate(config.language)===false)throw Error('Language must be a BCP 47 tag or auto.');this.config={...config};this.localeRequest=null;this.key=key;this.stop?.();this.stop=null;this.client=null;this.generation++;this.clear();this.updateLanguage();this.connect();}
+ configure(config,key,valid){if(!valid(config?.[key]))throw Error(`A canonical ${key} is required`);if(globalThis.RackCardStudioTranslations?.validate(config.language)===false)throw Error('Language must be a BCP 47 tag or auto.');if(this.config?.[key]!==config[key]&&this.ownsPST)releasePST(this);this.config={...config};this.localeRequest=null;this.key=key;this.stop?.();this.stop=null;this.client=null;this.generation++;this.clear();this.updateLanguage();this.connect();}
  set hass(hass){this._hass=hass;this.updateLanguage();this.connect();for(const child of this.childCards)child.hass=hass;}
  setInheritedLanguage(language){this.inheritedLanguage=language;this.updateLanguage();}
  updateLanguage(){globalThis.RackCardStudioTranslations?.watch(this,this._hass,language=>{for(const child of this.childCards)child.setInheritedLanguage(language);if(this.lastError&&this.lastError.node.isConnected)this.showError(this.lastError.error);});}

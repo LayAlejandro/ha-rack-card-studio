@@ -34,7 +34,7 @@ language: auto
 | `type` | Required | `custom:rackcardstudio-cluster` (the `custom:ethernet-network-cluster` tag is also registered for this renderer) |
 | `cluster_id` | Required | Existing canonical cluster ID: `cid_swi_N`, `cid_pp_N`, `cid_con_N`, `cid_custom_N`, where `N` is a positive integer without leading zeros. |
 | `language` | `auto` | Any BCP 47 language tag or `auto` |
-| `reserve_number_rows` | `[]` | Console only: list containing `1`, `2`, or both, to reserve empty number-label space for visual alignment while `show_port_numbers` is `false`. |
+| `reserve_number_rows` | `[]` | Console only: list containing `1`, `2`, or both, to reserve empty number-label space for visual alignment while `show_port_numbers` is `false`. Use only existing Console row numbers, without duplicates. If the extra space would exceed the fixed Cluster height or overlap a positioned Panel without custom CSS, the dashboard displays a configuration error instead of clipping content. |
 
 The card uses the registry definition, not a separate persistent YAML file. Dashboard YAML only selects the definition and presentation language. See [registry operations](registry-operations.md) for create, import, update, replace, delete, query and export.
 

@@ -12,7 +12,7 @@ Canonical format: `<category_prefix>_<type_prefix>_<number>`.
 
 IDs contain only ASCII lowercase letters, digits and underscores in the canonical format. No whitespace, accents, leading zeros, negative values or alternative casing is accepted. `epc_rj45_00001` is invalid, not an alias for `epc_rj45_1`. Custom numbers start at `1`; `0` is reserved only for declared generic types. The two Ethernet generic identities are `epc_rj45_0` and `epc_sfp_0`. Built-in generic identities cannot be retyped or stored as custom records.
 
-Numbers are unique across all types in a category. The Ethernet port counter, for example, advances from `epc_rj45_97` to `epc_sfp_98` even if port 97 is deleted. Each category has its own persistent high-water mark. Committed numbers are never reused; failed transactions do not consume numbers that were never committed.
+Numbers are unique across all types in a category. The Ethernet port counter, for example, advances from `epc_rj45_97` to `epc_sfp_98` even if port 97 is deleted. Each category has its own persistent high-water mark. Ordinary allocation never reuses committed numbers; a failed transaction consumes no committed number. Explicit `restore_backup` can recover an absent original identity without lowering the category counter.
 
 ## Type changes
 

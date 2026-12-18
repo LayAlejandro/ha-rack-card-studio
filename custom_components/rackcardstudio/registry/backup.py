@@ -1,6 +1,7 @@
 """Complete definition backups; assets are references, not filesystem copies."""
 from copy import deepcopy
 import yaml
+import json
 from .catalog import lookup
 from .identifiers import parse_id
 from .references import slots
@@ -30,7 +31,8 @@ def backup_items(state,schemas,identifier=None):
 def export_backup(state,schemas,identifier=None):
     items=backup_items(state,schemas,identifier)
     text=yaml.safe_dump(items,sort_keys=False,allow_unicode=True)
-    require(len(text.encode('utf-8'))<=1024*1024,'Backup exceeds the 1 MiB action limit; export a smaller component')
+    encoded = json.dumps({'operation':'restore_backup','items':items,'expected_revision':None}, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False).encode('utf-8')
+    require(max(len(text.encode('utf-8')),len(encoded))<=1024*1024,'Backup exceeds the 1 MiB action limit; export a smaller component')
     return {'revision':state['revision'],'yaml':text}
 
 

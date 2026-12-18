@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import fcntl
 import json
+import logging
 import os
 import tempfile
 import threading
@@ -14,6 +15,8 @@ from .identifiers import parse_id
 from .validation import (decode_json, load_common_schema,
                          name_key, require, validate_json_value, validate_name)
 from .messages import message
+
+_LOGGER = logging.getLogger(__name__)
 
 
 class StorageError(RuntimeError):
@@ -103,10 +106,17 @@ class RegistryStore:
             raise StorageError("Nested store access is not supported")
         self._local.active = True
         try:
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            fd = os.open(self.lock_path, os.O_CREAT | os.O_RDWR, 0o600)
             try:
-                fcntl.flock(fd, fcntl.LOCK_EX)
+                self.path.parent.mkdir(parents=True, exist_ok=True)
+                fd = os.open(self.lock_path, os.O_CREAT | os.O_RDWR, 0o600)
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_EX)
+                except OSError:
+                    os.close(fd)
+                    raise
+            except OSError as exc:
+                raise StorageError("Cannot acquire registry lock") from exc
+            try:
                 yield
             finally:
                 os.close(fd)
@@ -151,7 +161,10 @@ class RegistryStore:
             raise StorageError(f"Registry publication failed: {exc}") from exc
         finally:
             if temporary is not None:
-                temporary.unlink(missing_ok=True)
+                try:
+                    temporary.unlink(missing_ok=True)
+                except OSError:
+                    _LOGGER.warning("Could not remove temporary registry file", exc_info=True)
         try:
             fd = os.open(self.path.parent, os.O_RDONLY | os.O_DIRECTORY)
             try:
@@ -161,7 +174,7 @@ class RegistryStore:
         except OSError as exc:
             raise DurabilityError(message('registry_registry_was_published_but_directory_sync_failed_reread_before_retrying')) from exc
 
-    def transaction(self, mutate, *, expected_revision=None):
+    def transaction(self, mutate, *, expected_revision=None, restore_identities=False):
         """Apply a mutator to a private copy, validate and publish once.
 
         Return (committed snapshot, mutator result). No-op mutations do not
@@ -184,7 +197,7 @@ class RegistryStore:
                 old_numbers = {parse_id(self.schema, k).number for k in old["components"][category]}
                 for key in working["components"][category]:
                     number = parse_id(self.schema, key).number
-                    require(number in old_numbers or number > old["counters"][category],
+                    require(restore_identities or number in old_numbers or number > old["counters"][category],
                             message('registry_cannot_reuse_retired_numeric_identity_value', p1=key))
             if working != old:
                 working["revision"] += 1

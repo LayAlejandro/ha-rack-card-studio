@@ -1,6 +1,6 @@
 # PST controls
 
-PST means Primary, Secondary and Tertiary control identifiers. P/S identify a logical controller group and T identifies a display state. The recommended (not mandatory) convention is P = equipment model or logical group (e.g. `jetstreamts1600`), S = controller/function (`statuspoebutton`), T = state (`poe`). Each is one token of lowercase ASCII letters and digits. Use distinct P/S groups for independent equipment, or deliberately share them. They are not rack positions or registry IDs. Users maintain their PST namespace throughout the rack.
+PST means Primary, Secondary and Tertiary control identifiers. P/S identify a logical controller group and T identifies a display state. The recommended (not mandatory) convention is P = equipment model or logical group (e.g. `jetstreamts1600`), S = controller/function (`statuspoebutton`), T = state (`poe`). Each is one token of 1–64 lowercase ASCII letters and digits. Use distinct P/S groups for independent equipment, or deliberately share them. They are not rack positions or registry IDs. Users maintain their PST namespace throughout the rack.
 
 Define a primary property normally, then optionally `alternate_state_P_S_T_property` on the same component definition. For example:
 
@@ -9,7 +9,7 @@ entity: sensor.port_speed
 alternate_state_jetstreamts1600_statuspoebutton_poe_entity: sensor.port_poe
 ```
 
-A [Panel action](panel-actions.md) emits one P/S/T selection. Each action maintains its own independent sequence and cycles in list order. All sequences start before the first entry and all components use their primary definitions on rack load. There is no persistence. On activation the last relevant controller group takes precedence for the component: unrelated groups do not affect it. If its selected T has no matching alternate, the primary definition is used. The reserved T token `default` explicitly restores primary definitions and cannot be used to define an alternate property. Including `default` in a sequence is optional.
+A [Panel action](panel-actions.md) emits one P/S/T selection. Each action maintains its own independent sequence and cycles in list order. All sequences start before the first entry and all components use their primary definitions on rack load. There is no persistence. Reconfiguring a standalone Rack, Unit, Cluster or Panel to a different component identity starts a fresh PST context. A refresh of the same identity retains its context, and nested components use their containing context. Deleted or unavailable components require a fresh authorized view before they can render again. On activation the last relevant controller group takes precedence for the component: unrelated groups do not affect it. If its selected T has no matching alternate, the primary definition is used. The reserved T token `default` explicitly restores primary definitions and cannot be used to define an alternate property. Including `default` in a sequence is optional.
 
 Example sequence: `[poe, default]` starts with the primary (speed) display, first press selects PoE, second restores speed. Multiple selectors sharing P/S can have different sequences and independent positions. Single-state sequences select that state directly.
 
@@ -17,7 +17,7 @@ Alternate properties may change supported entity bindings, colors, text and indi
 
 ## Alternate property validation
 
-An alternate key is defined in the same mapping as its primary field. The key has the form `alternate_state_P_S_T_property`; P, S and T are nonempty lowercase ASCII alphanumeric tokens. T must not be `default`. The alternate value follows the same type and validation as its primary field. A mapping must support the primary field at that location. A configured alternate may change only the behavior applicable to that field and component kind; do not supply irrelevant fields to a component.
+An alternate key is defined in the same mapping as its primary field. The key has the form `alternate_state_P_S_T_property`; P, S and T are lowercase ASCII alphanumeric tokens of 1–64 characters each. T must not be `default`. The alternate value follows the same type and validation as its primary field. A mapping must support the primary field at that location. A configured alternate may change only the behavior applicable to that field and component kind; do not supply irrelevant fields to a component.
 
 | Location | Eligible property names |
 |---|---|

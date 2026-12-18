@@ -48,7 +48,7 @@ data:
         port_name: Example RJ45 Port
 ```
 
-The response supplies the assigned ID. Use a different request token for a new operation; retry the identical request with its original token. The registry rejects duplicate names and does not reuse committed numeric IDs after deletion.
+The response supplies the assigned ID. Use a different request token for a new operation; retry the identical request with its original token. The registry rejects duplicate names. Ordinary creation does not reuse committed numeric IDs after deletion; explicit backup restoration can recover an absent original ID.
 
 ```yaml
 action: rackcardstudio.query

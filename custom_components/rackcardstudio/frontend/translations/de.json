@@ -362,5 +362,9 @@
   "Invalid zone": "Ungültige Zone",
   "Port Graphic": "Portgrafik",
   "Integrated Indicators": "Integrierte Anzeigen",
-  "Without Indicators": "Ohne Anzeigen"
+  "Without Indicators": "Ohne Anzeigen",
+  "Reserved number rows exceed Cluster height": "Reservierte Nummernzeilen überschreiten die Clusterhöhe",
+  "Reserved number rows overlap a Panel placement": "Reservierte Nummernzeilen überlappen eine Panelposition",
+  "Reserved number rows require existing Console rows": "Reservierte Nummernzeilen erfordern vorhandene Konsolenzeilen",
+  "Reserved number rows must contain unique row numbers 1 or 2": "Reservierte Nummernzeilen müssen die Zeilennummern 1 oder 2 ohne Wiederholung enthalten"
 }

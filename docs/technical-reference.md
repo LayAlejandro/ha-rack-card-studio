@@ -1,6 +1,6 @@
 # Technical reference
 
-Applicable version: RackCardStudio 0.9.7. Requires Home Assistant 2026.12 or later.
+Applicable version: RackCardStudio 0.9.8. Requires Home Assistant 2026.12 or later.
 
 This reference describes the supported configuration interfaces, values, validation and observable behavior. Start with the registry interfaces and dimensional standards, then consult the relevant component specification. The [user guide](user-guide.md) provides practical instructions; the [AI reference](ai-reference.md) represents the same functional specification in structured form.
 

@@ -29,5 +29,8 @@ def error_details(exc, fallback="invalid_request"):
     if isinstance(value, RegistryMessage):
         return {"translation_domain": "rackcardstudio", "translation_key": value.key,
                 "translation_placeholders": value.placeholders}
+    from .validation import ValidationError
+    if fallback == "invalid_request" and isinstance(exc, ValidationError) and value is not None:
+        return {"translation_domain":"rackcardstudio", "translation_key":"registry_validation_detail", "translation_placeholders":{"detail":str(value)}}
     return {"translation_domain": "rackcardstudio", "translation_key": fallback,
             "translation_placeholders": {}}

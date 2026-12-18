@@ -762,6 +762,9 @@
     },
     "registry_rack_placement_requires_ears": {
       "message": "Einheit {p1} benötigt sichtbare oder unsichtbare Montagewinkel für den Rackeinbau."
+    },
+    "registry_validation_detail": {
+      "message": "Die Registry-Anfrage ist ungültig. Prüfen Sie die angegebene Konfiguration: {detail}"
     }
   },
   "selector": {

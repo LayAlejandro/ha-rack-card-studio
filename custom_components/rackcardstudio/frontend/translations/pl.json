@@ -362,5 +362,9 @@
   "Invalid zone": "Nieprawidłowa strefa",
   "Port Graphic": "Grafika portu",
   "Integrated Indicators": "Wbudowane wskaźniki",
-  "Without Indicators": "Bez wskaźników"
+  "Without Indicators": "Bez wskaźników",
+  "Reserved number rows exceed Cluster height": "Zarezerwowane wiersze numerów przekraczają wysokość klastra",
+  "Reserved number rows overlap a Panel placement": "Zarezerwowane wiersze numerów nachodzą na panel",
+  "Reserved number rows require existing Console rows": "Zarezerwowane wiersze numerów wymagają istniejących wierszy konsoli",
+  "Reserved number rows must contain unique row numbers 1 or 2": "Zarezerwowane wiersze numerów muszą zawierać unikatowe numery wierszy 1 lub 2"
 }

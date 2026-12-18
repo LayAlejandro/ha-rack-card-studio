@@ -45,7 +45,8 @@ class RegistryOperations:
     def execute(self, operation, *, request_id, items, expected_revision=None):
         require(operation in _MUTATIONS, message('registry_unknown_mutation'))
         require(type(request_id) is str and _TOKEN.fullmatch(request_id) is not None, message('registry_invalid_request_id'))
-        require(type(items) is list and 1 <= len(items) <= 1000, message('registry_items_must_contain_1_to_1000_records'))
+        require(type(items) is list and bool(items), message('registry_items_must_contain_1_to_1000_records'))
+        require(operation == "restore_backup" or len(items) <= 1000, message('registry_items_must_contain_1_to_1000_records'))
         require(expected_revision is None or (type(expected_revision) is int and expected_revision >= 0),
                 message('registry_expected_revision_must_be_a_nonnegative_integer'))
         validate_json_value(items)
@@ -94,7 +95,7 @@ class RegistryOperations:
             result = {'revision': state['revision'] + 1, 'results': results}
             ledger[request_id] = {'digest': digest, 'result': deepcopy(result)}
             return {**result, 'replayed': False}
-        _, result = self.store.transaction(mutate)
+        _, result = self.store.transaction(mutate, restore_identities=operation == "restore_backup")
         return result
 
     def _create(self, state, items, portable=False):

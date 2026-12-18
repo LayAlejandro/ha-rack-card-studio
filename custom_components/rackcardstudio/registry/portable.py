@@ -26,7 +26,8 @@ def scrub(value):
     result={}
     for k,v in value.items():
         if k in PRIVATE_KEYS or k.endswith(('_entity','_entities')):continue
-        result[k]=scrub(v)
+        field=k.split('_',5)[-1] if k.startswith('alternate_state_') else k
+        result[k]=deepcopy(v) if field in ('colors','default_colors') else scrub(v)
     return result
 
 

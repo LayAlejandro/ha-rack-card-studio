@@ -762,6 +762,9 @@
     },
     "registry_rack_placement_requires_ears": {
       "message": "单元 {p1} 必须具有可见或不可见安装耳才能放入机架。"
+    },
+    "registry_validation_detail": {
+      "message": "注册表请求无效。请检查提供的配置。: {detail}"
     }
   },
   "selector": {

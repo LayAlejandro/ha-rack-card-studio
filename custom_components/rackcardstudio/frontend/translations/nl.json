@@ -362,5 +362,9 @@
   "Invalid zone": "Ongeldige zone",
   "Port Graphic": "Poortafbeelding",
   "Integrated Indicators": "Geïntegreerde indicatoren",
-  "Without Indicators": "Zonder indicatoren"
+  "Without Indicators": "Zonder indicatoren",
+  "Reserved number rows exceed Cluster height": "Gereserveerde nummerregels overschrijden de clusterhoogte",
+  "Reserved number rows overlap a Panel placement": "Gereserveerde nummerregels overlappen een paneelplaatsing",
+  "Reserved number rows require existing Console rows": "Gereserveerde nummerregels vereisen bestaande consolerijen",
+  "Reserved number rows must contain unique row numbers 1 or 2": "Gereserveerde nummerregels moeten unieke rijnummers 1 of 2 bevatten"
 }

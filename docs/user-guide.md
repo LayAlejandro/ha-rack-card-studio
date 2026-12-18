@@ -1,6 +1,6 @@
 # User guide
 
-Applicable version: RackCardStudio 0.9.7.
+Applicable version: RackCardStudio 0.9.8.
 
 RackCardStudio separates equipment appearance from the source of its live information. Define components once in the registry, then display them in a Home Assistant dashboard using their assigned IDs. A Rack contains Units, a Unit contains Clusters, and Clusters can contain Panels, including nested Panels. Ethernet Port Definitions supply the data and behavior for active ports.
 
@@ -77,7 +77,7 @@ Start with the Unit size and the [dimensional standards](technical/dimensions.md
 
 Import the [custom layout example](../examples/custom-layout.yaml) to explore a composed equipment face. Inspect the returned Panel, Cluster, Unit and Rack IDs. Create a standalone card for any component to review it before assembling the complete rack. For layout customization, consult the [Panel](technical/panel-card.md), [Cluster](technical/cluster-card.md), [Unit](technical/unit-card.md), [graphics](technical/icons.md) and [custom CSS](technical/custom-css.md) specifications.
 
-A Panel can act as an interactive selector. Configure an action and a PST sequence to change supported display properties without changing geometry. Indicators keep their shape and size while their supported colors change. Only Panel images may change source, and both images must have identical intrinsic dimensions. See [Panel actions](technical/panel-actions.md) and [PST controls](technical/pst-controls.md).
+A Panel can act as an interactive selector. Configure an action and a PST sequence to change supported display properties without changing geometry. Indicators keep their shape and size while their supported colors change. Only Panel images may change source, and both images must have identical intrinsic dimensions. A Panel with both tap and double-tap actions waits up to 500 ms to distinguish the gestures; a recognized double-tap or hold does not also execute the tap action. See [Panel actions](technical/panel-actions.md) and [PST controls](technical/pst-controls.md).
 
 ## 5. Find and edit definitions
 
@@ -94,7 +94,7 @@ The response lists the matching definitions and their IDs. Change the category o
 
 ## 6. Back up and share equipment
 
-Save a definition backup using `rackcardstudio.backup`; keep the returned YAML private and back up local images, styles and scripts separately. To share a Unit, Cluster or Panel, use `rackcardstudio.export_component` and review the portable YAML and any associated assets before distribution. Recipients import the bundle and attach their own Home Assistant entities. See [backup and export](technical/backup-export.md) and [equipment packages](equipment-library.md).
+Save a definition backup using `rackcardstudio.backup`; keep the returned YAML private and back up local images, styles and scripts separately. To recover deleted definitions, submit the saved YAML to `rackcardstudio.restore_backup`; original IDs are restored when no conflicting definitions exist. To share a Unit, Cluster or Panel, use `rackcardstudio.export_component` and review the portable YAML and any associated assets before distribution. Recipients import the bundle and attach their own Home Assistant entities. See [backup and export](technical/backup-export.md) and [equipment packages](equipment-library.md).
 
 ## Additional examples
 

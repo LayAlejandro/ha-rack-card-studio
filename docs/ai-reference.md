@@ -1,7 +1,7 @@
 # RackCardStudio — AI functional reference
 
 - Product: RackCardStudio.
-- Applicable version: 0.9.7.
+- Applicable version: 0.9.8.
 - Environment: Home Assistant 2026.12 or later.
 - Purpose: Construct and use supported RackCardStudio definitions, dashboard configurations, actions and equipment layouts. RackCardStudio represents equipment and displays Home Assistant entity values.
 - Interface boundary: Use only documented actions, fields, types and values. Do not infer an interface from similar products. This reference is independent of AI provider or model.
@@ -108,7 +108,7 @@ lovelace:
 
 - IDs contain only ASCII lowercase letters, digits and underscores in the canonical format. No whitespace, accents, leading zeros, negative values or alternative casing is accepted. `epc_rj45_00001` is invalid, not an alias for `epc_rj45_1`. Custom numbers start at `1`; `0` is reserved only for declared generic types. The two Ethernet generic identities are `epc_rj45_0` and `epc_sfp_0`. Built-in generic identities cannot be retyped or stored as custom records.
 
-- Numbers are unique across all types in a category. The Ethernet port counter, for example, advances from `epc_rj45_97` to `epc_sfp_98` even if port 97 is deleted. Each category has its own persistent high-water mark. Committed numbers are never reused; failed transactions do not consume numbers that were never committed.
+- Numbers are unique across all types in a category. The Ethernet port counter, for example, advances from `epc_rj45_97` to `epc_sfp_98` even if port 97 is deleted. Each category has its own persistent high-water mark. Ordinary allocation never reuses committed numbers; a failed transaction consumes no committed number. Explicit `restore_backup` can recover an absent original identity without lowering the category counter.
 
 ### Type changes
 
@@ -206,7 +206,7 @@ description: |-
 
 ### Unit and Rack placement
 
-- Each Cluster has at most one owning Unit. Its `parent_unit_id` is derived from Unit placement. A Panel has at most one owning Cluster or Panel; cycles are rejected. Each Unit may be installed in at most one Rack. The entire working state is checked for applicable component overlap, matching Cluster U size, Unit bounds, rack occupancy and capacity before commit. Custom Panels can intentionally overlap within their declared layouts. Detaching a child or Unit does not delete it.
+- Each Cluster has at most one owning Unit. Its `parent_unit_id` is derived from Unit placement. A Panel has at most one owning Cluster or Panel; cycles are rejected. Each Unit may be installed in at most one Rack. The entire working state is checked for applicable component overlap, matching Cluster U size, Unit bounds, rack occupancy and capacity before commit. Within a Panel or Cluster, declared component and nested Panel rectangles must not overlap unless the containing definition has `css` or `css_file`. Touching edges are allowed. Detaching a child or Unit does not delete it.
 
 
 ## Dimensional standards
@@ -344,7 +344,7 @@ description: |-
 - Field: `items`
   - Required: One of `items` or `yaml`
   - Default: None
-  - Accepted values: List containing 1–1000 operation items.
+  - Accepted values: List containing 1–1000 operation items, except `restore_backup` (nonempty list within the request-size limit).
 - Field: `yaml`
   - Required: One of `items` or `yaml`
   - Default: None
@@ -444,7 +444,7 @@ data:
 
 ### Delete
 
-- Each item contains only `id`, an existing custom component ID. Built-in generic components cannot be deleted, updated or replaced. Deleting a referenced component is rejected if a reference remains at the end of the batch. Multiple related definitions can be deleted together; no automatic cascade is performed. Deleted committed numbers are never reused.
+- Each item contains only `id`, an existing custom component ID. Built-in generic components cannot be deleted, updated or replaced. Deleting a referenced component is rejected if a reference remains at the end of the batch. Multiple related definitions can be deleted together; no automatic cascade is performed. Ordinary allocation never reuses deleted committed numbers; explicit `restore_backup` can recover an absent original identity.
 
 ```yaml
 action: rackcardstudio.delete
@@ -651,7 +651,7 @@ data:
         port_name: Example RJ45 Port
 ```
 
-- The response supplies the assigned ID. Use a different request token for a new operation; retry the identical request with its original token. The registry rejects duplicate names and does not reuse committed numeric IDs after deletion.
+- The response supplies the assigned ID. Use a different request token for a new operation; retry the identical request with its original token. The registry rejects duplicate names. Ordinary creation does not reuse committed numeric IDs after deletion; explicit backup restoration can recover an absent original ID.
 
 ```yaml
 action: rackcardstudio.query
@@ -928,7 +928,7 @@ data:
 
 - Each binding is a nonempty string, at most 512 characters, matching `domain.object_id` or `domain.object_id:attribute`. Domain starts with a lowercase ASCII letter; domain and object ID use lowercase ASCII letters, digits and underscores. The optional attribute is nonempty and may not contain a colon or ASCII control character. An attribute reference reads that exact attribute; without an attribute, an entity’s `value` attribute takes precedence when present, otherwise its state is read. The popup uses the entity unit of measurement for direct values and any explicit unit suffix on a reading. An absent or unavailable configured entity remains unavailable; an unknown state remains unknown. Do not use an empty binding to disable a field: omit its key.
 
-- Configured readings appear in the information popup. Unconfigured rows are omitted. The display preserves source text and normalizes recognized numeric, speed and data values; arrays are displayed as comma-separated values. The color model normalizes interpreted state text for comparison (case-insensitive). `status_maps` optionally maps vendor values to those expected by the model without modifying the source entity. The units listed below describe the conventional reading, not an additional restriction on HA entity IDs.
+- Configured readings appear in the information popup. Unconfigured rows are omitted. The display preserves source text and normalizes recognized numeric, speed and data values; arrays are displayed as comma-separated values. The color model normalizes interpreted state text for comparison (case-insensitive). `status_maps` optionally maps vendor values to those expected by the model without modifying the source entity. A role’s status map is retained if any primary or alternate entity for that role is readable. The units listed below describe the conventional reading, not an additional restriction on HA entity IDs.
 
 ### Association reference
 
@@ -1698,7 +1698,9 @@ language: auto
   - Accepted values: Any BCP 47 language tag or `auto`
 - Dashboard key: `reserve_number_rows`
   - Default: `[]`
-  - Accepted values: Console only: list containing `1`, `2`, or both, to reserve empty number-label space for visual alignment while `show_port_numbers` is `false`.
+  - Accepted values: Console only: list of unique existing row numbers `1`, `2`, or both, to reserve empty number-label space for visual alignment while `show_port_numbers` is `false`.
+  - Validation: Additional height must fit within the allocated Cluster height and must not overlap a Panel placement without custom CSS.
+  - Invalid reservation: Dashboard error; no clipped or resized artwork.
 
 
 - The card uses the registry definition, not a separate persistent YAML file. Dashboard YAML only selects the definition and presentation language. See registry operations for create, import, update, replace, delete, query and export.
@@ -2431,7 +2433,23 @@ data:
   - Meaning: Registry-derived extent, not manual size settings
 
 
-- Each component has integer `x`, `y` (default 0) and a declared rectangle. A `custom` component specifies `kind` (`graphic`, `indicator`, `port`, `text`, `table`, `card`, `media`). Predefined Panels use their selected type without a `kind` field. `graphic`, `indicator` and `port` use native artwork dimensions; do not supply a different width or height. Other kinds require positive integer `width` and `height`. `icon` selects a bundled graphic; `port_id` selects an Ethernet definition, `graphic_style` and `orientation` select artwork. Text supports `text`, `entity` and `color`; an entity, when supplied, determines the displayed text. Indicators support an entity and color mapping; unmatched values fall back to `color` or #999999. For a static graphic, `colors` maps SVG CSS variable names to colors. A custom component may also set `background_color`, `border_color` (1 px outline), `visible` (false hides content without changing allocation) and `opacity` (0–1). An empty Panel without content or children is invalid. Derived width is 1–1632 px and derived height is 1–672 px. Positions are measured from the top-left origin; each child must fit within the derived extent. Overlap in custom layouts can be deliberate. Parent layout checks use declared bounds; see dimensions.
+- Each component has integer `x`, `y` (default 0) and a declared rectangle. A `custom` component specifies `kind` (`graphic`, `indicator`, `port`, `text`, `table`, `card`, `media`). Predefined Panels use their selected type without a `kind` field. `graphic`, `indicator` and `port` use native artwork dimensions; do not supply a different width or height. Other kinds require positive integer `width` and `height`. `icon` selects a bundled graphic; `port_id` selects an Ethernet definition, `graphic_style` and `orientation` select artwork. Text supports `text`, `entity` and `color`; an entity, when supplied, determines the displayed text. Indicators support an entity and color mapping; unmatched values fall back to `color` or #999999. For a static graphic, `colors` maps actual CSS variables of the selected SVG to colors. Unknown variables are rejected. A custom component may also set `background_color`, `border_color` (1 px outline for non-indicator components; native border color only for indicators with a built-in border), `visible` (false hides content without changing allocation) and `opacity` (0–1). An empty Panel without content or children is invalid. Derived width is 1–1632 px and derived height is 1–672 px. Positions are measured from the top-left origin; each child must fit within the derived extent. Overlap requires custom CSS on the containing definition. Kind-specific fields are validated. Parent layout checks use declared bounds; see dimensions.
+- Custom component field applicability:
+  - Common fields: `kind`, `x`, `y`, `width`, `height`, `background_color`, `border_color`, `opacity`, `visible`, `color`.
+  - `kind: table`: `html`, `bindings`, `css`.
+  - `kind: card`: `config`.
+  - `kind: media`: `source`, `media_type`, `fit`, `horizontal_alignment`, `vertical_alignment`, `alt`, `autoplay`, `loop`, `muted`, `controls`.
+  - `kind: graphic`: `icon`, `colors`; variable names must be supported by the selected SVG.
+  - `kind: indicator`: `icon`, `entity`, `colors`; `icon` must be a standardized `generic-status-` indicator; `colors` maps literal state keys to colors; `border_color` affects the existing native border only, never an additional slot outline.
+  - `kind: text`: `entity`, `text`.
+  - `kind: port`: `port_id`, `port_number`, `orientation`, `graphic_style`.
+  - Validation: Irrelevant fields and irrelevant alternate fields rejected. Existing type-specific and alternate restrictions still apply.
+- Placement validation:
+  - Overlap: Rejected between direct components, nested Panels and a predefined Cluster's grid rectangle unless containing definition declares `css` or `css_file`.
+  - Touching edges: Allowed.
+- Render lifecycle:
+  - Unavailable or deleted component: Error instead of previous display; PST events cannot restore stale data.
+  - Delayed external stylesheet response: Applied only to its current render.
 
 
 ### Table (`panel_table_`)
@@ -2461,12 +2479,18 @@ data:
 ```
 
 - Binding keys are lowercase ASCII letters, numbers and underscores, start with a letter, and contain at most 64 characters. `entity` is a HA entity ID or `entity_id:attribute_name`. `{{key}}` inserts a binding's live value into HTML text nodes, not attributes or markup. Updates use the current HA state object; they do not rebuild the table. Missing, inaccessible or unavailable values display an unavailable/unknown state rather than a fabricated reading. Entity values are always inserted as plain text. `data-color="key"` and `data-background="key"` apply foreground or background color, respectively, using the binding's exact string-value `colors` map (up to 128 entries, six-digit hex colors). Unmatched values use `fallback_color`, default `#999999`. These are display bindings, not Jinja templates or JavaScript expressions.
+- Binding and state-map keys: Literal strings; structural-looking and alternate-shaped keys are not interpreted as configuration fields.
+- Permission handling:
+  - Primary and alternate entity IDs: Filtered independently.
+  - Binding with readable alternate but denied primary: Retained; primary displays unavailable.
+  - No readable binding entity: Omitted from the display view.
 
 #### HTML and CSS
 
 - Use table elements (`table`, `caption`, `colgroup`, `col`, `thead`, `tbody`, `tfoot`, `tr`, `th`, `td`), merged cells (`colspan`, `rowspan`), and common text/formatting elements (`div`, `span`, `p`, `br`, `b`, `strong`, `i`, `em`, `small`, `sub`, `sup`, `u`, `s`, `code`). The renderer preserves supported class, ID, title, aria-label, scope and span attributes. Use inline `style` or ordinary stylesheet rules in the `css` field; selectors are scoped to that individual component. Supported declarations cover color, background-color, borders, spacing, dimensions, fonts, line height, alignment, text formatting, table layout, display, opacity, box shadow and overflow handling. Theme color variables can be used in supported declarations. Stylesheets do not accept at-rules or externally loaded styles. Unsupported elements, executable code, event attributes, arbitrary HTML/SVG, external resources in CSS and positioning rules are not rendered. Use the dedicated Card or Media panel for interactive or external media content.
 
 - Use `<ha-icon icon="mdi:server"></ha-icon>` for an MDI icon, or `<rcs-icon icon="rackcardstudio:connector-usb-c"></rcs-icon>` for a bundled RackCardStudio SVG. RackCardStudio icons retain their native dimensions. They are static icon representations; active Ethernet Port graphics are configured using a switch Cluster or a custom Panel `port` component.
+- VLAN inheritance for `kind: port`: Containing Unit’s VLAN map applies through every nested Panel; a standalone Panel uses the ordinary unassigned VLAN color.
 
 ### Card (`panel_card_`)
 
@@ -4046,15 +4070,26 @@ actions:
 default_action_id: action01
 ```
 
-- Omitted action IDs are assigned on creation (`action01`, etc.). The Panel ID + action ID is unique; `default_action_id` identifies the default action, not a PST state. Preserve existing action IDs on edits; portable import allocates new Panel identities. Every action has an independent sequence. Native triggers: `tap`, `double_tap`, `hold`, and `custom` (script-dispatched). A native gesture may have one action per Panel; custom actions have distinct IDs. Tap/double tap arbitration uses a short delay where both are configured; holds are 550 ms. Movement can cancel a hold. A nested Panel handling a matching gesture takes precedence over its ancestor. `select_state` requires `primary`, `secondary` and a nonempty `states` list of lowercase alphanumeric tokens. `javascript` requires an explicit `/local/...js` script; `none` performs no operation.
+- Omitted action IDs are assigned on creation (`action01`, etc.). The Panel ID + action ID is unique; `default_action_id` identifies the default action, not a PST state. Preserve existing action IDs on edits; portable import allocates new Panel identities. Every action has an independent sequence. Native triggers: `tap`, `double_tap`, `hold`, and `custom` (script-dispatched). A native gesture may have one action per Panel; custom actions have distinct IDs. Tap and double-tap arbitration uses a 500 ms interval; holds are 550 ms. Movement can cancel a hold. A nested Panel handling a matching gesture takes precedence over its ancestor. `select_state` requires `primary`, `secondary` and a nonempty `states` list of lowercase alphanumeric tokens. `javascript` requires an explicit `/local/...js` script; `none` performs no operation.
 
 
-- Tap/double-tap arbitration uses a 280 ms window when a double-tap action is configured. Movement beyond 10 px cancels a pending hold.
+- Native gesture arbitration:
+  - Tap without matching double-tap action: Immediate.
+  - Tap with matching double-tap action: Wait 500 ms for a second click on the same targets.
+  - Recognized double-tap: Execute only the double-tap action; native browser double-click events do not separately execute actions.
+  - Single click when only double-tap is configured: No action.
+  - Hold recognition: 550 ms.
+  - Hold movement cancellation: More than 10 px.
+  - Recognized hold: Cancel pending tap/double-tap and suppress the associated click.
+  - Nested routing: Innermost Panel with the matching gesture.
+- Action-list update:
+  - Omitted `default_action_id`: Preserve if still present; otherwise select first remaining action or remove when empty.
+  - Explicit invalid default: Rejected.
 
 
 ## PST controls
 
-- PST means Primary, Secondary and Tertiary control identifiers. P/S identify a logical controller group and T identifies a display state. The recommended (not mandatory) convention is P = equipment model or logical group (e.g. `jetstreamts1600`), S = controller/function (`statuspoebutton`), T = state (`poe`). Each is one token of lowercase ASCII letters and digits. Use distinct P/S groups for independent equipment, or deliberately share them. They are not rack positions or registry IDs. Users maintain their PST namespace throughout the rack.
+- PST means Primary, Secondary and Tertiary control identifiers. P/S identify a logical controller group and T identifies a display state. The recommended (not mandatory) convention is P = equipment model or logical group (e.g. `jetstreamts1600`), S = controller/function (`statuspoebutton`), T = state (`poe`). Each is one token of 1–64 lowercase ASCII letters and digits. Use distinct P/S groups for independent equipment, or deliberately share them. They are not rack positions or registry IDs. Users maintain their PST namespace throughout the rack.
 
 - Define a primary property normally, then optionally `alternate_state_P_S_T_property` on the same component definition. For example:
 
@@ -4063,7 +4098,7 @@ entity: sensor.port_speed
 alternate_state_jetstreamts1600_statuspoebutton_poe_entity: sensor.port_poe
 ```
 
-- A Panel action emits one P/S/T selection. Each action maintains its own independent sequence and cycles in list order. All sequences start before the first entry and all components use their primary definitions on rack load. There is no persistence. On activation the last relevant controller group takes precedence for the component: unrelated groups do not affect it. If its selected T has no matching alternate, the primary definition is used. The reserved T token `default` explicitly restores primary definitions and cannot be used to define an alternate property. Including `default` in a sequence is optional.
+- A Panel action emits one P/S/T selection. Each action maintains its own independent sequence and cycles in list order. All sequences start before the first entry and all components use their primary definitions on rack load. There is no persistence. A different standalone component identity starts a fresh context; same-identity refresh retains it, and nested components inherit the containing context. A deleted or unavailable view cannot render until freshly authorized. On activation the last relevant controller group takes precedence for the component: unrelated groups do not affect it. If its selected T has no matching alternate, the primary definition is used. The reserved T token `default` explicitly restores primary definitions and cannot be used to define an alternate property. Including `default` in a sequence is optional.
 
 - Example sequence: `[poe, default]` starts with the primary (speed) display, first press selects PoE, second restores speed. Multiple selectors sharing P/S can have different sequences and independent positions. Single-state sequences select that state directly.
 
@@ -4074,7 +4109,7 @@ alternate_state_jetstreamts1600_statuspoebutton_poe_entity: sensor.port_poe
 
 - Key: `alternate_state_P_S_T_property`.
   - Location: Same mapping as the corresponding primary field.
-  - P/S/T: Nonempty lowercase ASCII alphanumeric tokens.
+  - P/S/T: Lowercase ASCII alphanumeric tokens, 1–64 characters each.
   - T restriction: `default` cannot define an alternate property.
   - Value: Same type and validation as the primary field.
   - Validation: Primary field must be supported in that mapping; configure only fields applicable to the component kind.
@@ -4153,7 +4188,7 @@ export default ({panel}) => {
 
 ## Backup and export
 
-- Use Settings → Tools → Actions. `rackcardstudio.backup` takes an optional `id`; omitting it backs up all registry definitions. Panel, Cluster, Unit and Rack backups include their dependency definitions, original IDs and entity associations. Save the returned `yaml` locally. Restore it using `rackcardstudio.restore_backup` with a fresh `request_id` and `yaml` or `items`. Restore preserves IDs and rejects conflicts atomically; a standalone child backup does not pull in its owning Unit. Parent ownership is derived. A full backup contains all placements. These are definition backups; separately back up local asset/script files, Home Assistant and its storage. Do not share full backups containing private information.
+- Use Settings → Tools → Actions. `rackcardstudio.backup` takes an optional `id`; omitting it backs up all registry definitions. Panel, Cluster, Unit and Rack backups include their dependency definitions, original IDs and entity associations. Save the returned `yaml` locally. Restore it using `rackcardstudio.restore_backup` with a fresh `request_id` and `yaml` or `items`. Restore preserves original IDs, including deleted definitions, and rejects conflicts atomically; a standalone child backup does not pull in its owning Unit. Parent ownership is derived. A full backup contains all placements. These are definition backups; separately back up local asset/script files, Home Assistant and its storage. Do not share full backups containing private information.
 
 - `rackcardstudio.export_component` requires a Panel, Cluster or Unit `id` and returns portable YAML with dependency aliases. `rackcardstudio.import_component` imports that closed bundle and allocates new local IDs. Rack portable export is not supported. `export_unit` / `import_unit` are Unit-specific operations. Portable exports remove structured entity associations, private names and descriptions, VLANs and local identities; authored markup, CSS, scripts and media references are retained because they are part of the layout. **Review every file and all free text before sharing.** The response includes `review_required: true`; automatic removal of all private data from arbitrary authored content is impossible. Check scripts and embedded card configurations before importing.
 
@@ -4180,13 +4215,17 @@ data:
     - `revision`: Integer.
     - `yaml`: String containing a list of mappings with `id` and `record`; original ID included within record.
   - Maximum YAML size: 1 MiB UTF-8.
+  - Maximum serialized restore request size: 1 MiB; backup rejected if either limit would be exceeded.
 - Action: `rackcardstudio.restore_backup`
   - Inputs: Common mutation parameters (`request_id`, exactly one of `items` or `yaml`, optional `expected_revision`).
   - Item:
     - `id`: Required canonical custom component ID string.
     - `record`: Required full definition mapping, including the matching assigned ID field.
     - Other item keys: Rejected.
-  - Item count: 1–1000; empty list rejected.
+  - Item count: Nonempty list; no 1000-record limit applies to restoration.
+  - Size limit: Serialized request at most 1 MiB; raw YAML at most 1 MiB UTF-8.
+  - Original IDs: May recover absent deleted identities; existing numeric identity conflicts rejected.
+  - Allocation counters: Never decrease; ordinary allocation does not reuse committed IDs.
   - Validation: Duplicate or conflicting numeric IDs and invalid dependencies rejected atomically.
   - Response: Optional standard mutation result; restored original IDs.
 - Actions: `rackcardstudio.export_component`, `rackcardstudio.export_unit`

@@ -762,6 +762,9 @@
     },
     "registry_rack_placement_requires_ears": {
       "message": "L’unité {p1} nécessite des équerres de montage visibles ou invisibles pour être placée dans une baie."
+    },
+    "registry_validation_detail": {
+      "message": "La requête de registre est non valide. Vérifiez la configuration fournie: {detail}"
     }
   },
   "selector": {

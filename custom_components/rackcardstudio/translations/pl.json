@@ -762,6 +762,9 @@
     },
     "registry_rack_placement_requires_ears": {
       "message": "Jednostka {p1} wymaga widocznych lub niewidocznych uchwytów do montażu w szafie rack."
+    },
+    "registry_validation_detail": {
+      "message": "Żądanie rejestru jest nieprawidłowe. Sprawdź podaną konfigurację: {detail}"
     }
   },
   "selector": {

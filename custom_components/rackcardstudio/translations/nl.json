@@ -762,6 +762,9 @@
     },
     "registry_rack_placement_requires_ears": {
       "message": "Eenheid {p1} vereist zichtbare of onzichtbare montageoren voor plaatsing in een rack."
+    },
+    "registry_validation_detail": {
+      "message": "De registeraanvraag is ongeldig. Controleer de opgegeven configuratie: {detail}"
     }
   },
   "selector": {

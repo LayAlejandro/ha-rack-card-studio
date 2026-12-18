@@ -362,5 +362,9 @@
   "Invalid zone": "Invalid zone",
   "Port Graphic": "Port Graphic",
   "Integrated Indicators": "Integrated Indicators",
-  "Without Indicators": "Without Indicators"
+  "Without Indicators": "Without Indicators",
+  "Reserved number rows exceed Cluster height": "Reserved number rows exceed Cluster height",
+  "Reserved number rows overlap a Panel placement": "Reserved number rows overlap a Panel placement",
+  "Reserved number rows require existing Console rows": "Reserved number rows require existing Console rows",
+  "Reserved number rows must contain unique row numbers 1 or 2": "Reserved number rows must contain unique row numbers 1 or 2"
 }

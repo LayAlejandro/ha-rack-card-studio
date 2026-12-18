@@ -362,5 +362,9 @@
   "Invalid zone": "Недопустимая зона",
   "Port Graphic": "Графика порта",
   "Integrated Indicators": "Встроенные индикаторы",
-  "Without Indicators": "Без индикаторов"
+  "Without Indicators": "Без индикаторов",
+  "Reserved number rows exceed Cluster height": "Зарезервированные строки номеров превышают высоту кластера",
+  "Reserved number rows overlap a Panel placement": "Зарезервированные строки номеров перекрывают панель",
+  "Reserved number rows require existing Console rows": "Для резервирования строк номеров требуются существующие строки консоли",
+  "Reserved number rows must contain unique row numbers 1 or 2": "Зарезервированные строки номеров должны содержать уникальные номера строк 1 или 2"
 }

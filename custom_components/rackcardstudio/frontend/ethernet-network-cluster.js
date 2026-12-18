@@ -1,5 +1,5 @@
 import './rackcardstudio-translations.js';
-// RackCardStudio Cluster Card v0.9.7. One independent physical cluster.
+// RackCardStudio Cluster Card v0.9.8. One independent physical cluster.
 // Registry is authoritative; YAML supplies persistent cluster_id and language.
 import { RackCardStudioIcons } from "./rackcardstudio-icons.js";
 import { registryClient, contrastColor } from "./rackcardstudio-registry.js";
@@ -67,14 +67,14 @@ function portHold(node,open){
 }
 class EthernetNetworkCluster extends HTMLElement{
  constructor(){super();this.attachShadow({mode:'open'});this.content=document.createElement('div');this.shadowRoot.append(this.content);this.graphics=[];this.holds=[];this.generation=0;this.signature=null;}
- setConfig(config){if(!clusterId(config?.cluster_id))throw Error('A canonical cluster_id is required (cid_swi_N, cid_pp_N or cid_con_N).');if(globalThis.RackCardStudioTranslations?.validate(config.language)===false)throw Error('Language must be a BCP 47 tag or auto.');this.config={...config};this.localeRequest=null;this.currentId=config.cluster_id;this.signature=null;this.stop?.();this.stop=null;this.client=null;this.editor?.close();this.updateLanguage();this.connect();}
+ setConfig(config){if(!clusterId(config?.cluster_id))throw Error('A canonical cluster_id is required (cid_swi_N, cid_pp_N or cid_con_N).');if(globalThis.RackCardStudioTranslations?.validate(config.language)===false)throw Error('Language must be a BCP 47 tag or auto.');if(config.reserve_number_rows!==undefined&&(!Array.isArray(config.reserve_number_rows)||config.reserve_number_rows.some(r=>r!==1&&r!==2)||new Set(config.reserve_number_rows).size!==config.reserve_number_rows.length))throw Error('Reserved number rows must contain unique row numbers 1 or 2');if(this.config?.cluster_id!==config.cluster_id&&this.ownsPST)releasePST(this);this.generation++;this.invalidateSnapshot();this.content.replaceChildren();this.config={...config};this.localeRequest=null;this.currentId=config.cluster_id;this.signature=null;this.stop?.();this.stop=null;this.client=null;this.editor?.close();this.updateLanguage();this.connect();}
  set hass(h){this._hass=h;this.updateLanguage();this.connect();for(const graphic of this.graphics)graphic.hass=h;for(const panel of this.nestedPanels??[])panel.hass=h;}
  setInheritedLanguage(language){this.inheritedLanguage=language;this.updateLanguage();for(const panel of this.nestedPanels??[])panel.setInheritedLanguage(language);}
  updateLanguage(){globalThis.RackCardStudioTranslations?.watch(this,this._hass,language=>{if(!this.isConnected)return;if(this.editor?.dialog?.open)this.editor.setLanguage(language);for(const entry of this.portPresentations??[]){const title=`${tr('Port',language)} ${entry.number}`;if(entry.passive)entry.graphic.setAttribute('aria-label',title);else entry.graphic.setLanguage(language,title);}if(this.passiveDialog?.open)this.passiveDialog.setLanguage(language,`${tr('Port',language)} ${this.passiveNumber}`);if(this.lastError?.node.isConnected)globalThis.RackCardStudioTranslations.showError(this.lastError.node,this.lastError.error,language,this._hass);});}
  connectedCallback(){this.updateLanguage();this.connect();}
- disconnectedCallback(){this.generation++;this.stop?.();this.stop=null;this.client=null;this.editor?.close();this.passiveDialog?.close();this.holds.forEach(clear=>clear());this.holds=[];this.graphics=[];this.signature=null;releasePST(this);this.nestedPanels=[];this.content.replaceChildren();}
+ disconnectedCallback(){this.generation++;this.stop?.();this.stop=null;this.client=null;this.editor?.close();this.passiveDialog?.close();this.holds.forEach(clear=>clear());this.holds=[];this.graphics=[];this.signature=null;releasePST(this);this.invalidateSnapshot();this.content.replaceChildren();}
  getCardSize(){return this.cluster?.unit_size??1;}
- connect(){if(!this.isConnected||!this.config||!this._hass?.connection)return;const client=registryClient(this._hass);if(this.client===client)return;this.stop?.();this.client=client;this.stop=client.watch(()=>this.refresh());this.refresh();}
+ connect(){if(!this.isConnected||!this.config||!this._hass?.connection)return;const client=registryClient(this._hass);if(this.client===client)return;this.stop?.();this.client=client;this.invalidateSnapshot();this.content.replaceChildren();this.stop=client.watch(()=>this.refresh());this.refresh();}
  async refresh(){
   if(!this.client)return;const generation=++this.generation,client=this.client,id=this.currentId;
   try{
@@ -92,7 +92,8 @@ class EthernetNetworkCluster extends HTMLElement{
    throw Error('Registry changed during loading. Reload the card.');
   }catch(e){if(generation===this.generation&&this.isConnected)this.showError(e);}
  }
- showError(message){this.signature=null;this.graphics=[];this.holds.forEach(clear=>clear());this.holds=[];const box=document.createElement('div');box.style.cssText='color:var(--error-color,#f00);font-size:12px;padding:4px;white-space:normal';box.setAttribute('role','alert');globalThis.RackCardStudioTranslations.showError(box,message,this.localeLanguage,this._hass);this.lastError={node:box,error:message};this.content.replaceChildren(box);}
+ invalidateSnapshot(){this.stopPST?.();this.snapshot=null;this.cluster=null;this.registrySwitch=null;this.signature=null;this.renderGeneration=(this.renderGeneration??0)+1;this.editor?.close();this.passiveDialog?.close();this.graphics=[];this.nestedPanels=[];this.portPresentations=[];this.holds.forEach(clear=>clear());this.holds=[];}
+ showError(message){this.invalidateSnapshot();const box=document.createElement('div');box.style.cssText='color:var(--error-color,#f00);font-size:12px;padding:4px;white-space:normal';box.setAttribute('role','alert');globalThis.RackCardStudioTranslations.showError(box,message,this.localeLanguage,this._hass);this.lastError={node:box,error:message};this.content.replaceChildren(box);}
  openConfiguration(position=null){
   if(this._hass?.user?.is_admin!==true||!this.snapshot)return;
   if(this.editor?.dialog?.open)return;
@@ -100,13 +101,18 @@ class EthernetNetworkCluster extends HTMLElement{
   this.editor.open();
  }
  renderSnapshot(snapshot){
-  const {cluster:c0,definitions:d0,unit}=snapshot;const context=contextFor(this),c=resolved(c0,context),definitions=resolved(d0,context);
-  watchPST(this,()=>this.renderSnapshot(snapshot));
+  if(this.snapshot!==snapshot)return;const {cluster:c0,definitions:d0,unit}=snapshot;this.registrySwitch=unit;const context=contextFor(this),c=resolved(c0,context),definitions=resolved(d0,context);
+  watchPST(this,()=>{try{this.renderSnapshot(snapshot);}catch(e){this.showError(e);}});
   const signature=JSON.stringify([c,definitions,unit,this.config]);if(signature===this.signature)return;
   const passive=c.cluster_type!=='swi',tag=c.port_type==='sfp'?'sfp-port-graphic':'rj45-port-graphic';
   if(!passive&&(!customElements.get(tag)||!globalThis.RackCardStudioEthernetPorts))throw Error('Ethernet port graphics module is not loaded.');
   const language=this.localeLanguage??'en',byId=new Map(definitions.map(p=>[p.port_id,p]));
   const style=document.createElement('style');style.textContent=`:host{display:block;width:100%;min-width:0;box-sizing:border-box}.viewport{max-width:100%;overflow-x:auto;box-sizing:border-box}.outer{width:max-content;margin-inline:auto;box-sizing:border-box}.cluster{width:max-content;box-sizing:border-box;display:grid;align-items:start;justify-items:stretch}.port-stack{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0;justify-self:center;gap:1px;box-sizing:border-box}.label{font:inherit;font-size:9px;font-weight:bold;text-align:center;white-space:nowrap;line-height:9px;height:9px;flex:0 0 9px;width:100%;display:block;margin:0;padding:0;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}.port-stack:focus-visible{outline:2px solid var(--primary-color);outline-offset:1px}`;
+  const reserved=this.config.reserve_number_rows??[],planned=c.cluster_type==='custom'?[]:tracks(c,reserved),perimeterSize=c.perimeter===false?0:10;
+  if(reserved.length&&(c.cluster_type!=='con'||reserved.some(row=>row>c.rows)))throw Error('Reserved number rows require existing Console rows');
+  const plannedHeight=planned.reduce((n,t)=>n+t.height,0)+Math.max(0,planned.length-1)*vgap(c);
+  if(plannedHeight>clusterDimensions(c,reserved).height-perimeterSize)throw Error("Reserved number rows exceed Cluster height");
+  if(c.cluster_type==='con'&&!c.css&&!c.css_file&&reserved.length&&plannedHeight>tracks(c,[]).reduce((n,t)=>n+t.height,0)+Math.max(0,planned.length-1)*vgap(c)&& (c.panels??[]).some(p=>p.x<gridWidth(c)&&p.y<plannedHeight))throw Error("Reserved number rows overlap a Panel placement");
   const viewport=document.createElement('div');viewport.className='viewport';const outer=document.createElement('div');outer.className='outer';outer.style.padding=`${c.perimeter===false?0:c.padding_outside}px`;const dimensions=clusterDimensions(c,this.config.reserve_number_rows??[]);outer.style.setProperty('width',`${dimensions.width}px`,'important');outer.style.setProperty('height',`${dimensions.height}px`,'important');
   const grid=document.createElement('div');grid.className='cluster';grid.style.gridTemplateColumns=columnsCSS(c);grid.style.gridTemplateRows=(c.cluster_type==='custom'?[]:tracks(c,this.config.reserve_number_rows??[])).map(entry=>`${entry.height}px`).join(' ');grid.style.gap=`${vgap(c)}px ${hgap(c)}px`;grid.style.padding=`${c.perimeter===false?0:c.padding_inside+(c.show_border?0:c.border_width)}px`;grid.style.border=c.perimeter!==false&&c.show_border?`${c.border_width}px solid ${c.border_color}`:'none';grid.style.borderRadius=c.perimeter!==false&&c.show_border?`${c.border_radius}px`:'0';grid.style.backgroundColor=(c.background_color??'#000000')==='transparent'?'var(--rcs-rack-bg, transparent)':(c.background_color??'#000000');grid.style.color=c.background_color==='transparent'?'var(--rcs-rack-text, inherit)':contrastColor(c.background_color??'#000000');
   this.passiveDialog?.close();this.holds.forEach(clear=>clear());this.holds=[];
@@ -140,13 +146,14 @@ class EthernetNetworkCluster extends HTMLElement{
   }
   layout.forEach((entry,i)=>{if(entry.area){const area=informationArea(c,entry.area,byPosition);area.style.gridRow=String(i+1);area.style.gridColumn=`1 / span ${c.columns}`;grid.append(area);}});
   const perimeter=c.perimeter===false?0:10, contentWidth=dimensions.width-perimeter,contentHeight=dimensions.height-perimeter;
+
   // The frame keeps the agreed envelope; the layout lives in an isolated shadow root.
   grid.style.setProperty('width',`${dimensions.width-(c.perimeter===false?0:2*c.padding_outside)}px`,'important');
   grid.style.setProperty('height',`${dimensions.height-(c.perimeter===false?0:2*c.padding_outside)}px`,'important');
   grid.style.position='relative';grid.style.overflow='hidden';grid.style.alignContent='start';
   const panelLayer=document.createElement('div');panelLayer.className='panel-layer';panelLayer.style.cssText=`position:absolute;left:${c.perimeter===false?0:c.padding_inside+(c.show_border?0:c.border_width)}px;top:${c.perimeter===false?0:c.padding_inside+(c.show_border?0:c.border_width)}px;width:${contentWidth}px;height:${contentHeight}px;pointer-events:none;`;
   this.nestedPanels=(c.panels??[]).map(p=>{const panel=mountPanel(panelLayer,p,this);panel.style.pointerEvents='auto';return panel;});grid.append(panelLayer);
-  outer.append(grid);viewport.append(outer);this.cluster=c;this.graphics=graphics;this.portPresentations=presentations;this.lastError=null;this.signature=signature;this.content.replaceChildren(style,viewport);scopedCSS(this.content,c).catch(e=>console.error(e));
+  outer.append(grid);viewport.append(outer);this.cluster=c;this.graphics=graphics;this.portPresentations=presentations;this.lastError=null;this.signature=signature;this.content.replaceChildren(style,viewport);const renderGeneration=this.renderGeneration=(this.renderGeneration??0)+1;scopedCSS(this.content,c,()=>this.isConnected&&this.renderGeneration===renderGeneration&&this.snapshot===snapshot).catch(e=>console.error(e));
  }
 }
 if(!customElements.get('rackcardstudio-cluster'))customElements.define('rackcardstudio-cluster',EthernetNetworkCluster);

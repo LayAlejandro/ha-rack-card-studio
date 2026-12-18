@@ -762,6 +762,9 @@
     },
     "registry_rack_placement_requires_ears": {
       "message": "L’unità {p1} richiede staffe visibili o invisibili per il montaggio in un rack."
+    },
+    "registry_validation_detail": {
+      "message": "La richiesta al registro non è valida. Verifica la configurazione fornita: {detail}"
     }
   },
   "selector": {
