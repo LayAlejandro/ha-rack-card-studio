@@ -14,7 +14,7 @@ export class PSTContext extends EventTarget {
 // Appearance maps inside one component share precedence. Nested component records
 // (Panel components and grid positions) remain independent.
 const boundaries=new Set(['components','panels','actions','units','clusters']);
-const literalMaps=new Set(['config','colors','status_maps','default_colors','entities']);
+const literalMaps=new Set(['config','colors','status_maps','default_colors','entities','entity_units']);
 const structuredMaps=new Set(['bindings','ports','zone_overrides','pill_labels']);
 function latest(value,context){
  let chosen=null;

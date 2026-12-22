@@ -957,6 +957,98 @@
               "alternate_color": {
                 "type": "string",
                 "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "conditions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          },
+                          "operator": {
+                            "enum": [
+                              "eq",
+                              "ne",
+                              "number",
+                              "lt",
+                              "lte",
+                              "gt",
+                              "gte",
+                              "between"
+                            ]
+                          },
+                          "value": {
+                            "type": "string",
+                            "max_length": 512
+                          },
+                          "threshold": {
+                            "type": "number"
+                          },
+                          "upper": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "operator"
+                        ],
+                        "additional_properties": false,
+                        "visual_condition": true,
+                        "alternate_fields": []
+                      },
+                      "min_length": 1,
+                      "max_length": 16
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "percentage": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "percentage_sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          }
+                        },
+                        "additional_properties": false,
+                        "alternate_fields": []
+                      },
+                      "max_length": 16
+                    },
+                    "background": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "rate": {
+                      "type": "integer",
+                      "minimum": 2500,
+                      "maximum": 10000
+                    }
+                  },
+                  "required": [
+                    "conditions",
+                    "color"
+                  ],
+                  "additional_properties": false,
+                  "alternate_fields": []
+                },
+                "max_length": 64
               }
             },
             "additional_properties": false
@@ -1025,6 +1117,98 @@
               "alternate_color": {
                 "type": "string",
                 "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "conditions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          },
+                          "operator": {
+                            "enum": [
+                              "eq",
+                              "ne",
+                              "number",
+                              "lt",
+                              "lte",
+                              "gt",
+                              "gte",
+                              "between"
+                            ]
+                          },
+                          "value": {
+                            "type": "string",
+                            "max_length": 512
+                          },
+                          "threshold": {
+                            "type": "number"
+                          },
+                          "upper": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "operator"
+                        ],
+                        "additional_properties": false,
+                        "visual_condition": true,
+                        "alternate_fields": []
+                      },
+                      "min_length": 1,
+                      "max_length": 16
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "percentage": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "percentage_sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          }
+                        },
+                        "additional_properties": false,
+                        "alternate_fields": []
+                      },
+                      "max_length": 16
+                    },
+                    "background": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "rate": {
+                      "type": "integer",
+                      "minimum": 2500,
+                      "maximum": 10000
+                    }
+                  },
+                  "required": [
+                    "conditions",
+                    "color"
+                  ],
+                  "additional_properties": false,
+                  "alternate_fields": []
+                },
+                "max_length": 64
               }
             },
             "additional_properties": false
@@ -1093,6 +1277,98 @@
               "alternate_color": {
                 "type": "string",
                 "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "conditions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          },
+                          "operator": {
+                            "enum": [
+                              "eq",
+                              "ne",
+                              "number",
+                              "lt",
+                              "lte",
+                              "gt",
+                              "gte",
+                              "between"
+                            ]
+                          },
+                          "value": {
+                            "type": "string",
+                            "max_length": 512
+                          },
+                          "threshold": {
+                            "type": "number"
+                          },
+                          "upper": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "operator"
+                        ],
+                        "additional_properties": false,
+                        "visual_condition": true,
+                        "alternate_fields": []
+                      },
+                      "min_length": 1,
+                      "max_length": 16
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "percentage": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "percentage_sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          }
+                        },
+                        "additional_properties": false,
+                        "alternate_fields": []
+                      },
+                      "max_length": 16
+                    },
+                    "background": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "rate": {
+                      "type": "integer",
+                      "minimum": 2500,
+                      "maximum": 10000
+                    }
+                  },
+                  "required": [
+                    "conditions",
+                    "color"
+                  ],
+                  "additional_properties": false,
+                  "alternate_fields": []
+                },
+                "max_length": 64
               }
             },
             "additional_properties": false
@@ -1161,6 +1437,98 @@
               "alternate_color": {
                 "type": "string",
                 "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "conditions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          },
+                          "operator": {
+                            "enum": [
+                              "eq",
+                              "ne",
+                              "number",
+                              "lt",
+                              "lte",
+                              "gt",
+                              "gte",
+                              "between"
+                            ]
+                          },
+                          "value": {
+                            "type": "string",
+                            "max_length": 512
+                          },
+                          "threshold": {
+                            "type": "number"
+                          },
+                          "upper": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "operator"
+                        ],
+                        "additional_properties": false,
+                        "visual_condition": true,
+                        "alternate_fields": []
+                      },
+                      "min_length": 1,
+                      "max_length": 16
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "percentage": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "percentage_sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          }
+                        },
+                        "additional_properties": false,
+                        "alternate_fields": []
+                      },
+                      "max_length": 16
+                    },
+                    "background": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "rate": {
+                      "type": "integer",
+                      "minimum": 2500,
+                      "maximum": 10000
+                    }
+                  },
+                  "required": [
+                    "conditions",
+                    "color"
+                  ],
+                  "additional_properties": false,
+                  "alternate_fields": []
+                },
+                "max_length": 64
               }
             },
             "additional_properties": false
@@ -1229,6 +1597,98 @@
               "alternate_color": {
                 "type": "string",
                 "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "conditions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          },
+                          "operator": {
+                            "enum": [
+                              "eq",
+                              "ne",
+                              "number",
+                              "lt",
+                              "lte",
+                              "gt",
+                              "gte",
+                              "between"
+                            ]
+                          },
+                          "value": {
+                            "type": "string",
+                            "max_length": 512
+                          },
+                          "threshold": {
+                            "type": "number"
+                          },
+                          "upper": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "operator"
+                        ],
+                        "additional_properties": false,
+                        "visual_condition": true,
+                        "alternate_fields": []
+                      },
+                      "min_length": 1,
+                      "max_length": 16
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "percentage": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "percentage_sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          }
+                        },
+                        "additional_properties": false,
+                        "alternate_fields": []
+                      },
+                      "max_length": 16
+                    },
+                    "background": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "rate": {
+                      "type": "integer",
+                      "minimum": 2500,
+                      "maximum": 10000
+                    }
+                  },
+                  "required": [
+                    "conditions",
+                    "color"
+                  ],
+                  "additional_properties": false,
+                  "alternate_fields": []
+                },
+                "max_length": 64
               }
             },
             "additional_properties": false
@@ -1297,6 +1757,98 @@
               "alternate_color": {
                 "type": "string",
                 "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "conditions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          },
+                          "operator": {
+                            "enum": [
+                              "eq",
+                              "ne",
+                              "number",
+                              "lt",
+                              "lte",
+                              "gt",
+                              "gte",
+                              "between"
+                            ]
+                          },
+                          "value": {
+                            "type": "string",
+                            "max_length": 512
+                          },
+                          "threshold": {
+                            "type": "number"
+                          },
+                          "upper": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "operator"
+                        ],
+                        "additional_properties": false,
+                        "visual_condition": true,
+                        "alternate_fields": []
+                      },
+                      "min_length": 1,
+                      "max_length": 16
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "percentage": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "percentage_sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          }
+                        },
+                        "additional_properties": false,
+                        "alternate_fields": []
+                      },
+                      "max_length": 16
+                    },
+                    "background": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "rate": {
+                      "type": "integer",
+                      "minimum": 2500,
+                      "maximum": 10000
+                    }
+                  },
+                  "required": [
+                    "conditions",
+                    "color"
+                  ],
+                  "additional_properties": false,
+                  "alternate_fields": []
+                },
+                "max_length": 64
               }
             },
             "additional_properties": false
@@ -1365,6 +1917,98 @@
               "alternate_color": {
                 "type": "string",
                 "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "conditions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          },
+                          "operator": {
+                            "enum": [
+                              "eq",
+                              "ne",
+                              "number",
+                              "lt",
+                              "lte",
+                              "gt",
+                              "gte",
+                              "between"
+                            ]
+                          },
+                          "value": {
+                            "type": "string",
+                            "max_length": 512
+                          },
+                          "threshold": {
+                            "type": "number"
+                          },
+                          "upper": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "operator"
+                        ],
+                        "additional_properties": false,
+                        "visual_condition": true,
+                        "alternate_fields": []
+                      },
+                      "min_length": 1,
+                      "max_length": 16
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "percentage": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "percentage_sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          }
+                        },
+                        "additional_properties": false,
+                        "alternate_fields": []
+                      },
+                      "max_length": 16
+                    },
+                    "background": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "rate": {
+                      "type": "integer",
+                      "minimum": 2500,
+                      "maximum": 10000
+                    }
+                  },
+                  "required": [
+                    "conditions",
+                    "color"
+                  ],
+                  "additional_properties": false,
+                  "alternate_fields": []
+                },
+                "max_length": 64
               }
             },
             "additional_properties": false
@@ -1433,6 +2077,98 @@
               "alternate_color": {
                 "type": "string",
                 "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "conditions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          },
+                          "operator": {
+                            "enum": [
+                              "eq",
+                              "ne",
+                              "number",
+                              "lt",
+                              "lte",
+                              "gt",
+                              "gte",
+                              "between"
+                            ]
+                          },
+                          "value": {
+                            "type": "string",
+                            "max_length": 512
+                          },
+                          "threshold": {
+                            "type": "number"
+                          },
+                          "upper": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "operator"
+                        ],
+                        "additional_properties": false,
+                        "visual_condition": true,
+                        "alternate_fields": []
+                      },
+                      "min_length": 1,
+                      "max_length": 16
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "percentage": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "percentage_sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          }
+                        },
+                        "additional_properties": false,
+                        "alternate_fields": []
+                      },
+                      "max_length": 16
+                    },
+                    "background": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "rate": {
+                      "type": "integer",
+                      "minimum": 2500,
+                      "maximum": 10000
+                    }
+                  },
+                  "required": [
+                    "conditions",
+                    "color"
+                  ],
+                  "additional_properties": false,
+                  "alternate_fields": []
+                },
+                "max_length": 64
               }
             },
             "additional_properties": false
@@ -1501,6 +2237,98 @@
               "alternate_color": {
                 "type": "string",
                 "pattern": "#?[0-9a-fA-F]{6}"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "conditions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          },
+                          "operator": {
+                            "enum": [
+                              "eq",
+                              "ne",
+                              "number",
+                              "lt",
+                              "lte",
+                              "gt",
+                              "gte",
+                              "between"
+                            ]
+                          },
+                          "value": {
+                            "type": "string",
+                            "max_length": 512
+                          },
+                          "threshold": {
+                            "type": "number"
+                          },
+                          "upper": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "operator"
+                        ],
+                        "additional_properties": false,
+                        "visual_condition": true,
+                        "alternate_fields": []
+                      },
+                      "min_length": 1,
+                      "max_length": 16
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "percentage": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "percentage_sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          }
+                        },
+                        "additional_properties": false,
+                        "alternate_fields": []
+                      },
+                      "max_length": 16
+                    },
+                    "background": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "rate": {
+                      "type": "integer",
+                      "minimum": 2500,
+                      "maximum": 10000
+                    }
+                  },
+                  "required": [
+                    "conditions",
+                    "color"
+                  ],
+                  "additional_properties": false,
+                  "alternate_fields": []
+                },
+                "max_length": 64
               }
             },
             "additional_properties": false
@@ -2315,6 +3143,640 @@
         },
         "additional_properties": false,
         "default": {}
+      },
+      "entity_units": {
+        "type": "object",
+        "properties": {
+          "acceptable_frames": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "admin_status": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "alias": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "cable_a_distance": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "cable_a_status": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "cable_b_distance": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "cable_b_status": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "cable_c_distance": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "cable_c_status": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "cable_d_distance": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "cable_d_status": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "cable_distance": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "cable_status": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "configured_speed": {
+            "enum": [
+              "bps",
+              "kbps",
+              "Mbps",
+              "Gbps",
+              "Tbps",
+              "Pbps",
+              "Ebps",
+              "Zbps",
+              "Ybps"
+            ]
+          },
+          "dldp_protocol": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "duplex": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "eee": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "faults": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "flow_control": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "health": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "igmp_snooping": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "ingress_filtering": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "lacp_priority": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "lacp_status": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "lag_membership": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "lag_type": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "last_connection_change": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "loopback_state": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "mac_address": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "mld_snooping": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "mtu": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_bias_current": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_bias_current_alarm": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_bias_current_high_alarm": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_bias_current_high_warning": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_bias_current_low_alarm": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_bias_current_low_warning": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_loss_signal": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_module_status": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_rx_power": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_rx_power_alarm": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_rx_power_high_alarm": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_rx_power_high_warning": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_rx_power_low_alarm": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_rx_power_low_warning": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_temperature": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_temperature_alarm": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_temperature_high_alarm": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_temperature_high_warning": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_temperature_low_alarm": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_temperature_low_warning": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_tx_fault": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_tx_power": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_tx_power_alarm": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_tx_power_high_alarm": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_tx_power_high_warning": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_tx_power_low_alarm": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_tx_power_low_warning": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_voltage": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_voltage_alarm": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_voltage_high_alarm": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_voltage_high_warning": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_voltage_low_alarm": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "optical_voltage_low_warning": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "poe_blink_percentage": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "poe_capacity": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "poe_class": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "poe_current": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "poe_enabled": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "poe_faults": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "poe_limit": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "poe_power": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "poe_priority": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "poe_standard": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "poe_status": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "poe_voltage": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "port_isolation": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "primary_vlan": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "private_vlan_role": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "pvid": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "rx_bytes": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "rx_discards": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "rx_errors": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "rx_speed": {
+            "enum": [
+              "bps",
+              "kbps",
+              "Mbps",
+              "Gbps",
+              "Tbps",
+              "Pbps",
+              "Ebps",
+              "Zbps",
+              "Ybps"
+            ]
+          },
+          "rx_total_packets": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "rx_utilization_calculated": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "secondary_vlans": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "speed": {
+            "enum": [
+              "bps",
+              "kbps",
+              "Mbps",
+              "Gbps",
+              "Tbps",
+              "Pbps",
+              "Ebps",
+              "Zbps",
+              "Ybps"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "stp_role": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "stp_state": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "tagged_vlans": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "tx_bytes": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "tx_discards": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "tx_errors": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "tx_speed": {
+            "enum": [
+              "bps",
+              "kbps",
+              "Mbps",
+              "Gbps",
+              "Tbps",
+              "Pbps",
+              "Ebps",
+              "Zbps",
+              "Ybps"
+            ]
+          },
+          "tx_total_packets": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "tx_utilization_calculated": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "untagged_vlans": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          },
+          "vlan_priority": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 32,
+            "pattern": "[^\\x00-\\x1f\\x7f]+"
+          }
+        },
+        "additional_properties": false
       }
     },
     "required": [

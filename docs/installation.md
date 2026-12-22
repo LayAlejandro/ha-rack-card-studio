@@ -10,7 +10,7 @@ Requires Home Assistant 2026.12 or later. RackCardStudio is one integration; no 
 4. Confirm the setup form. No additional settings or credentials are required. Only one configuration entry is supported.
 5. Open **Settings → Tools → Actions** to create component definitions, then add RackCardStudio cards to a dashboard. Follow the [user guide](user-guide.md) for the available workflows.
 
-RackCardStudio reads existing Home Assistant entity states and responds to registry actions and change events. It does not poll equipment. The polling preference in System options is disabled when the configuration entry is created; changing it later does not enable an equipment polling mechanism. Reloading or restarting the integration does not overwrite a user's preference.
+RackCardStudio reads existing Home Assistant entity states and responds to registry actions and change events. It does not poll equipment. See [live data and graphical updates](technical/live-data.md) for the frontend update lifecycle and source responsibilities. The polling preference in System options is disabled when the configuration entry is created; changing it later does not enable an equipment polling mechanism. Reloading or restarting the integration does not overwrite a user's preference.
 
 For manual installation, copy the supplied `custom_components/rackcardstudio/` folder into `/config/custom_components/`, restart HA, and add the integration as described above. Do not add `rackcardstudio:` to `configuration.yaml`.
 

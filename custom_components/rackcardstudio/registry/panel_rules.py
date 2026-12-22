@@ -45,7 +45,7 @@ def normalize(record, type_code, common):
         kind_fields={
             'table':{'html','bindings','css'}, 'card':{'config'},
             'media':{'source','media_type','fit','horizontal_alignment','vertical_alignment','alt','autoplay','loop','muted','controls'},
-            'graphic':{'icon','colors'}, 'indicator':{'icon','entity','colors'},
+            'graphic':{'icon','colors'}, 'indicator':{'icon','entity','colors','rules'},
             'text':{'entity','text'}, 'port':{'port_id','port_number','orientation','graphic_style'},
         }
         for field in component:

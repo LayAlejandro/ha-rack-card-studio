@@ -21,13 +21,13 @@ An alternate key is defined in the same mapping as its primary field. The key ha
 
 | Location | Eligible property names |
 |---|---|
-| Ethernet definition and its nested settings | `entities`, `default_colors`, `zone_overrides`, `pill_labels`, `blink_enabled`, `blink_timing`; nested `entity`, `color_entity`, `percentage_entity`, `background_entity`, `alternate_color_entity`, `color`, `text`, `percentage`, `background`, `steps`, `alternate_steps`, `cycles`, `alternate_cycles`, `rate`, `alternate_color` where the primary field is defined. |
+| Ethernet definition and its nested settings | `entities`, `entity_units`, `default_colors`, `zone_overrides`, `pill_labels`, `blink_enabled`, `blink_timing`; nested `entity`, `color_entity`, `percentage_entity`, `background_entity`, `alternate_color_entity`, `color`, `text`, `percentage`, `background`, `steps`, `alternate_steps`, `cycles`, `alternate_cycles`, `rate`, `alternate_color`, `rules` where the primary field is defined. |
 | Cluster definition | `background_color`, `border_color`; passive port record: `outline`, `bg`; indicator rows: `border_color`. |
-| Panel definition and components | `background_color`; applicable component and binding fields `entity`, `text`, `color`, `colors`, `background_color`, `border_color`, `opacity`, `visible`, `fallback_color`; `source` only for an image media component. |
+| Panel definition and components | `background_color`; applicable component and binding fields `entity`, `text`, `color`, `colors`, `background_color`, `border_color`, `opacity`, `visible`, `fallback_color`, `rules`; `source` only for an image media component. |
 | Equipment Unit | `border_color` only. |
 | Other Units and Racks | None. |
 
-Changes to geometry, identifier fields, action definitions and layout controls are not supported as alternate states.
+Changes to geometry, identifier fields, action definitions and layout controls are not supported as alternate states. Whole graphical rule lists may be replaced; individual rule fields, conditions and percentage-source fields cannot contain alternate properties.
 
 ## Panel image alternates
 

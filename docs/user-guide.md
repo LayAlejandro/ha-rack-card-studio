@@ -1,8 +1,12 @@
 # User guide
 
-Applicable version: RackCardStudio 0.9.8.
+Applicable version: RackCardStudio 0.10.0.
 
 RackCardStudio separates equipment appearance from the source of its live information. Define components once in the registry, then display them in a Home Assistant dashboard using their assigned IDs. A Rack contains Units, a Unit contains Clusters, and Clusters can contain Panels, including nested Panels. Ethernet Port Definitions supply the data and behavior for active ports.
+
+### How live information reaches the rack
+
+The source integration supplies entity states and attributes to Home Assistant. Home Assistant delivers changes to the dashboard, and RackCardStudio updates its graphics, text and open popups from those values. Editing registry definitions and selecting a PST display mode also update the presentation; local blink timers animate it without requesting more equipment data. RackCardStudio neither polls the hardware nor checks whether a sensor is working. A named attribute is read independently of its parent entity's state. See [live data and graphical updates](technical/live-data.md) and [conditional graphical rules](technical/visual-rules.md).
 
 ## 1. Prepare Home Assistant
 

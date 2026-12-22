@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),context=vm.createContext({console,window:{addEventListener(){},matchMedia(){return {}}},document:{addEventListener(){}},HTMLElement:class{attachShadow(){}},customElements:{get(){},define(name,ctor){this[name]=ctor;}},setTimeout,clearTimeout,setInterval,clearInterval,performance});
+vm.runInContext(fs.readFileSync(path.join(root,'custom_components/rackcardstudio/frontend/visual-rules.js'),'utf8').replace(/^export /gm,'').replace('const own=','const visualOwn=').replace(/\bown\(/g,'visualOwn('),context);
 vm.runInContext(fs.readFileSync(path.join(root,'custom_components/rackcardstudio/frontend/ethernet-port.js'),'utf8').replace(/^(?:import|export) .*;$/gm,''),context);
 const api=context.RackCardStudioEthernetPorts, plain=x=>JSON.parse(JSON.stringify(x));
 const schema=JSON.parse(fs.readFileSync(path.join(root,'custom_components/rackcardstudio/schemas/ethernet_ports.json'),'utf8'));
@@ -23,4 +24,23 @@ test('fixed graphic and hit target dimensions',()=>{const src=fs.readFileSync(pa
 test('generic placement needs no manufacturer polling adapter',()=>{const opts=api.options(def(),placement);assert.equal(opts.port,47);assert.equal(opts.backend,undefined);assert.equal(opts.backend_port,undefined);});
 test('obsolete registry transport absent',()=>{const src=fs.readFileSync(path.join(root,'custom_components/rackcardstudio/frontend/ethernet-port.js'),'utf8');assert.ok(!src.includes('ethernet_registry/'));assert.ok(!src.includes('switch_id'));assert.equal(context.EthernetRegistryClient,undefined);const card=new context.customElements['ethernet-port']();card.setConfig({port:1,entities:{}});assert.equal(card.config.port,1);});
 test('unit VLAN colors remain available without old registry',()=>{const m=api.model({states:{'sensor.example_pvid':{state:'7',attributes:{}}}},def({entities:{pvid:'sensor.example_pvid'}}),{...placement,registry_switch:{assign_vlan_colors:true,vlans:[{id:7,color:'#123456'}]}});assert.equal(m.colors['port-bg'],'#123456');});
+test('attributes remain independent of parent health, explicit speed units and partial traffic',()=>{
+ const h={states:{'sensor.port':{state:'Unknown',attributes:{admin:'Enabled',link:'Connected',speed:1000000000,rx:13,alias:'Unknown device'}}}};
+ const d=def({entities:{admin_status:'sensor.port:admin',status:'sensor.port:link',speed:'sensor.port:speed',rx_utilization_calculated:'sensor.port:rx',alias:'sensor.port:alias'},entity_units:{speed:'bps'}});
+ const m=api.model(h,d,placement);assert.equal(m.colors['link-status'],'#00FF66');assert.equal(m.animations['link-status'][0],13);assert.equal(m.alias,'Unknown device');assert.equal(api.popup(d,placement).groups[0].sensors.find(r=>r.field==='speed').unit,'bps');
+ h.states['sensor.port'].state='unavailable';assert.equal(api.model(h,d,placement).colors['link-status'],'#00FF66');
+});
+test('ordered multi-condition numeric rules and max percentage',()=>{
+ const h={states:{'sensor.port':{state:'unknown',attributes:{link:'Connected',speed:1000000000,rx:13,tx:35}}}};
+ const d=def({zone_overrides:{'link-status':{color:'#303538',percentage:0,rules:[{conditions:[{entity:'sensor.port:link',operator:'eq',value:'connected'},{entity:'sensor.port:speed',operator:'gte',threshold:1000000000}],color:'#00FF66',percentage_sources:[{entity:'sensor.port:rx'},{entity:'sensor.port:tx'}],background:'#303538'},{conditions:[{entity:'sensor.port:speed',operator:'number'}],color:'#FFCC00'}]}}});
+ let m=api.model(h,d,placement);assert.equal(m.colors['link-status'],'#00FF66');assert.equal(m.animations['link-status'][0],35);
+ delete h.states['sensor.port'].attributes.tx;m=api.model(h,d,placement);assert.equal(m.animations['link-status'][0],13);
+ delete h.states['sensor.port'];m=api.model(h,d,placement);assert.equal(m.colors['link-status'],'#303538');assert.equal(m.animations['link-status'],undefined);
+});
+test('numeric and missing-value boundaries',()=>{
+ const fn=vm.runInContext('matchesCondition',context),h={states:{'sensor.uptime':{state:'0',attributes:{}},'sensor.other':{state:'unknown',attributes:{x:0}}}};
+ assert.equal(fn(h,{entity:'sensor.uptime',operator:'gte',threshold:0}),true);assert.equal(fn(h,{entity:'sensor.other:x',operator:'between',threshold:0,upper:0}),true);
+ assert.equal(fn(h,{entity:'sensor.other',operator:'number'}),false);assert.equal(fn(h,{operator:'ne',value:'off'}),false);assert.equal(fn(h,{entity:'sensor.other:absent',operator:'ne',value:'off'}),false);
+ assert.equal(fn(h,{entity:'sensor.other',operator:'eq',value:'Unknown'}),true);
+});
 (async()=>{const returned=[{port_id:'epc_rj45_0'}];const response=await api.catalog({callWS:async request=>{assert.equal(request.type,'call_service');assert.equal(request.return_response,true);assert.equal(request.service_data.type,'rj45');return {response:{components:{ethernet_ports:returned}}};}},'rj45');assert.deepEqual(response,returned);tests++;console.log('PASS filtered HA action catalog');console.log(`${tests} renderer tests passed`);})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -4,7 +4,7 @@ import json, re
 from .validation import require
 GRAPHICS=json.loads(Path(__file__).with_name('graphic_dimensions.json').read_text())
 GRAPHIC_COLORS=json.loads(Path(__file__).with_name('graphic_colors.json').read_text())
-ALTERNATE_FIELDS={'entity','entities','color_entity','percentage_entity','background_entity','alternate_color_entity','text','color','colors','background_color','border_color','face_color','bg_color','ear_color','opacity','visible','outline','bg','default_colors','zone_overrides','pill_labels','blink_enabled','blink_timing','fallback_color','percentage','background','steps','alternate_steps','cycles','alternate_cycles','rate','alternate_color'}
+ALTERNATE_FIELDS={'rules','entity_units','entity','entities','color_entity','percentage_entity','background_entity','alternate_color_entity','text','color','colors','background_color','border_color','face_color','bg_color','ear_color','opacity','visible','outline','bg','default_colors','zone_overrides','pill_labels','blink_enabled','blink_timing','fallback_color','percentage','background','steps','alternate_steps','cycles','alternate_cycles','rate','alternate_color'}
 
 def graphic_size(kind, passive=False):
     if kind in ('rj45','sfp'):
@@ -105,12 +105,12 @@ def filter_entities(value,can_read):
     for k,v in value.items():
         m=re.fullmatch(r'alternate_state_([a-z0-9]+)_([a-z0-9]+)_([a-z0-9]+)_(.+)',k)
         field=m[4] if m else k
-        if field in ('config','colors','status_maps','default_colors'):
+        if field in ('config','colors','status_maps','default_colors','entity_units'):
             out[k]=v;continue
         if field in ('bindings','ports','zone_overrides','pill_labels') and isinstance(v,dict):
             out[k]={name:filter_entities(item,can_read) for name,item in v.items()}
             if field=='bindings':
-                out[k]={name:item for name,item in out[k].items() if 'entity' in item or any(key.startswith('alternate_state_') and key.endswith('_entity') for key in item)}
+                out[k]={name:item for name,item in out[k].items() if 'entity' in item or any(key.startswith('alternate_state_') and key.endswith('_entity') for key in item) or any(key=='rules' or key.startswith('alternate_state_') and key.endswith('_rules') for key in item)}
             continue
         if field=='fault_rules' and isinstance(v,list):
             out[k]=[filter_entities(a,can_read) for a in v if 'entity' in a and can_read(a['entity'].split(':',1)[0])];continue

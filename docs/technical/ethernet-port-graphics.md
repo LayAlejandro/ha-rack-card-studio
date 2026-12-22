@@ -47,7 +47,7 @@ All four alternate values and both jack values are accepted for `rj45` and `sfp`
 
 ### Link status and speed
 
-The predefined model uses actual connection status and negotiated speed, not configured speed. When the port is administratively enabled and connected, known negotiated speeds use the following colors. RX and TX utilization must both be finite for activity blinking. Missing utilization leaves the speed color solid. Disabled ports use dark gray; enabled ports reporting `disconnected`, `not present`, `lower layer down` or `dormant` use sand; other unrecognized or unavailable states use neutral gray.
+The predefined model uses actual connection status and negotiated speed, not configured speed. When the port is administratively enabled and connected, known negotiated speeds use the following colors. The highest available finite RX or TX utilization controls activity blinking. If neither is available the speed color remains solid. Disabled ports use dark gray; enabled ports reporting `disconnected`, `not present`, `lower layer down` or `dormant` use sand; other unrecognized or unavailable states use neutral gray.
 
 | Mbps | Color |
 |---:|---|
@@ -105,6 +105,8 @@ With `alternate_mode: optical`, reported alarm or transmitter/module fault uses 
 | `cycles` | Existing timing or `1` | Integer 1–5 |
 | `alternate_cycles` | Existing timing or `0` | Integer 0–5 |
 | `rate` | Existing timing or `2500` | Integer 2500–10000 milliseconds |
+
+Each zone also accepts an optional `rules` list (up to 64 ordered [conditional graphical rules](visual-rules.md)). A matching rule overrides its color and animation; otherwise the ordinary override applies.
 
 Entity references follow the [association syntax](ethernet-port-associations.md#binding-syntax) but may point to any suitable HA entity or attribute, independently of the standardized association catalog. A valid entity reading takes precedence over the fixed value; an unavailable or invalid reading falls back to the supplied fixed value, then the predefined model. `percentage: 0` explicitly requests a solid color. Colors and animations are evaluated from current HA states. `blink_enabled: false` disables every animation, including overrides. Reduced-motion preference also suppresses animation in the renderer.
 

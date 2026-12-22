@@ -1,6 +1,6 @@
 # Limitations and considerations
 
-RackCardStudio represents home and homelab equipment within Home Assistant. It provides a credible functional representation rather than exact manufacturer replicas. It uses Home Assistant entities and does not discover equipment or independently collect hardware telemetry. It is not a DCIM, asset inventory, IP address management or cable tracing system.
+RackCardStudio represents home and homelab equipment within Home Assistant. It provides a credible functional representation rather than exact manufacturer replicas. It uses Home Assistant entities and does not discover equipment, independently collect hardware telemetry, test the source sensor or verify the accuracy or freshness of supplied data. It is not a DCIM, asset inventory, IP address management or cable tracing system.
 
 ## Requirements and dimensions
 

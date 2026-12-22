@@ -147,7 +147,13 @@ def validate_value(value, rule, schema, path="value"):
         require(isinstance(value, str) and re.fullmatch(rule["pattern"], value) is not None,
                 message('registry_value_invalid_format', p1=path))
     if type(value) is dict and ("properties" in rule or "required" in rule or "additional_properties" in rule):
-        return validate_fields(value, rule, schema, path)
+        result = validate_fields(value, rule, schema, path)
+        if rule.get('visual_condition'):
+            op = result['operator']
+            required = {'value'} if op in ('eq','ne') else {'threshold','upper'} if op == 'between' else {'threshold'} if op != 'number' else set()
+            require(set(result) - {'entity','operator'} == required, f'Invalid graphical condition operands: {path}')
+            require(op != 'between' or result['threshold'] <= result['upper'], f'Invalid graphical condition range: {path}')
+        return result
     if type(value) is list and "items" in rule:
         return [validate_value(v, rule["items"], schema, f"{path}[{i}]") for i, v in enumerate(value)]
     return copy.deepcopy(value)

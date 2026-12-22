@@ -1,7 +1,7 @@
 # RackCardStudio — AI functional reference
 
 - Product: RackCardStudio.
-- Applicable version: 0.9.8.
+- Applicable version: 0.10.0.
 - Environment: Home Assistant 2026.12 or later.
 - Purpose: Construct and use supported RackCardStudio definitions, dashboard configurations, actions and equipment layouts. RackCardStudio represents equipment and displays Home Assistant entity values.
 - Interface boundary: Use only documented actions, fields, types and values. Do not infer an interface from similar products. This reference is independent of AI provider or model.
@@ -79,6 +79,63 @@ lovelace:
 
 - RackCardStudio uses fixed equipment dimensions. The dashboard scrolls horizontally when needed and vertically for tall racks. This also applies in the HA Companion App; no automatic graphic scaling is performed. Embedded custom HA cards still need their own installed resources. See language preferences and registry operations.
 
+
+## Live data and graphical updates
+
+- Source: Existing Home Assistant entity states and attributes. No source-specific coupling, equipment polling, SNMP, automation triggers, source viewer registration or freshness checks.
+- Registry validation: Definition syntax, geometry, reference syntax, supported properties and operands; no requirement for a sensor to exist or report a working, fresh or accurate value.
+- Data flow:
+  - Equipment or other source → source integration's own events or polling → HA entities → frontend `hass` object → Rack / Unit / Cluster / Panel / ports → graphical properties and popup values.
+  - Initial load: Request authorized definition and read current frontend data.
+  - HA update: Propagate current `hass` to descendants and update associated display properties and open popups without rewriting definitions.
+  - Registry mutation: Subscribed cards request fresh authorized definitions.
+  - PST event: Select appearance and re-evaluate current data; `default` restores primary properties.
+  - Browser timers: Animate graphical colors; no equipment requests. Reduced motion suppresses animation; detachment cancels timers.
+- Reading semantics:
+  - Named attribute: Read the exact attribute independently of parent entity state, including `unknown` and `unavailable`.
+  - Direct reference: Read state; Ethernet associations, ordinary overrides and popup readers prefer a non-null `value` attribute when present.
+  - Missing entity or missing/null attribute: Missing reading; configured fallback applies.
+  - Explicit `unknown` or `unavailable` text: A supplied value; can be matched by an explicit string condition. Not coerced to zero.
+  - Permission filtering: Remove unauthorized references independently, including nested rules. Missing conditions cannot match; missing percentage sources contribute no value.
+  - Source responsibility: Collection, accuracy, freshness, refresh policy and actual hardware state.
+
+## Conditional graphical rules
+
+- Supported locations:
+  - Ethernet `zone_overrides.<zone>.rules`: Match overrides the zone's color and animation after predefined and fault logic; no match retains ordinary override.
+  - Custom Panel indicator `components[].rules`: Match overrides native indicator color and animation; no match uses exact raw `colors`, then `color`, then `#999999`.
+  - Table or custom Table component `bindings.<key>.rules`: Match supplies `data-color` or `data-background` color; no match uses exact raw `colors`, then `fallback_color` (default `#999999`). Does not change text.
+- `rules`:
+  - Type: Ordered array, optional, default empty, 0–64 entries.
+  - Evaluation: First rule whose entire condition list matches; no merging. Read raw state or named attribute without `status_maps` or translation.
+  - Rule fields (no others accepted):
+    - `conditions`: Required array, 1–16 objects.
+      - `entity`: Optional reference, 1–512 characters, same syntax as Ethernet associations. Omission creates an unbound condition.
+      - `operator`: Required enum `eq`, `ne`, `number`, `lt`, `lte`, `gt`, `gte`, `between`.
+      - `value`: Required only for `eq`, `ne`; string 0–512 characters; prohibited otherwise.
+      - `threshold`: Required only for `lt`, `lte`, `gt`, `gte`, `between`; finite number; prohibited otherwise.
+      - `upper`: Required only for `between`; finite number at least `threshold`; prohibited otherwise.
+      - Match semantics:
+        - `eq`, `ne`: Scalar string equality or inequality, case-insensitive and trimmed. Missing/unbound/null never matches either.
+        - `number`: Finite numeric value or decimal/scientific numeric string.
+        - `lt`, `lte`, `gt`, `gte`: Numeric comparison with `threshold`.
+        - `between`: Inclusive range `threshold` through `upper`.
+        - Numeric comparisons reject booleans, empty text, objects, arrays, nonnumeric strings and unit suffixes. Use source units for thresholds; `entity_units` does not convert rules.
+    - `color`: Required string `#RRGGBB` (six hexadecimal digits).
+    - `percentage`: Optional finite number 0–100, default 0; Ethernet and indicator only.
+    - `percentage_sources`: Optional array 0–16, default empty; Ethernet and indicator only.
+      - Each object has optional `entity` with association syntax; no other fields.
+      - Use maximum available finite source number (also accepts `%` suffix); clamp 0–100. If none, use `percentage` or 0.
+    - `background`: Optional `#RRGGBB`; Ethernet ordinary zone background fallback; indicator `#303538`.
+    - `rate`: Optional integer 2500–10000 milliseconds; Ethernet zone/preset fallback or 2500; indicator 2500.
+    - Table restriction: Only `conditions` and `color` accepted.
+  - Animation: Positive resolved percentage uses existing blink timing. Ethernet retains configured steps/cycles and alternate color sequence; Panel indicator uses one primary and one background step. Zero is solid. Ethernet `blink_enabled: false` and browser reduced motion suppress animation.
+  - PST: Whole rule list can be replaced by `alternate_state_P_S_T_rules` at supported locations. No individual rule, condition or source fields accept alternate keys.
+  - Sharing: Portable zone/indicator rules retain operands and colors but remove entity references; Table binding maps are removed. Rebind locally. Permission filtering removes unreadable references without converting absent conditions into matches.
+- Examples of generic usage:
+  - Powered-on indication: `gte` with `threshold: 0` on a reported uptime number; fallback neutral. Does not establish freshness or independently determine physical power.
+  - Low remaining power budget: `lte` with a device-author-selected threshold in the source unit.
+  - Activity: `percentage_sources` referencing RX/TX utilization; maximum of available values.
 
 ## Identifiers
 
@@ -608,6 +665,12 @@ data:
   - Required: No
   - Default: `{}`
   - Accepted values / range: Mapping of zone names to fixed or entity-driven colors and blinking settings. See overrides.
+- Parameter: `entity_units`
+  - Required: No
+  - Effective default: Empty mapping
+  - Accepted keys: Same standardized association roles as `entities`.
+  - Values: Nonempty unit strings, maximum 32 characters, no ASCII control characters. For `speed`, `configured_speed`, `rx_speed`, `tx_speed`: `bps`, `kbps`, `Mbps`, `Gbps`, `Tbps`, `Pbps`, `Ebps`, `Zbps`, `Ybps` only.
+  - Priority: Explicit unit, then value suffix, then direct entity unit metadata. Does not alter source state or raw rule thresholds.
 - Parameter: `status_maps`
   - Required: No
   - Default: `{}`
@@ -698,7 +761,7 @@ data:
 
 ### Information popups
 
-- Information popups use configured associations only. Missing or unavailable configured entities are displayed as unavailable; an unknown state is shown as unknown. Unconfigured fields are omitted. Names, values and labels are rendered as text.
+- Information popups use configured associations only. Missing entities or missing/null attributes display unavailable; an explicit unknown/unavailable reading is shown as such. Named attributes are independent of parent state. Unconfigured fields are omitted. Names, values and labels are rendered as text.
 
 ### Examples
 
@@ -775,6 +838,10 @@ data:
           - Required: No; conditional rules may apply
           - Minimum: 2500
           - Maximum: 10000
+- `entity_units`
+  - Type: object
+  - Required: No
+  - Keys and values: See Ethernet `entity_units` parameter above; no arbitrary roles.
 - `zone_overrides`
   - Type: object
   - Required: No; conditional rules may apply
@@ -786,6 +853,7 @@ data:
       - Required: No; conditional rules may apply
       - Other keys: Rejected
       - Fields:
+        - `rules`: Optional conditional graphical rule list; see full specification above.
         - `alternate_color`, `background`, `color`
           - Type: string
           - Required: No; conditional rules may apply
@@ -926,7 +994,7 @@ data:
 
 ### Binding syntax
 
-- Each binding is a nonempty string, at most 512 characters, matching `domain.object_id` or `domain.object_id:attribute`. Domain starts with a lowercase ASCII letter; domain and object ID use lowercase ASCII letters, digits and underscores. The optional attribute is nonempty and may not contain a colon or ASCII control character. An attribute reference reads that exact attribute; without an attribute, an entity’s `value` attribute takes precedence when present, otherwise its state is read. The popup uses the entity unit of measurement for direct values and any explicit unit suffix on a reading. An absent or unavailable configured entity remains unavailable; an unknown state remains unknown. Do not use an empty binding to disable a field: omit its key.
+- Each binding is a nonempty string, at most 512 characters, matching `domain.object_id` or `domain.object_id:attribute`. Domain starts with a lowercase ASCII letter; domain and object ID use lowercase ASCII letters, digits and underscores. The optional attribute is nonempty and may not contain a colon or ASCII control character. An attribute reference reads that exact attribute; without an attribute, an entity’s `value` attribute takes precedence when present, otherwise its state is read. Named attributes are read independently of parent state. Missing entities or missing/null attributes use unavailable. Explicit unknown/unavailable text remains a supplied value. Unit priority is explicit `entity_units` entry, value suffix, then direct entity unit metadata; bare speed defaults to Mbps. Do not use an empty binding to disable a field: omit its key.
 
 - Configured readings appear in the information popup. Unconfigured rows are omitted. The display preserves source text and normalizes recognized numeric, speed and data values; arrays are displayed as comma-separated values. The color model normalizes interpreted state text for comparison (case-insensitive). `status_maps` optionally maps vendor values to those expected by the model without modifying the source entity. A role’s status map is retained if any primary or alternate entity for that role is readable. The units listed below describe the conventional reading, not an additional restriction on HA entity IDs.
 
@@ -1373,7 +1441,7 @@ data:
 - `speed`, `configured_speed`, `rx_speed` and `tx_speed` are displayed using decimal scaling from recognized source units `bps`, `kbps`, `Mbps`, `Gbps`, `Tbps`, `Pbps`, `Ebps`, `Zbps`, `Ybps`. The link-speed color model recognizes the negotiated speed from `speed`; a bare numeric value is interpreted as Mbps.
 - `rx_bytes` and `tx_bytes` use decimal data units `B`, `KB`, `MB`, `GB`, `TB`, `PB`, `EB`, `ZB`, `YB`.
 - Numeric presentation uses up to three decimals, no trailing zeros and comma thousands separators. Packet totals may be scaled by powers of 1,000. Text and unknown/unavailable readings are not converted to invented numbers.
-- Utilization uses percentages; link blinking uses the maximum of both configured finite utilization values. PoE blinking uses an explicit percentage when present or derives it from power and capacity. The display clamps model percentages to 0–100.
+- Utilization uses percentages; link blinking uses the maximum of available finite utilization values. PoE blinking uses an explicit percentage when present or derives it from power and capacity. The display clamps model percentages to 0–100.
 - Optical threshold values are displayed as supplied. The predefined optical indication uses reported alarms and module/LOS/TX-fault status; it does not infer threshold alarms from raw measurements.
 
 
@@ -1483,7 +1551,7 @@ data:
 
 #### Link status and speed
 
-- The predefined model uses actual connection status and negotiated speed, not configured speed. When the port is administratively enabled and connected, known negotiated speeds use the following colors. RX and TX utilization must both be finite for activity blinking. Missing utilization leaves the speed color solid. Disabled ports use dark gray; enabled ports reporting `disconnected`, `not present`, `lower layer down` or `dormant` use sand; other unrecognized or unavailable states use neutral gray.
+- The predefined model uses actual connection status and negotiated speed, not configured speed. When the port is administratively enabled and connected, known negotiated speeds use the following colors. Activity blinking uses the maximum available finite RX or TX utilization; if neither is numeric, the speed color stays solid. Disabled ports use dark gray; enabled ports reporting `disconnected`, `not present`, `lower layer down` or `dormant` use sand; other unrecognized or unavailable states use neutral gray.
 
 - Mbps: 10
   - Color: `#FFFFFF`
@@ -1584,7 +1652,7 @@ data:
   - Options / range: Integer 2500–10000 milliseconds
 
 
-- Entity references follow the association syntax but may point to any suitable HA entity or attribute, independently of the standardized association catalog. A valid entity reading takes precedence over the fixed value; an unavailable or invalid reading falls back to the supplied fixed value, then the predefined model. `percentage: 0` explicitly requests a solid color. Colors and animations are evaluated from current HA states. `blink_enabled: false` disables every animation, including overrides. Reduced-motion preference also suppresses animation in the renderer.
+- Entity references follow the association syntax but may point to any suitable HA entity or attribute, independently of the standardized association catalog. A matching `rules` entry takes precedence. Otherwise a readable value suitable for the graphical property takes precedence over the fixed value, then the predefined model. `percentage: 0` explicitly requests a solid color. Colors and animations are evaluated from current HA states. `blink_enabled: false` disables every animation, including overrides. Reduced-motion preference also suppresses animation in the renderer.
 
 - Example of repurposing the jack outline to display a static color and blink independently of administrative status:
 
@@ -2433,14 +2501,14 @@ data:
   - Meaning: Registry-derived extent, not manual size settings
 
 
-- Each component has integer `x`, `y` (default 0) and a declared rectangle. A `custom` component specifies `kind` (`graphic`, `indicator`, `port`, `text`, `table`, `card`, `media`). Predefined Panels use their selected type without a `kind` field. `graphic`, `indicator` and `port` use native artwork dimensions; do not supply a different width or height. Other kinds require positive integer `width` and `height`. `icon` selects a bundled graphic; `port_id` selects an Ethernet definition, `graphic_style` and `orientation` select artwork. Text supports `text`, `entity` and `color`; an entity, when supplied, determines the displayed text. Indicators support an entity and color mapping; unmatched values fall back to `color` or #999999. For a static graphic, `colors` maps actual CSS variables of the selected SVG to colors. Unknown variables are rejected. A custom component may also set `background_color`, `border_color` (1 px outline for non-indicator components; native border color only for indicators with a built-in border), `visible` (false hides content without changing allocation) and `opacity` (0–1). An empty Panel without content or children is invalid. Derived width is 1–1632 px and derived height is 1–672 px. Positions are measured from the top-left origin; each child must fit within the derived extent. Overlap requires custom CSS on the containing definition. Kind-specific fields are validated. Parent layout checks use declared bounds; see dimensions.
+- Each component has integer `x`, `y` (default 0) and a declared rectangle. A `custom` component specifies `kind` (`graphic`, `indicator`, `port`, `text`, `table`, `card`, `media`). Predefined Panels use their selected type without a `kind` field. `graphic`, `indicator` and `port` use native artwork dimensions; do not supply a different width or height. Other kinds require positive integer `width` and `height`. `icon` selects a bundled graphic; `port_id` selects an Ethernet definition, `graphic_style` and `orientation` select artwork. Text supports `text`, `entity` and `color`; an entity, when supplied, determines the displayed text. Indicators support an entity, exact raw color mapping and conditional `rules`; unmatched values fall back to `color` or #999999. For a static graphic, `colors` maps actual CSS variables of the selected SVG to colors. Unknown variables are rejected. A custom component may also set `background_color`, `border_color` (1 px outline for non-indicator components; native border color only for indicators with a built-in border), `visible` (false hides content without changing allocation) and `opacity` (0–1). An empty Panel without content or children is invalid. Derived width is 1–1632 px and derived height is 1–672 px. Positions are measured from the top-left origin; each child must fit within the derived extent. Overlap requires custom CSS on the containing definition. Kind-specific fields are validated. Parent layout checks use declared bounds; see dimensions.
 - Custom component field applicability:
   - Common fields: `kind`, `x`, `y`, `width`, `height`, `background_color`, `border_color`, `opacity`, `visible`, `color`.
   - `kind: table`: `html`, `bindings`, `css`.
   - `kind: card`: `config`.
   - `kind: media`: `source`, `media_type`, `fit`, `horizontal_alignment`, `vertical_alignment`, `alt`, `autoplay`, `loop`, `muted`, `controls`.
   - `kind: graphic`: `icon`, `colors`; variable names must be supported by the selected SVG.
-  - `kind: indicator`: `icon`, `entity`, `colors`; `icon` must be a standardized `generic-status-` indicator; `colors` maps literal state keys to colors; `border_color` affects the existing native border only, never an additional slot outline.
+  - `kind: indicator`: `icon`, `entity`, `colors`, `rules`; `icon` must be a standardized `generic-status-` indicator; `colors` maps literal state keys to colors; `border_color` affects the existing native border only, never an additional slot outline.
   - `kind: text`: `entity`, `text`.
   - `kind: port`: `port_id`, `port_number`, `orientation`, `graphic_style`.
   - Validation: Irrelevant fields and irrelevant alternate fields rejected. Existing type-specific and alternate restrictions still apply.
@@ -2478,12 +2546,12 @@ data:
       fallback_color: '#999999'
 ```
 
-- Binding keys are lowercase ASCII letters, numbers and underscores, start with a letter, and contain at most 64 characters. `entity` is a HA entity ID or `entity_id:attribute_name`. `{{key}}` inserts a binding's live value into HTML text nodes, not attributes or markup. Updates use the current HA state object; they do not rebuild the table. Missing, inaccessible or unavailable values display an unavailable/unknown state rather than a fabricated reading. Entity values are always inserted as plain text. `data-color="key"` and `data-background="key"` apply foreground or background color, respectively, using the binding's exact string-value `colors` map (up to 128 entries, six-digit hex colors). Unmatched values use `fallback_color`, default `#999999`. These are display bindings, not Jinja templates or JavaScript expressions.
+- Binding keys are lowercase ASCII letters, numbers and underscores, start with a letter, and contain at most 64 characters. `entity` is a HA entity ID or `entity_id:attribute_name`. `{{key}}` inserts a binding's live value into HTML text nodes, not attributes or markup. Updates use the current HA state object; they do not rebuild the table. Missing, inaccessible or unavailable values display an unavailable/unknown state rather than a fabricated reading. Entity values are always inserted as plain text. `data-color="key"` and `data-background="key"` apply foreground or background color, respectively, using first matching conditional `rules`, then the binding's exact raw string-value `colors` map (up to 128 entries, six-digit hex colors). Unmatched values use `fallback_color`, default `#999999`. These are display bindings, not Jinja templates or JavaScript expressions.
 - Binding and state-map keys: Literal strings; structural-looking and alternate-shaped keys are not interpreted as configuration fields.
 - Permission handling:
   - Primary and alternate entity IDs: Filtered independently.
   - Binding with readable alternate but denied primary: Retained; primary displays unavailable.
-  - No readable binding entity: Omitted from the display view.
+  - No readable binding entity: Omitted unless a rule list remains; retained unbound rule references cannot match.
 
 #### HTML and CSS
 
@@ -2580,7 +2648,7 @@ data:
 
 #### Binding and media edge conditions
 
-- An absent binding, missing entity or missing/null attribute displays the translated unavailable label. An entity whose state is `unknown` or `unavailable` displays that translated state, even if an attribute was requested. Object and array attributes display JSON; other values display their string form. The exact supported inline and stylesheet declarations are `color`, `background-color`, `border`, `border-top`, `border-right`, `border-bottom`, `border-left`, `border-color`, `border-width`, `border-style`, `border-radius`, `border-collapse`, `border-spacing`, `padding`, `padding-top`, `padding-right`, `padding-bottom`, `padding-left`, `margin`, `margin-top`, `margin-right`, `margin-bottom`, `margin-left`, `font-family`, `font-size`, `font-weight`, `font-style`, `line-height`, `letter-spacing`, `text-align`, `vertical-align`, `text-decoration`, `text-overflow`, `white-space`, `overflow`, `overflow-wrap`, `word-break`, `width`, `min-width`, `max-width`, `height`, `min-height`, `max-height`, `table-layout`, `display`, `box-sizing`, `opacity`, `box-shadow`, `text-transform`, `font-variant-numeric`, `font-variant`, `font-stretch`. Values containing backslashes, `@`, `url(`, `image(` or `expression(` are not applied. Media source URLs exclude credentials, control characters, whitespace and backslashes; extensions are case-insensitive.
+- An absent binding, missing entity or missing/null attribute displays the translated unavailable label. An explicitly read `unknown` or `unavailable` string displays that translated state. A named attribute is read independently of parent state. Object and array attributes display JSON; other values display their string form. The exact supported inline and stylesheet declarations are `color`, `background-color`, `border`, `border-top`, `border-right`, `border-bottom`, `border-left`, `border-color`, `border-width`, `border-style`, `border-radius`, `border-collapse`, `border-spacing`, `padding`, `padding-top`, `padding-right`, `padding-bottom`, `padding-left`, `margin`, `margin-top`, `margin-right`, `margin-bottom`, `margin-left`, `font-family`, `font-size`, `font-weight`, `font-style`, `line-height`, `letter-spacing`, `text-align`, `vertical-align`, `text-decoration`, `text-overflow`, `white-space`, `overflow`, `overflow-wrap`, `word-break`, `width`, `min-width`, `max-width`, `height`, `min-height`, `max-height`, `table-layout`, `display`, `box-sizing`, `opacity`, `box-shadow`, `text-transform`, `font-variant-numeric`, `font-variant`, `font-stretch`. Values containing backslashes, `@`, `url(`, `image(` or `expression(` are not applied. Media source URLs exclude credentials, control characters, whitespace and backslashes; extensions are case-insensitive.
 
 
 ### Exact record field specifications
@@ -2731,7 +2799,7 @@ data:
               - Type: string
               - Required: Yes
               - Maximum length: 512
-              - Full-match pattern: `"[a-z0-9_]+\\.[a-z0-9_]+(?::[^\\s:]+)?"`
+              - Full-match pattern: `"[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?"`
             - `fallback_color`
               - Type: string
               - Required: No; conditional rules may apply
@@ -2926,7 +2994,7 @@ data:
               - Type: string
               - Required: Yes
               - Maximum length: 512
-              - Full-match pattern: `"[a-z0-9_]+\\.[a-z0-9_]+(?::[^\\s:]+)?"`
+              - Full-match pattern: `"[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?"`
             - `fallback_color`
               - Type: string
               - Required: No; conditional rules may apply
@@ -2950,7 +3018,7 @@ data:
       - `entity`
         - Type: string
         - Required: No; conditional rules may apply
-        - Full-match pattern: `"[a-z0-9_]+\\.[a-z0-9_]+(?::[^\\s:]+)?"`
+        - Full-match pattern: `"[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?"`
       - `fit`
         - Type: string
         - Required: No; conditional rules may apply
@@ -4114,8 +4182,8 @@ alternate_state_jetstreamts1600_statuspoebutton_poe_entity: sensor.port_poe
   - Value: Same type and validation as the primary field.
   - Validation: Primary field must be supported in that mapping; configure only fields applicable to the component kind.
 - Ethernet definition:
-  - Eligible top-level properties: `entities`, `default_colors`, `zone_overrides`, `pill_labels`, `blink_enabled`, `blink_timing`.
-  - Eligible nested properties where defined: `entity`, `color_entity`, `percentage_entity`, `background_entity`, `alternate_color_entity`, `color`, `text`, `percentage`, `background`, `steps`, `alternate_steps`, `cycles`, `alternate_cycles`, `rate`, `alternate_color`.
+  - Eligible top-level properties: `entities`, `entity_units`, `default_colors`, `zone_overrides`, `pill_labels`, `blink_enabled`, `blink_timing`.
+  - Eligible nested properties where defined: `entity`, `color_entity`, `percentage_entity`, `background_entity`, `alternate_color_entity`, `color`, `text`, `percentage`, `background`, `steps`, `alternate_steps`, `cycles`, `alternate_cycles`, `rate`, `alternate_color`, `rules` (entire list only).
 - Cluster:
   - Eligible top-level properties: `background_color`, `border_color`.
   - Passive port properties: `outline`, `bg`.
@@ -4123,7 +4191,7 @@ alternate_state_jetstreamts1600_statuspoebutton_poe_entity: sensor.port_poe
   - Alternate `icon` and information-area image `source`: Rejected.
 - Panel:
   - Eligible top-level property: `background_color`.
-  - Applicable component and binding properties: `entity`, `text`, `color`, `colors`, `background_color`, `border_color`, `opacity`, `visible`, `fallback_color`.
+  - Applicable component and binding properties: `entity`, `text`, `color`, `colors`, `background_color`, `border_color`, `opacity`, `visible`, `fallback_color`, `rules` (entire list only).
   - Image alternate property: `alternate_state_P_S_T_source`.
     - Location: Media Panel component or custom Panel component with `kind: media` and `media_type: image` (default `image`).
     - Type: String.
@@ -4287,6 +4355,14 @@ data:
 - RackCardStudio ships only standardized graphics and generic predefined layouts. Shared equipment definitions are separate from the integration and may be developed, distributed and documented independently. Users should obtain only the components they actually need. This page is the library index (https://github.com/LayAlejandro/ha-rack-card-studio/blob/main/docs/equipment-library.md); new community links can be added here without changing integration code. The downloadable community collection is not part of the integration.
 
 - Portable Panel, Cluster and Unit definitions can be shared with descriptive YAML filenames and a `manifest.txt` in a normal ZIP archive. Keep model-specific logos, images, styles and scripts together with that equipment's definition in a flat directory. The manifest can list dependencies (integrations, custom cards, icon libraries), included assets, appearance variants, authorship, license and instructions. Documentation can be as detailed as the contributor provides. The integration does not automatically install packages or dependencies. See backup and portable export and contributing. Review all files for private information and untrusted code.
+
+- Equipment asset installation:
+  - Package: Portable YAML, equipment graphics, styles/scripts where required, manifest and instructions. No installation of package documentation.
+  - Import YAML: Submit through registry import action; definitions are stored in registry, not a dashboard resource directory.
+  - Recommended asset directory: `/config/www/rackcardstudio/equipment/<package-slug>/`.
+  - Browser asset URL: `/local/rackcardstudio/equipment/<package-slug>/<filename>`.
+  - Runtime assets must remain accessible; copying a YAML definition does not copy assets. This convention is not a validation requirement.
+  - Shared package: Geometry, graphic rules and portable assets; no private entity references, VLAN assignments, port descriptions or rack placement. Local associations and settings are user-specific. Do not place user assets inside the integration installation directory.
 
 ### Library index
 

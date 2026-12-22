@@ -2,7 +2,7 @@
 
 RackCardStudio separates the physical representation of equipment from its live data. You supply the entities already available in your Home Assistant installation, regardless of manufacturer or integration. RackCardStudio does not discover equipment, poll hardware or create the underlying sensors. It uses HA's current states and attributes. You can also use template entities and helpers to calculate values or normalize data from different sources.
 
-All live associations are optional. You can build a complete graphical rack before adding any live data, and combine monitored equipment with passive patch panels, blank panels and other static components.
+See [live data and graphical updates](technical/live-data.md) for how changes reach the cards. RackCardStudio validates configuration, not sensor functionality. Named attributes are independent of the parent state. All live associations are optional. You can build a complete graphical rack before adding any live data, and combine monitored equipment with passive patch panels, blank panels and other static components.
 
 ## 1. Find your entities
 
@@ -81,7 +81,7 @@ A configured port is reusable across independent clusters, so its live associati
 
 ## 3. Display live equipment information in a Table Panel
 
-A Table Panel can display values from any supported HA entity reference. Define named `bindings` and insert their values in the HTML text using `{{key}}`. Optional `data-color` or `data-background` attributes select a binding's color map. These placeholders are RackCardStudio bindings, not Jinja templates. Use HA template entities when calculations or conversions are needed.
+A Table Panel can display values from any supported HA entity reference. Define named `bindings` and insert their values in the HTML text using `{{key}}`. Optional `data-color` or `data-background` attributes select a binding's color map. These placeholders are RackCardStudio bindings, not Jinja templates. Use [conditional graphical rules](technical/visual-rules.md) for direct numeric comparisons, custom colors and activity blinking; use source-provided values or template entities only when a calculation is not supported by those rules.
 
 This example displays a NAS temperature, storage reading and binary alarm. Use your own entities and adjust the labels or units to match their data.
 
@@ -173,7 +173,7 @@ Once your Cluster or Panel works independently, place a Panel inside a Cluster, 
 
 ## 6. Associate your entities with imported equipment
 
-Portable equipment definitions preserve the graphical layout but deliberately omit local entity bindings, private descriptions, VLAN names and assignments, custom table markup and embedded card configurations. Custom content is replaced with safe placeholders. See [equipment sharing](equipment-library.md).
+Portable equipment definitions preserve the graphical layout and authored content but deliberately omit structured local entity bindings, private descriptions, VLAN names and assignments. Indicator and Ethernet graphical rule logic is retained without local references; table binding maps are removed. Authored markup and embedded card configuration are retained and must be reviewed for private content. See [equipment sharing](equipment-library.md).
 
 After importing a portable Unit with `rackcardstudio.import_unit`, note the newly assigned local IDs. Query the imported definitions with `rackcardstudio.query` to see their current records. Restore your own entity associations on the custom Ethernet Port Definitions; if a position uses a generic port, create a custom definition and assign it to that cluster position. Restore the desired table markup and bindings or embedded HA card configuration in the imported Panels, keeping their allocated geometry.
 
@@ -208,9 +208,9 @@ An update preserves omitted top-level properties, but replaces each supplied map
 
 ## 7. Check the result
 
-- Verify the source state, attribute and units in **Settings → Tools → States**. A missing or unavailable entity cannot provide a live reading.
+- Verify the source state, attribute and units in **Settings → Tools → States**. A missing entity or requested attribute cannot provide that reading; a named attribute may still be supplied by an entity with an unknown or unavailable state.
 - Verify the registry ID and association keys. Use the exact documented keys and entity IDs, and make sure the intended Cluster or Panel is referenced by the dashboard.
-- If a port's popup shows data but the graphics do not indicate the expected status, check the recognized values and `status_maps`. A bare numeric negotiated speed is interpreted as Mbps by the speed-color model.
+- If a port's popup shows data but the graphics do not indicate the expected status, check the recognized values and `status_maps`. A bare numeric negotiated speed with no supplied unit is interpreted as Mbps; use `entity_units: {speed: bps}` when an attribute supplies bits per second.
 - If a Table Panel color is unexpected, compare the actual value with the binding's exact color-map keys.
 - If an embedded custom card fails to render, verify that its own resources are installed and that the same configuration works in a regular HA dashboard.
 - Check the viewing user's HA entity permissions. Do not store passwords, API tokens or other secrets in display metadata. Review portable exports before sharing; ordinary registry exports are not privacy-filtered.

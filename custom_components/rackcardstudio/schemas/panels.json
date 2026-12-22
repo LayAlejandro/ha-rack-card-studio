@@ -192,7 +192,7 @@
                   "properties": {
                     "entity": {
                       "type": "string",
-                      "pattern": "[a-z0-9_]+\\.[a-z0-9_]+(?::[^\\s:]+)?",
+                      "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
                       "max_length": 512
                     },
                     "colors": {
@@ -208,6 +208,68 @@
                       "type": "string",
                       "pattern": "#[0-9A-Fa-f]{6}",
                       "default": "#999999"
+                    },
+                    "rules": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "conditions": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "entity": {
+                                  "type": "string",
+                                  "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                                  "max_length": 512
+                                },
+                                "operator": {
+                                  "enum": [
+                                    "eq",
+                                    "ne",
+                                    "number",
+                                    "lt",
+                                    "lte",
+                                    "gt",
+                                    "gte",
+                                    "between"
+                                  ]
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "max_length": 512
+                                },
+                                "threshold": {
+                                  "type": "number"
+                                },
+                                "upper": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "operator"
+                              ],
+                              "additional_properties": false,
+                              "visual_condition": true,
+                              "alternate_fields": []
+                            },
+                            "min_length": 1,
+                            "max_length": 16
+                          },
+                          "color": {
+                            "type": "string",
+                            "pattern": "#[0-9A-Fa-f]{6}"
+                          }
+                        },
+                        "required": [
+                          "conditions",
+                          "color"
+                        ],
+                        "additional_properties": false,
+                        "alternate_fields": []
+                      },
+                      "max_length": 64
                     }
                   },
                   "required": [
@@ -312,7 +374,9 @@
           "max_length": 64,
           "items": {
             "type": "object",
-            "alternate_fields": ["source"],
+            "alternate_fields": [
+              "source"
+            ],
             "properties": {
               "width": {
                 "type": "integer",
@@ -422,7 +486,18 @@
           "type": "array",
           "items": {
             "type": "object",
-            "alternate_fields": ["entity", "text", "color", "colors", "background_color", "border_color", "opacity", "visible", "source"],
+            "alternate_fields": [
+              "entity",
+              "text",
+              "color",
+              "colors",
+              "background_color",
+              "border_color",
+              "opacity",
+              "visible",
+              "source",
+              "rules"
+            ],
             "properties": {
               "width": {
                 "type": "integer",
@@ -456,7 +531,7 @@
                   "properties": {
                     "entity": {
                       "type": "string",
-                      "pattern": "[a-z0-9_]+\\.[a-z0-9_]+(?::[^\\s:]+)?",
+                      "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
                       "max_length": 512
                     },
                     "colors": {
@@ -472,6 +547,68 @@
                       "type": "string",
                       "pattern": "#[0-9A-Fa-f]{6}",
                       "default": "#999999"
+                    },
+                    "rules": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "conditions": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "entity": {
+                                  "type": "string",
+                                  "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                                  "max_length": 512
+                                },
+                                "operator": {
+                                  "enum": [
+                                    "eq",
+                                    "ne",
+                                    "number",
+                                    "lt",
+                                    "lte",
+                                    "gt",
+                                    "gte",
+                                    "between"
+                                  ]
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "max_length": 512
+                                },
+                                "threshold": {
+                                  "type": "number"
+                                },
+                                "upper": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "operator"
+                              ],
+                              "additional_properties": false,
+                              "visual_condition": true,
+                              "alternate_fields": []
+                            },
+                            "min_length": 1,
+                            "max_length": 16
+                          },
+                          "color": {
+                            "type": "string",
+                            "pattern": "#[0-9A-Fa-f]{6}"
+                          }
+                        },
+                        "required": [
+                          "conditions",
+                          "color"
+                        ],
+                        "additional_properties": false,
+                        "alternate_fields": []
+                      },
+                      "max_length": 64
                     }
                   },
                   "required": [
@@ -558,7 +695,8 @@
               },
               "entity": {
                 "type": "string",
-                "pattern": "[a-z0-9_]+\\.[a-z0-9_]+(?::[^\\s:]+)?"
+                "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                "max_length": 512
               },
               "color": {
                 "type": "string",
@@ -607,6 +745,98 @@
                   "type": "string",
                   "pattern": "(?:transparent|#[0-9A-Fa-f]{6})"
                 }
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "conditions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          },
+                          "operator": {
+                            "enum": [
+                              "eq",
+                              "ne",
+                              "number",
+                              "lt",
+                              "lte",
+                              "gt",
+                              "gte",
+                              "between"
+                            ]
+                          },
+                          "value": {
+                            "type": "string",
+                            "max_length": 512
+                          },
+                          "threshold": {
+                            "type": "number"
+                          },
+                          "upper": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "operator"
+                        ],
+                        "additional_properties": false,
+                        "visual_condition": true,
+                        "alternate_fields": []
+                      },
+                      "min_length": 1,
+                      "max_length": 16
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "percentage": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "percentage_sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entity": {
+                            "type": "string",
+                            "pattern": "[a-z][a-z0-9_]*\\.[a-z0-9_]+(?::[^\\x00-\\x1f\\x7f:]+)?",
+                            "max_length": 512
+                          }
+                        },
+                        "additional_properties": false,
+                        "alternate_fields": []
+                      },
+                      "max_length": 16
+                    },
+                    "background": {
+                      "type": "string",
+                      "pattern": "#[0-9A-Fa-f]{6}"
+                    },
+                    "rate": {
+                      "type": "integer",
+                      "minimum": 2500,
+                      "maximum": 10000
+                    }
+                  },
+                  "required": [
+                    "conditions",
+                    "color"
+                  ],
+                  "additional_properties": false,
+                  "alternate_fields": []
+                },
+                "max_length": 64
               }
             },
             "required": [

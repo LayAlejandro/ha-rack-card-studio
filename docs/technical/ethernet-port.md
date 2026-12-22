@@ -14,6 +14,7 @@ All parameter names and enumerated values are case-sensitive.
 | `jack_mode` | No | `default` | `default`, `flow`. Controls the jack background, not the jack outline. |
 | `alternate_mode` | No | RJ45: `poe`; SFP: `optical` | `default`, `flow`, `poe`, `optical` for either port type. |
 | `entities` | No | `{}` | Mapping of the 100 exact [association keys](ethernet-port-associations.md) to entity references. All associations are optional; omit unconfigured fields. |
+| `entity_units` | No | Omitted | Optional unit metadata for the same association keys; see [binding syntax](ethernet-port-associations.md#binding-syntax). |
 | `default_colors` | No | `{}` | Mapping of any of the nine [zone names](ethernet-port-graphics.md#color-zones) to six-digit RGB hex strings, with or without `#`. |
 | `blink_enabled` | No | `true` | `true`, `false`. Controls animation for all zones. |
 | `blink_timing` | No | `{}` | Mapping of zone names to timing settings. See [timing](ethernet-port-graphics.md#blink-timing). |
@@ -67,7 +68,7 @@ A type change retains the numeric identity and reconstructs the ID. In an update
 
 Each entry in `entities` refers to a user's actual HA entity or attribute. Entity bindings may come from any integration. The predefined graphics model interprets normalized values; `status_maps` can translate provider-specific values without changing the raw values displayed in the information popup. For example, map a provider's `up` state to `connected` under `status`, or `on` to `enabled` under `admin_status`.
 
-All nine color zones can be overridden regardless of the preset modes. A zone can use a static RGB hex value or a reading from an arbitrary entity and can blink using a static or entity-supplied percentage. The [graphics reference](ethernet-port-graphics.md) lists every option and explains precedence and fallbacks.
+All nine color zones can be overridden regardless of the preset modes. A zone can use a static RGB hex value or a reading from an arbitrary entity and can blink using a static or entity-supplied percentage. The [graphics reference](ethernet-port-graphics.md) lists every option and explains precedence and fallbacks. [Conditional graphical rules](visual-rules.md) support direct numeric comparisons, exact values and activity percentages without extra sensors.
 
 ### Fault rules
 
@@ -84,7 +85,7 @@ Matching rules add a model fault message. Explicit `zone_overrides` are applied 
 
 ## Information popups
 
-Information popups use configured associations only. Missing or unavailable configured entities are displayed as unavailable; an unknown state is shown as unknown. Unconfigured fields are omitted. Names, values and labels are rendered as text.
+Information popups use configured associations only. Missing entities or missing/null attributes are displayed as unavailable; a supplied unknown state is shown as unknown. Named attributes are not suppressed by the parent state. Unconfigured fields are omitted. Names, values and labels are rendered as text.
 
 ## Examples
 
@@ -120,6 +121,8 @@ Common fields apply to all types unless overridden below. Required refers to a f
 | `zone_overrides` → `alternate-status`, `jack-bg`, `jack-outline`, `link-status`, `outer-outline`, `pill-bg`, `pill-text`, `port-bg`, `trunk-status` → `alternate_cycles`, `alternate_steps` | Type: integer; Required: No; conditional rules may apply; Minimum: 0; Maximum: 5 |
 | `zone_overrides` → `alternate-status`, `jack-bg`, `jack-outline`, `link-status`, `outer-outline`, `pill-bg`, `pill-text`, `port-bg`, `trunk-status` → `cycles`, `steps` | Type: integer; Required: No; conditional rules may apply; Minimum: 1; Maximum: 5 |
 | `zone_overrides` → `alternate-status`, `jack-bg`, `jack-outline`, `link-status`, `outer-outline`, `pill-bg`, `pill-text`, `port-bg`, `trunk-status` → `percentage` | Type: number; Required: No; conditional rules may apply; Minimum: 0; Maximum: 100 |
+| `zone_overrides` → any of the nine zones → `rules` | Optional ordered rule list; see the [complete rule fields](visual-rules.md#rule-fields). |
+| `entity_units` | Optional object; only the 100 association keys; exact unit values are specified in [binding syntax](ethernet-port-associations.md#binding-syntax). |
 | `zone_overrides` → `alternate-status`, `jack-bg`, `jack-outline`, `link-status`, `outer-outline`, `pill-bg`, `pill-text`, `port-bg`, `trunk-status` → `rate` | Type: integer; Required: No; conditional rules may apply; Minimum: 2500; Maximum: 10000 |
 | `status_maps` | Type: object; Required: No; conditional rules may apply; Default: `{}`; Other keys: Rejected |
 | `status_maps` → `acceptable_frames`, `admin_status`, `alias`, `cable_a_distance`, `cable_a_status`, `cable_b_distance`, `cable_b_status`, `cable_c_distance`, `cable_c_status`, `cable_d_distance`, `cable_d_status`, `cable_distance`, `cable_status`, `configured_speed`, `dldp_protocol`, `duplex`, `eee`, `faults`, `flow_control`, `health`, `igmp_snooping`, `ingress_filtering`, `lacp_priority`, `lacp_status`, `lag_membership`, `lag_type`, `last_connection_change`, `loopback_state`, `mac_address`, `mld_snooping`, `mtu`, `optical_bias_current`, `optical_bias_current_alarm`, `optical_bias_current_high_alarm`, `optical_bias_current_high_warning`, `optical_bias_current_low_alarm`, `optical_bias_current_low_warning`, `optical_loss_signal`, `optical_module_status`, `optical_rx_power`, `optical_rx_power_alarm`, `optical_rx_power_high_alarm`, `optical_rx_power_high_warning`, `optical_rx_power_low_alarm`, `optical_rx_power_low_warning`, `optical_temperature`, `optical_temperature_alarm`, `optical_temperature_high_alarm`, `optical_temperature_high_warning`, `optical_temperature_low_alarm`, `optical_temperature_low_warning`, `optical_tx_fault`, `optical_tx_power`, `optical_tx_power_alarm`, `optical_tx_power_high_alarm`, `optical_tx_power_high_warning`, `optical_tx_power_low_alarm`, `optical_tx_power_low_warning`, `optical_voltage`, `optical_voltage_alarm`, `optical_voltage_high_alarm`, `optical_voltage_high_warning`, `optical_voltage_low_alarm`, `optical_voltage_low_warning`, `poe_blink_percentage`, `poe_capacity`, `poe_class`, `poe_current`, `poe_enabled`, `poe_faults`, `poe_limit`, `poe_power`, `poe_priority`, `poe_standard`, `poe_status`, `poe_voltage`, `port_isolation`, `primary_vlan`, `private_vlan_role`, `pvid`, `rx_bytes`, `rx_discards`, `rx_errors`, `rx_speed`, `rx_total_packets`, `rx_utilization_calculated`, `secondary_vlans`, `speed`, `status`, `stp_role`, `stp_state`, `tagged_vlans`, `tx_bytes`, `tx_discards`, `tx_errors`, `tx_speed`, `tx_total_packets`, `tx_utilization_calculated`, `untagged_vlans`, `vlan_priority` | Type: object; Required: No; conditional rules may apply; Other keys: Allowed, with the value specification below |

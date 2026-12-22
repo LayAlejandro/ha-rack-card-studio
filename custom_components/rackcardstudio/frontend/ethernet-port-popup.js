@@ -1,12 +1,13 @@
+import {readEntity} from './visual-rules.js';
 import './rackcardstudio-translations.js';
-// Ethernet port popup v0.9.8: explicit registry bindings, optional fields and nested tabs.
+// Ethernet port popup v0.10.0: explicit registry bindings, optional fields and nested tabs.
 const i18n=()=>globalThis.RackCardStudioTranslations;
 const tr=(s,l='en')=>i18n()?.translate(s,l)??s;
 const entityFor=(c,k)=>c.entities?.[k]??(c.entity_patterns?.[k]??c.entity_pattern??'').replaceAll('{port}',String(c.port)).replaceAll('{field}',k);
 const checkPrefix=c=>{if(!/^[a-z][a-z0-9_]*$/.test(c.helper_prefix??''))throw Error('helper_prefix required');};
 const ui = h => h?.states?.['sensor.ethernet_port_interface_configuration']?.attributes;
 
-const unknown = v => /^(unknown|unavailable)(?:\b|$)/i.test(String(v)) || v === '';
+const unknown = v => v==null || /^(unknown|unavailable)$/i.test(String(v).trim()) || v === '';
 function hasPort(s,p){if(Array.isArray(s))return s.map(String).includes(String(p));return String(s??'').split(',').some(t=>{const m=t.trim().match(/^1\/0\/(\d+)(?:-(?:1\/0\/)?(\d+))?$/);return m&&p>=Number(m[1])&&p<=Number(m[2]??m[1]);});}
 function resolvePopup(config,options){
   const resolve=row=>({...row,...(typeof row.entity==='string'?{entity:row.entity.replaceAll('{port}',String(options.port))}: {})});
@@ -68,10 +69,7 @@ const formatNumber=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:3}).f
 function scaleValue(n,units){let i=0;while(Math.abs(n)>=1000&&i<units.length-1){n/=1000;i++;}if(i<units.length-1&&Math.abs(n)>=999.9995){n/=1000;i++;}return formatNumber(n)+' '+units[i];}
 function popupSensorValue(h,row){
   if(row.explicit&&!row.entity)return 'N/A';
-  const st=h?.states?.[row.entity];let v=st?.state,u=st?.attributes?.unit_of_measurement;
-  if(row.explicit&&(!st||st.state==='unavailable'))return 'Unavailable';
-  if(row.explicit&&st.state==='unknown')return 'Unknown';
-  if(row.attribute!==undefined){v=st?.attributes?.[row.attribute];u=undefined;}
+  const st=h?.states?.[row.entity];const reference=row.attribute===undefined?row.entity:`${row.entity}:${row.attribute}`;let {value:v,unit:u}=readEntity(h,reference,{preferValue:true,unit:row.unit});
   const match=String(row.entity??'').match(/^(sensor\.[a-z0-9_]+_port_\d+)_([a-z0-9_]+)$/);
   if(row.attribute===undefined&&st?.attributes?.value!=null)v=st.attributes.value;
   else if(!row.explicit&&row.attribute===undefined&&match&&(!st||unknown(v)))v=h?.states?.[match[1]]?.attributes?.[match[2]]??v;
@@ -80,13 +78,13 @@ function popupSensorValue(h,row){
   if(row.explicit&&(v===undefined||v===null))return 'Unavailable';if(row.explicit&&String(v).toLowerCase()==='unavailable')return 'Unavailable';if(row.explicit&&String(v).toLowerCase()==='unknown')return 'Unknown';if(v===undefined||v===null||unknown(v))return 'N/A';if(String(v).trim()==='')return '—';
   const text=String(v).trim(),m=text.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:\s*([A-Za-z%/]+))?$/);
   if(!m)return u?text+' '+u:text;
-  const unit=m[2]??u??'',n=Number(m[1]);if(!Number.isFinite(n))return text;
+  const unit=row.unit??m[2]??u??'',n=Number(m[1]);if(!Number.isFinite(n))return text;
   if(row.format==='speed'){
     const units=['bps','kbps','Mbps','Gbps','Tbps','Pbps','Ebps','Zbps','Ybps'];const i=units.indexOf(unit);if(i>=0&&Number.isFinite(n*1000**i))return scaleValue(n*1000**i,units);
   }else if(row.format==='data'){
     const units=['B','KB','MB','GB','TB','PB','EB','ZB','YB'];const i=units.indexOf(unit);if(i>=0&&Number.isFinite(n*1000**i))return scaleValue(n*1000**i,units);
   }else if(row.format==='number'){if(row.scale==='packets'&&Math.abs(n)>=1000)return scaleValue(n,['','K','M','G','T','P','E','Z','Y']).trim();return formatNumber(n)+(unit?' '+unit:'');}
-  return u&&!m[2]?text+' '+u:text;
+  return row.unit?m[1]+' '+row.unit:u&&!m[2]?text+' '+u:text;
 }
 function popupGroups(config){
   if(!config||typeof config!=='object')throw Error('Invalid popup configuration');
@@ -151,7 +149,7 @@ class EthernetPortDetails extends HTMLElement{
   connectedCallback(){this.render();}
   
   getCardSize(){return 8;}
-  render(){if(!this.config||!this._hass)return;const p=this.config.port;const rows=ui(this._hass)?.detail_rows?.[this.config.medium==='sfp'?'sfp':'copper'];if(!Array.isArray(rows))return;this.shadowRoot.innerHTML='<style>ha-card{padding:0;margin:8px 4px;width:calc(100% - 8px);max-width:460px;border:none;box-shadow:none;cursor:default}h3{font-size:16px;font-weight:bold;margin:0 0 4px}.data{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0;margin:0;line-height:1.2;font-size:13px}.data span{padding:0;margin:0;overflow-wrap:anywhere}.data span:nth-child(even){text-align:right}</style><ha-card><h3></h3><div class="data"></div></ha-card>';this.shadowRoot.querySelector('h3').textContent=this.config.title??`${tr('Ethernet Port',this.config.language)} #${p}`;const el=this.shadowRoot.querySelector('.data');for(const [label,id] of rows){const st=this._hass.states[entityFor(this.config,id)],v=st?.state,u=st?.attributes?.unit_of_measurement;for(const text of [tr(label,this.config.language),displayValue(this._hass,{entity:entityFor(this.config,id),field:id},this.config,v===undefined?'Unavailable':v.trim()===''?'—':u?v+' '+u:v,this.config.language??'en')]){const span=document.createElement('span');span.textContent=text;el.append(span);}}}
+  render(){if(!this.config||!this._hass)return;const p=this.config.port;const rows=ui(this._hass)?.detail_rows?.[this.config.medium==='sfp'?'sfp':'copper'];if(!Array.isArray(rows))return;this.shadowRoot.innerHTML='<style>ha-card{padding:0;margin:8px 4px;width:calc(100% - 8px);max-width:460px;border:none;box-shadow:none;cursor:default}h3{font-size:16px;font-weight:bold;margin:0 0 4px}.data{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0;margin:0;line-height:1.2;font-size:13px}.data span{padding:0;margin:0;overflow-wrap:anywhere}.data span:nth-child(even){text-align:right}</style><ha-card><h3></h3><div class="data"></div></ha-card>';this.shadowRoot.querySelector('h3').textContent=this.config.title??`${tr('Ethernet Port',this.config.language)} #${p}`;const el=this.shadowRoot.querySelector('.data');for(const [label,id] of rows){const row={entity:entityFor(this.config,id),field:id,explicit:true,unit:this.config.entity_units?.[id]};for(const text of [tr(label,this.config.language),displayValue(this._hass,row,this.config,popupSensorValue(this._hass,row),this.config.language??'en')]){const span=document.createElement('span');span.textContent=text;el.append(span);}}}
 }
 
 if(!customElements.get('ethernet-port-details'))customElements.define('ethernet-port-details',EthernetPortDetails);
