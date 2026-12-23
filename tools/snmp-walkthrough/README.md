@@ -1,8 +1,10 @@
 # SNMP Equipment Walkthrough
 
-Version 2.1
+Version 2.1.1
 
 The walkthrough investigates one SNMP-enabled device using equipment-specific discovery profiles, controlled read-only queries and resumable local JSON storage. It helps identify useful measurements, configuration objects and notification definitions before developing Home Assistant entities. It is independent of RackCardStudio and does not install or generate integrations.
+
+The [structured AI reference](ai-reference.md) provides a model-independent usage specification for AI-assisted discovery.
 
 ## 1. Operating principles and precautions
 
@@ -208,7 +210,7 @@ Operations lasting more than 30 seconds display the current section or operation
 
 ## 8. Command reference and reports
 
-`--help` lists all command options. `--tool-version` prints 2.1, and `--list-profiles` lists the equipment profiles. `--target`, `--identifier`, `--output`, `--version`, `--profile`, `--scope`, `--section`, `--root`, `--private-root`, `--get`, `--include-enterprise`, `--exhaustive`, `--context`, `--config-dir`, `--catalog`, `--catalog-only`, `--mib-dir` (repeatable) and `--mibs` (default `ALL`) are described above. The mutually exclusive modes are `--fresh`, `--catalog-only`, `--recover-failed` and `--reset-failed-attempts`. The protective options are in section 7. `--output` defaults to `snmp-discovery`.
+`--help` lists all command options. `--tool-version` prints 2.1.1, and `--list-profiles` lists the equipment profiles. `--target`, `--identifier`, `--output`, `--version`, `--profile`, `--scope`, `--section`, `--root`, `--private-root`, `--get`, `--include-enterprise`, `--exhaustive`, `--context`, `--config-dir`, `--catalog`, `--catalog-only`, `--mib-dir` (repeatable) and `--mibs` (default `ALL`) are described above. The mutually exclusive modes are `--fresh`, `--catalog-only`, `--recover-failed` and `--reset-failed-attempts`. The protective options are in section 7. `--output` defaults to `snmp-discovery`.
 
 The native output is JSON only. The [schema](output-schema.md) defines all fields and progress statuses. The [converter](../snmp-json-to-text/README.md) produces human-readable sections without changing the source. Exit code 0 means the selected investigation has no outstanding work or the requested local operation completed; 2 indicates a suspended/partial investigation or command-line usage error; 1 indicates cancellation or a local execution error. Read the saved status and reason to distinguish incomplete results. Successful completion of a branch means its accessible boundary was reached, not that every conceivable equipment capability was discovered.
 

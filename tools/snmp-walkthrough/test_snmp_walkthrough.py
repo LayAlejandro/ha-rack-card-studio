@@ -33,7 +33,7 @@ class Tests(unittest.TestCase):
         return s.Session(args,self.store,Activity(),invoke,clock.now,clock.sleep),calls,clock
     def section(self): return self.data['progress'][self.store.add(s.Section('link-status',ROOT,''))]
     def test_defaults(self):
-        a=s.parser().parse_args([]); self.assertEqual((a.delay,a.branch_delay,a.request_timeout,a.retries,a.failure_limit,a.recovery_delay,a.cpu_recovery,a.cpu_every,a.cpu_threshold,a.health_every),(1,5,10,0,3,300,120,60,50,20)); self.assertEqual((a.max_requests,a.max_seconds,a.max_values,a.branch_seconds,a.slow_response),(0,0,0,0,0)); self.assertEqual(a.scope,'both'); self.assertEqual(s.VERSION,'2.1')
+        a=s.parser().parse_args([]); self.assertEqual((a.delay,a.branch_delay,a.request_timeout,a.retries,a.failure_limit,a.recovery_delay,a.cpu_recovery,a.cpu_every,a.cpu_threshold,a.health_every),(1,5,10,0,3,300,120,60,50,20)); self.assertEqual((a.max_requests,a.max_seconds,a.max_values,a.branch_seconds,a.slow_response),(0,0,0,0,0)); self.assertEqual(a.scope,'both'); self.assertEqual(s.VERSION,'2.1.1')
     def test_filename(self):
         self.assertEqual(s.filename(s.ip_address('2001:0db8:0:0::1'),'x1'),'2001_db8__1_x1.json'); self.assertEqual(s.filename('192.0.2.10','abc1'),'192_0_2_10_abc1.json')
         for token in ('','ABC','a_b','a-b','../x','é'):

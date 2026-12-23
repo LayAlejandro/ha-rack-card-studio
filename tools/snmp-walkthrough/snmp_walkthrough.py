@@ -85,7 +85,7 @@ def classify(oid, catalog):
     return private,group,prefix,symbol
 
 
-VERSION = '2.1'
+VERSION = '2.1.1'
 SCHEMA = 1
 MIB2 = '.1.3.6.1.2.1'
 ENTERPRISES = '.1.3.6.1.4.1'

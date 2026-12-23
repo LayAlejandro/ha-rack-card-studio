@@ -2,6 +2,8 @@
 
 Convert a [walkthrough schema-1 JSON](../snmp-walkthrough/output-schema.md) into a sectioned UTF-8 text report for human inspection, troubleshooting or sharing. This independent tool needs Python 3.10+ and the standard library only. It works in the [Terminal & SSH](https://github.com/home-assistant/app-ssh/blob/main/ssh/DOCS.md) environment described in the [walkthrough guide](../snmp-walkthrough/README.md), or another compatible terminal. It requires no Net-SNMP tools, credentials, network access, HA Core access or RackCardStudio installation.
 
+The [structured AI reference](ai-reference.md) provides model-independent command and report specifications.
+
 ## Usage
 
 Download this directory, open a terminal in it, and supply the path to a saved JSON file:

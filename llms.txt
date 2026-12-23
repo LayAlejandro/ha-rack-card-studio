@@ -26,3 +26,11 @@ Applicable version: 0.10.0. Requires Home Assistant 2026.12 or later. Registry m
 - [Custom layout and actions](examples/custom-layout.yaml): Nested Panels, equipment composition and PST controls.
 - [Predefined Clusters](examples/cluster-registry.yaml): Switch, patch panel and console layouts.
 - [Unit and Rack definitions](examples/unit-rack-registry.yaml): Unit types and Rack placement.
+
+## Independent developer utilities
+
+- [SNMP walkthrough structured AI reference](tools/snmp-walkthrough/ai-reference.md): Version 2.1.1; complete command, protection, recovery and JSON usage specification.
+- [SNMP walkthrough guide](tools/snmp-walkthrough/README.md): Human-readable operation and safety instructions.
+- [Discovery JSON schema](tools/snmp-walkthrough/output-schema.md): Version 1 data contract.
+- [JSON-to-text converter structured AI reference](tools/snmp-json-to-text/ai-reference.md): Offline report command and constraints.
+- [JSON-to-text converter guide](tools/snmp-json-to-text/README.md): Human-readable conversion instructions.

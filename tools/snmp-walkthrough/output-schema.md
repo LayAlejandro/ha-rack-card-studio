@@ -1,6 +1,6 @@
 # Discovery JSON reference
 
-Schema version: **1**. Walkthrough version: 2.1. Schema version and tool version are independent. The file is UTF-8 JSON, named from the canonical IP and user-selected lowercase alphanumeric identifier. Each save replaces the preceding checkpoint atomically; no text report is required. OIDs are numeric strings with a leading period, timestamps are ISO 8601 UTC, and unavailable metadata is `null` rather than inferred.
+Schema version: **1**. Walkthrough version: 2.1.1. Schema version and tool version are independent. The file is UTF-8 JSON, named from the canonical IP and user-selected lowercase alphanumeric identifier. Each save replaces the preceding checkpoint atomically; no text report is required. OIDs are numeric strings with a leading period, timestamps are ISO 8601 UTC, and unavailable metadata is `null` rather than inferred.
 
 ## Top-level fields
 

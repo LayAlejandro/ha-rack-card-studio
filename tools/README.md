@@ -10,6 +10,8 @@ The tools and examples in this directory help equipment authors discover availab
 | [SNMP JSON-to-text converter](snmp-json-to-text/README.md) | Offline conversion of discovery JSON into readable sections |
 | [Equipment examples](examples/README.md) | Reference scripts illustrating discovery, data interpretation and controlled polling |
 
+For AI-assisted use, see the [walkthrough AI reference](snmp-walkthrough/ai-reference.md) and [converter AI reference](snmp-json-to-text/ai-reference.md). These describe usage, not integration development instructions.
+
 ## 1. Discover available information
 
 Start with the manufacturer's model-specific documentation and MIB files, including imports and revision differences. Identify the equipment's SNMP version, access settings and IP. Use an authorized read-only account and consult the [walkthrough operating instructions](snmp-walkthrough/README.md). For Home Assistant, the reference environment is [Terminal & SSH](https://github.com/home-assistant/app-ssh/blob/main/ssh/DOCS.md) v10.6.0; follow the application's own installation instructions and the utility's dependency guide. It runs outside Home Assistant Core.

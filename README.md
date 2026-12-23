@@ -48,6 +48,8 @@ The [AI reference](docs/ai-reference.md) provides a structured, self-contained d
 
 Optional [developer tools, help and support](tools/README.md) guide equipment discovery, Home Assistant entity development and controlled polling. The [SNMP Equipment Walkthrough](tools/snmp-walkthrough/README.md) provides type-specific resumable read-only discovery and local MIB analysis; the [JSON-to-text converter](tools/snmp-json-to-text/README.md) creates readable reports. The resources include [equipment reference examples](tools/examples/README.md). They are independent of the Home Assistant integration, process results locally and do not upload anything. Sharing results with GitHub is optional.
 
+For AI-assisted use of the standalone tools, see the [SNMP walkthrough AI reference](tools/snmp-walkthrough/ai-reference.md) and [JSON-to-text AI reference](tools/snmp-json-to-text/ai-reference.md).
+
 ## Community
 
 See [contributing](CONTRIBUTING.md) for sharing equipment representations and [the project roadmap](docs/roadmap.md) for planned functionality and community recommendations.
